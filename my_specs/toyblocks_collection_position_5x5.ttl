@@ -1,0 +1,66 @@
+# Toy Blocks 蒐集範圍內的初始位置覆蓋檢查 5×5
+# 範圍來源：packages/simulator/src/simulator/tasks/toy_blocks_collection/toy_blocks_collection_env_cfg.py 的 init_state.pos 加上 x/y ±0.05 m。
+# 座標：環境局部座標，單位公尺；檢查每個 episode 第一個記錄影格的位置。
+# 自訂診斷標準：5×5 格，每格至少 5 段成功示範。不是教師指定及格門檻。
+# 每個區域 10×10 cm，每格 2×2 cm；只檢查各物件的 x/y 分布，不檢查旋轉或三物件位置組合。
+# 此檔案只定義檢查要求，不修改資料或模擬場景，也不保證模型成功。
+# 執行：uv run python scripts/store.py verify --store stores/toyblocks_sm_v1 --spec my_specs/toyblocks_collection_position_5x5.ttl
+
+@prefix cp: <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_pose_axis a cp:ObjectPoseAxis .
+
+# green_block：名稱對應資料欄位 object_position.green_block
+spec:object_pose_axis cp:hasRequirement spec:green_block_requirement .
+spec:green_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:green_block ;
+    cp:hasAreaConfiguration spec:green_block_area ;
+    cp:minEpisodesPerCell 5 . # 每格至少 5 段示範
+
+spec:green_block a cp:TaskObject ; cp:name "green_block" .
+
+# 要求涵蓋的矩形範圍，不是從現有資料的最小最大值推算。
+spec:green_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:green_block_grid ;
+    cp:areaXMin 3.20 ; cp:areaXMax 3.30 ;
+    cp:areaYMin 0.90 ; cp:areaYMax 1.00 .
+
+spec:green_block_grid a cp:CoverageGrid ;
+    cp:numCellW 5 ; cp:numCellH 5 .
+
+# blue_block：名稱對應資料欄位 object_position.blue_block
+spec:object_pose_axis cp:hasRequirement spec:blue_block_requirement .
+spec:blue_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:blue_block ;
+    cp:hasAreaConfiguration spec:blue_block_area ;
+    cp:minEpisodesPerCell 5 . # 每格至少 5 段示範
+
+spec:blue_block a cp:TaskObject ; cp:name "blue_block" .
+
+# 要求涵蓋的矩形範圍，不是從現有資料的最小最大值推算。
+spec:blue_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:blue_block_grid ;
+    cp:areaXMin 3.35 ; cp:areaXMax 3.45 ;
+    cp:areaYMin 0.75 ; cp:areaYMax 0.85 .
+
+spec:blue_block_grid a cp:CoverageGrid ;
+    cp:numCellW 5 ; cp:numCellH 5 .
+
+# red_block：名稱對應資料欄位 object_position.red_block
+spec:object_pose_axis cp:hasRequirement spec:red_block_requirement .
+spec:red_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:red_block ;
+    cp:hasAreaConfiguration spec:red_block_area ;
+    cp:minEpisodesPerCell 5 . # 每格至少 5 段示範
+
+spec:red_block a cp:TaskObject ; cp:name "red_block" .
+
+# 要求涵蓋的矩形範圍，不是從現有資料的最小最大值推算。
+spec:red_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:red_block_grid ;
+    cp:areaXMin 3.45 ; cp:areaXMax 3.55 ;
+    cp:areaYMin 0.85 ; cp:areaYMax 0.95 .
+
+spec:red_block_grid a cp:CoverageGrid ;
+    cp:numCellW 5 ; cp:numCellH 5 .

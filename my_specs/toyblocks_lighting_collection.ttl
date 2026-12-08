@@ -1,0 +1,14 @@
+# 光照蒐集範圍檢查：亮度4500～5500，色溫5300～5900 K。
+# 5×5格：每格亮度跨度200、色溫跨度120 K；每格至少1段。
+# 範圍來自基本蒐集設定；格數及門檻是自訂診斷要求。
+# 只檢查起始光照，不代表公開測試範圍也已涵蓋。
+@prefix cp: <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+spec:lighting_axis a cp:ImageAugmentationAxis ;
+    cp:hasRequirement spec:light_requirement .
+spec:light_requirement a cp:LightingRequirement ;
+    cp:lightName "rect_light" ;
+    cp:intensityMin 4500 ; cp:intensityMax 5500 ;
+    cp:colorTemperatureMin 5300 ; cp:colorTemperatureMax 5900 ;
+    cp:numBinsIntensity 5 ; cp:numBinsColorTemperature 5 ;
+    cp:minEpisodesPerCell 1 .
