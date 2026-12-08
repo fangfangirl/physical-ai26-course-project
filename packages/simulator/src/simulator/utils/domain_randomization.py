@@ -172,14 +172,28 @@ def reset_objects_apart(
         return (dist < min_distance).flatten(1).any(dim=1)
 
     offsets = sample(num)
-    redo = torch.nonzero(too_close(offsets, torch.arange(num, device=device))).flatten()
-    for _ in range(max_retries):
-        if len(redo) == 0:
-            break
-        resampled = sample(len(redo))
-        for name in names:
-            offsets[name][redo] = resampled[name]
-        redo = redo[too_close(resampled, redo)]
+    # Set by scripts/datagen/generate.py --balance: x/y come from the sampler instead of a uniform draw.
+    sampler = getattr(env, "coverage_sampler", None)
+    if sampler is None:
+        redo = torch.nonzero(too_close(offsets, torch.arange(num, device=device))).flatten()
+        for _ in range(max_retries):
+            if len(redo) == 0:
+                break
+            resampled = sample(len(redo))
+            for name in names:
+                offsets[name][redo] = resampled[name]
+            redo = redo[too_close(resampled, redo)]
+    else:
+        if sampler.areas is None:
+            areas = {}
+            for name in names:
+                x, y = defaults[name][0, :2].tolist()
+                (x0, x1), (y0, y1) = ranges[name][0].tolist(), ranges[name][1].tolist()
+                areas[name] = (x + x0, x + x1, y + y0, y + y1)
+            sampler.set_areas(areas)
+        for row, env_id in enumerate(env_ids.tolist()):
+            for name, xy in sampler.sample(env_id, min_distance).items():
+                offsets[name][row, :2] = torch.tensor(xy, device=device) - defaults[name][row, :2]
 
     for name in names:
         asset = env.scene[name]

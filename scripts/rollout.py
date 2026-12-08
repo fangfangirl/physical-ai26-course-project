@@ -157,6 +157,12 @@ parser.add_argument(
         " episodes concurrently; the policy is batched across envs and reset between rounds."
     ),
 )
+parser.add_argument(
+    "--video_dir",
+    type=str,
+    default=None,
+    help="Save one video per episode and analysis.csv (how far each object got) into this folder.",
+)
 
 
 AppLauncher.add_app_launcher_args(parser)
@@ -642,6 +648,11 @@ def main():
     success_count, episodes_done = 0, 0
     # The first round starts from the reset above, which already produced obs_dict.
     needs_reset = False
+    analysis = None
+    if args_cli.video_dir:
+        from rollout_analysis import RolloutAnalysis
+
+        analysis = RolloutAnalysis(args_cli.video_dir, env, env_cfg)
     while simulation_app.is_running():
         if max_episode_count > 0 and episodes_done >= max_episode_count:
             break
@@ -668,6 +679,8 @@ def main():
         controller.reset()
         done_mask = torch.zeros(num_envs, dtype=torch.bool, device=env.device)
         success_mask = torch.zeros(num_envs, dtype=torch.bool, device=env.device)
+        if analysis:
+            analysis.start(episodes_done, batch)
 
         while simulation_app.is_running():
             with torch.inference_mode():
@@ -679,6 +692,8 @@ def main():
                     obs_dict["policy"], language_instruction
                 )
                 actions = policy.get_action(policy_obs_dict).to(env.device)
+                if analysis:
+                    analysis.step(obs_dict["policy"], done_mask, actions)
                 obs_dict, _, reset_terminated, reset_time_outs, _ = env.step(actions)
 
                 newly_done = (reset_terminated | reset_time_outs) & ~done_mask
@@ -695,6 +710,10 @@ def main():
             instruction = language_instruction[e] if isinstance(language_instruction, list) else language_instruction
             rollout_log.write_episode(episodes_done + e, status, round_factors[e], instruction)
         rollout_log.flush()
+        if analysis:
+            analysis.finish(
+                ["succeeded" if success_mask[e] else "failed" if done_mask[e] else "aborted" for e in range(batch)]
+            )
 
         round_success = int(success_mask[:batch].sum().item())
         success_count += round_success

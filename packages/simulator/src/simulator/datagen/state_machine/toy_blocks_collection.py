@@ -52,7 +52,8 @@ _GRIPPER_DOWN_YAW_OFFSET_RANGE = (-0.15, 0.15)
 # lives in env_cfg's ``per_object_yaw_offset``.
 #_GRASP_YAW_OFFSET: float = math.pi / 2.0
 _GRASP_YAW_OFFSET_PER_OBJECT: dict[str, float] = {
-    "green_block": 0.378,
+    # Same wrist direction as the cylinder: fingers close along world y. 10/10 vs 7/10 with 0.378 rad.
+    "green_block": math.pi / 2.0,
     "blue_block": math.pi / 2.0,
     "red_block": 0.0,
 }
@@ -90,9 +91,10 @@ _DROP_XY_OFFSET_PER_OBJECT: dict[str, tuple[float, float]] = {
     "red_block": (0.03, 0.04),
 }
 
-_SUCCESS_X_RANGE = (-0.12, 0.12)
-_SUCCESS_Y_RANGE = (-0.12, 0.12)
-_SUCCESS_Z_RANGE = (-0.08, 0.08)
+# Same region as the task's toys_in_box, written as world offsets (the box is yawed 90 degrees).
+_SUCCESS_X_RANGE = (-0.0932, 0.0959)
+_SUCCESS_Y_RANGE = (-0.1425, 0.1332)
+_SUCCESS_Z_RANGE = (0.0, 0.11)
 
 _FRANKA_REST_JOINT_POS = {
     "panda_joint1": 0.0,

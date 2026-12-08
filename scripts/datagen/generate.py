@@ -51,6 +51,10 @@ parser.add_argument("--use_lerobot_recorder", action="store_true", help="Whether
 parser.add_argument("--lerobot_dataset_repo_id", type=str, default=None, help="Lerobot Dataset repository ID.")
 parser.add_argument("--lerobot_dataset_fps", type=int, default=60, help="Lerobot Dataset frames per second (one frame per env.step at 60 Hz).")
 
+parser.add_argument("--balance", action="store_true", help="Draw start positions where the dataset is still thin (toy blocks).")
+parser.add_argument("--balance_target", type=int, default=3, help="Demonstrations wanted per cell and object.")
+parser.add_argument("--balance_grid", type=int, default=10, help="Cells per side of each object's area.")
+
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 
@@ -193,6 +197,55 @@ def _any_object_fell(env, object_names, z_threshold: float) -> bool:
     return False
 
 
+def _make_sampler(env, args_cli):
+    """Coverage-balanced sampler, pre-filled with the first frame of every episode when resuming."""
+    from simulator.utils.balanced_sampling import CoverageSampler
+
+    sampler = CoverageSampler(args_cli.balance_grid, args_cli.balance_grid, args_cli.balance_target, env.cfg.seed)
+    if args_cli.record and args_cli.resume:
+        import glob
+
+        import pandas as pd
+
+        root = os.path.join(os.environ.get("HF_LEROBOT_HOME", "datasets"), args_cli.lerobot_dataset_repo_id)
+        names = env.cfg.tracked_object_names
+        columns = ["frame_index"] + [f"object_position.{name}" for name in names]
+        files = sorted(glob.glob(os.path.join(root, "data", "**", "*.parquet"), recursive=True))
+        if not files:
+            raise FileNotFoundError(f"--balance --resume found no episodes under {root}")
+        loaded = 0
+        for file in files:
+            table = pd.read_parquet(file, columns=columns)
+            for _, row in table[table.frame_index == 0].iterrows():
+                sampler.add_existing({n: tuple(float(v) for v in row[f"object_position.{n}"][:2]) for n in names})
+                loaded += 1
+        print(f"[balance] counted {loaded} existing demonstrations from {root}")
+    return sampler
+
+
+def _print_starts(env):
+    """Print where each tracked object of env 0 starts, so failed attempts can be located too."""
+    for name in getattr(env.cfg, "tracked_object_names", ()):
+        p = (env.scene[name].data.root_pos_w - env.scene.env_origins)[0]
+        print(f"START {name} x={p[0].item():.3f} y={p[1].item():.3f}")
+
+
+def _print_ends(env):
+    """Print, per tracked object of env 0, where it ended relative to the storage box (toy blocks only)."""
+    if "storage_box" not in env.scene.keys():
+        return
+    from simulator.datagen.state_machine import toy_blocks_collection as tb
+
+    ranges = (tb._SUCCESS_X_RANGE, tb._SUCCESS_Y_RANGE, tb._SUCCESS_Z_RANGE)
+    box = env.scene["storage_box"].data.root_pos_w[0]
+    for name in getattr(env.cfg, "tracked_object_names", ()):
+        pos = env.scene[name].data.root_pos_w[0]
+        d = (pos - box).tolist()
+        inside = all(low < v < high for v, (low, high) in zip(d, ranges))
+        x, y, _ = (pos - env.scene.env_origins[0]).tolist()
+        print(f"END {name} {'in_box' if inside else 'OUTSIDE'} x={x:.3f} y={y:.3f} dz={d[2]:.3f}")
+
+
 def _on_episode_done(
     env,
     sm,
@@ -217,6 +270,7 @@ def _on_episode_done(
         success_mask = torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
     successes = success_mask.tolist()
     success = any(successes)
+    _print_ends(env)
 
     if env.num_envs == 1:
         print("Episode success!" if success else "Episode failed!")
@@ -245,6 +299,16 @@ def _on_episode_done(
         )
         print(f"Recorded {current_recorded_demo_count} successful demonstrations.")
 
+    sampler = getattr(env, "coverage_sampler", None)
+    if sampler is not None:
+        for env_id, ok in enumerate(successes):
+            sampler.record(env_id, ok)
+        print(f"[balance] {sampler.summary()}")
+        for line in sampler.stuck()[:5]:
+            print(f"[balance] stuck: {line}")
+        if sampler.complete():
+            print(f"[balance] every cell has {sampler.target} demonstrations; raise --balance_target or stop (Ctrl+C).")
+
     # RecorderManager exports the episode from its pre-reset hook.  In
     # particular, LeRobotRecorderManager.finalize() only finalizes the dataset
     # writer; it does not export an episode that never reached reset.  Always
@@ -252,6 +316,7 @@ def _on_episode_done(
     # episode is flushed to parquet/video before leaving the loop.
     env.reset()
     sm.reset()
+    _print_starts(env)
     auto_terminate(env, False)
 
     # This round ran episodes next_episode_idx .. next_episode_idx + num_envs - 1.
@@ -303,8 +368,11 @@ def main():
     # one-time state machine setup (e.g. FK calibration)
     sm = SMClass()
     sm.setup(env)
+    if args_cli.balance:
+        env.coverage_sampler = _make_sampler(env, args_cli)
     env.reset()
     sm.reset()
+    _print_starts(env)
 
     fall_check_object_names = tuple(getattr(sm, "task_object_names", ()))
 
