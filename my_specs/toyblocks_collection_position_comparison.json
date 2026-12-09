@@ -1,0 +1,406 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "store": "stores/toyblocks_sm_v1",
+      "spec": "toyblocks_collection_position_v1",
+      "spec_path": "/home/ai/Fang/physical-ai26-course-project/my_specs/toyblocks_collection_position_v1.ttl",
+      "num_episodes": 175,
+      "errors": [],
+      "violations": [],
+      "warnings": [],
+      "axes": [
+        {
+          "axis": "object_pose",
+          "findings": [],
+          "coverage": [
+            {
+              "object_name": "blue_block",
+              "x_range": [
+                3.35,
+                3.45
+              ],
+              "y_range": [
+                0.75,
+                0.85
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  24,
+                  18,
+                  16
+                ],
+                [
+                  22,
+                  22,
+                  15
+                ],
+                [
+                  23,
+                  15,
+                  20
+                ]
+              ]
+            },
+            {
+              "object_name": "green_block",
+              "x_range": [
+                3.2,
+                3.3
+              ],
+              "y_range": [
+                0.9,
+                1.0
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  25,
+                  28,
+                  31
+                ],
+                [
+                  19,
+                  23,
+                  15
+                ],
+                [
+                  16,
+                  10,
+                  8
+                ]
+              ]
+            },
+            {
+              "object_name": "red_block",
+              "x_range": [
+                3.45,
+                3.55
+              ],
+              "y_range": [
+                0.85,
+                0.95
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  9,
+                  18,
+                  25
+                ],
+                [
+                  19,
+                  28,
+                  18
+                ],
+                [
+                  20,
+                  22,
+                  16
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "store": "stores/toyblocks_sm_v1",
+      "spec": "toyblocks_collection_position_5x5",
+      "spec_path": "/home/ai/Fang/physical-ai26-course-project/my_specs/toyblocks_collection_position_5x5.ttl",
+      "num_episodes": 175,
+      "errors": [],
+      "violations": [
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=1, j=4) x=[3.37, 3.39] y=[0.83, 0.85] has 3 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/blue_block_grid/cell/21"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=2, j=0) x=[3.39, 3.41] y=[0.75, 0.77] has 4 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/blue_block_grid/cell/2"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=2, j=3) x=[3.39, 3.41] y=[0.81, 0.83] has 2 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/blue_block_grid/cell/17"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=4, j=0) x=[3.43, 3.45] y=[0.75, 0.77] has 4 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/blue_block_grid/cell/4"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=4, j=2) x=[3.43, 3.45] y=[0.79, 0.81] has 3 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/blue_block_grid/cell/14"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=1, j=3) x=[3.22, 3.24] y=[0.96, 0.98] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/green_block_grid/cell/16"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=2, j=3) x=[3.24, 3.26] y=[0.96, 0.98] has 4 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/green_block_grid/cell/17"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=3, j=3) x=[3.26, 3.28] y=[0.96, 0.98] has 3 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/green_block_grid/cell/18"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=3, j=4) x=[3.26, 3.28] y=[0.98, 1] has 1 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/green_block_grid/cell/23"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=4, j=3) x=[3.28, 3.3] y=[0.96, 0.98] has 2 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/green_block_grid/cell/19"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=4, j=4) x=[3.28, 3.3] y=[0.98, 1] has 4 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/green_block_grid/cell/24"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=0, j=0) x=[3.45, 3.47] y=[0.85, 0.87] has 1 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/red_block_grid/cell/0"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=1, j=3) x=[3.47, 3.49] y=[0.91, 0.93] has 4 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/red_block_grid/cell/16"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=3, j=0) x=[3.51, 3.53] y=[0.85, 0.87] has 4 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/red_block_grid/cell/3"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=3, j=4) x=[3.51, 3.53] y=[0.93, 0.95] has 4 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/red_block_grid/cell/23"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=4, j=2) x=[3.53, 3.55] y=[0.89, 0.91] has 4 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_collection_position_5x5/red_block_grid/cell/14"
+          ],
+          "verifier": "object_pose"
+        }
+      ],
+      "warnings": [],
+      "axes": [
+        {
+          "axis": "object_pose",
+          "findings": [],
+          "coverage": [
+            {
+              "object_name": "blue_block",
+              "x_range": [
+                3.35,
+                3.45
+              ],
+              "y_range": [
+                0.75,
+                0.85
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  11,
+                  8,
+                  4,
+                  6,
+                  4
+                ],
+                [
+                  7,
+                  5,
+                  10,
+                  13,
+                  10
+                ],
+                [
+                  5,
+                  9,
+                  8,
+                  6,
+                  3
+                ],
+                [
+                  10,
+                  7,
+                  2,
+                  9,
+                  6
+                ],
+                [
+                  8,
+                  3,
+                  9,
+                  7,
+                  5
+                ]
+              ]
+            },
+            {
+              "object_name": "green_block",
+              "x_range": [
+                3.2,
+                3.3
+              ],
+              "y_range": [
+                0.9,
+                1.0
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  7,
+                  10,
+                  10,
+                  12,
+                  8
+                ],
+                [
+                  13,
+                  7,
+                  8,
+                  10,
+                  11
+                ],
+                [
+                  8,
+                  8,
+                  11,
+                  7,
+                  6
+                ],
+                [
+                  7,
+                  0,
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  7,
+                  6,
+                  5,
+                  1,
+                  4
+                ]
+              ]
+            },
+            {
+              "object_name": "red_block",
+              "x_range": [
+                3.45,
+                3.55
+              ],
+              "y_range": [
+                0.85,
+                0.95
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  1,
+                  5,
+                  7,
+                  4,
+                  13
+                ],
+                [
+                  7,
+                  7,
+                  5,
+                  8,
+                  9
+                ],
+                [
+                  8,
+                  10,
+                  16,
+                  7,
+                  4
+                ],
+                [
+                  5,
+                  4,
+                  5,
+                  8,
+                  10
+                ],
+                [
+                  8,
+                  5,
+                  9,
+                  4,
+                  6
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "comparisons": [],
+  "combined": []
+}

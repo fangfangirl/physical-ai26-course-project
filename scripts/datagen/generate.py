@@ -55,10 +55,20 @@ parser.add_argument("--balance", action="store_true", help="Draw start positions
 parser.add_argument("--balance_target", type=int, default=3, help="Demonstrations wanted per cell and object.")
 parser.add_argument("--balance_grid", type=int, default=10, help="Cells per side of each object's area.")
 
+parser.add_argument("--balance_db", help="Shared local SQLite coverage database for fresh collection workers.")
+parser.add_argument("--worker_id", help="Unique shared sampler worker name (usually dataset name).")
+parser.add_argument("--stop_at", help="Finish current episode after this ISO timestamp with timezone.")
+parser.add_argument("--stop_file", help="Finish current episode when this file exists.")
+parser.add_argument("--min_free_gb", type=float, default=40, help="Stop between episodes below this many free GiB.")
+
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 
+if args_cli.balance_db and (not args_cli.balance or args_cli.resume):
+    parser.error("--balance_db requires --balance and a fresh dataset (no --resume)")
 app_launcher_args = vars(args_cli)
+if args_cli.balance_db:
+    app_launcher_args["multi_gpu"] = False
 app_launcher = AppLauncher(app_launcher_args)
 simulation_app = app_launcher.app
 
@@ -199,9 +209,15 @@ def _any_object_fell(env, object_names, z_threshold: float) -> bool:
 
 def _make_sampler(env, args_cli):
     """Coverage-balanced sampler, pre-filled with the first frame of every episode when resuming."""
-    from simulator.utils.balanced_sampling import CoverageSampler
+    from simulator.utils.balanced_sampling import CoverageSampler, SharedCoverageSampler
 
-    sampler = CoverageSampler(args_cli.balance_grid, args_cli.balance_grid, args_cli.balance_target, env.cfg.seed)
+    if args_cli.balance_db:
+        sampler = SharedCoverageSampler(
+            args_cli.balance_db, args_cli.worker_id or args_cli.lerobot_dataset_repo_id,
+            nx=args_cli.balance_grid, ny=args_cli.balance_grid,
+            target=args_cli.balance_target, seed=env.cfg.seed)
+    else:
+        sampler = CoverageSampler(args_cli.balance_grid, args_cli.balance_grid, args_cli.balance_target, env.cfg.seed)
     if args_cli.record and args_cli.resume:
         import glob
 
@@ -302,7 +318,21 @@ def _on_episode_done(
     sampler = getattr(env, "coverage_sampler", None)
     if sampler is not None:
         for env_id, ok in enumerate(successes):
-            sampler.record(env_id, ok)
+            if args_cli.balance_db:
+                outside = []
+                for name in sm.task_object_names:
+                    pos = env.scene[name].data.root_pos_w[env_id]
+                    delta = (pos - env.scene["storage_box"].data.root_pos_w[env_id]).tolist()
+                    from simulator.datagen.state_machine import toy_blocks_collection as tb
+                    limits = (tb._SUCCESS_X_RANGE, tb._SUCCESS_Y_RANGE, tb._SUCCESS_Z_RANGE)
+                    if not all(lo < v < hi for v, (lo, hi) in zip(delta, limits)):
+                        outside.append(name)
+                reason = 'success' if ok else ('outside_box:' + ','.join(outside))
+                if getattr(sm, '_collection_abort_reason', None):
+                    reason = sm._collection_abort_reason
+                sampler.record(env_id, ok, reason=reason)
+            else:
+                sampler.record(env_id, ok)
         print(f"[balance] {sampler.summary()}")
         for line in sampler.stuck()[:5]:
             print(f"[balance] stuck: {line}")
@@ -314,10 +344,22 @@ def _on_episode_done(
     # writer; it does not export an episode that never reached reset.  Always
     # reset here, including after the final attempt, so the final successful
     # episode is flushed to parquet/video before leaving the loop.
+    exported_before = env.recorder_manager.exported_successful_episode_count if args_cli.record else 0
     env.reset()
+    if args_cli.balance_db:
+        exported_after = env.recorder_manager.exported_successful_episode_count if args_cli.record else 0
+        if exported_after - exported_before != sum(successes):
+            raise RuntimeError("Successful episode export count mismatch; shared coverage not confirmed")
+        sampler.confirm_saved()
+        print(f"[balance saved] {sampler.summary()}", flush=True)
     sm.reset()
+    sm._collection_abort_reason = None
     _print_starts(env)
     auto_terminate(env, False)
+    stop_reason = args_cli.collection_stop.reason()
+    if stop_reason:
+        print(f"[collection stop] {stop_reason}; current episode exported.", flush=True)
+        return next_episode_idx, current_recorded_demo_count, start_record_state, True, successes
 
     # This round ran episodes next_episode_idx .. next_episode_idx + num_envs - 1.
     if next_episode_idx + env.num_envs - 1 >= total_episodes:
@@ -350,7 +392,16 @@ def main():
 
     if args_cli.num_demos <= 0:
         raise ValueError("--num_demos must be greater than 0.")
-    episodes = list(range(args_cli.num_demos))
+    episodes = range(args_cli.num_demos)
+    from simulator.utils.collection_control import CollectionStop
+    disk_path = os.environ.get("HF_LEROBOT_HOME", "datasets")
+    os.makedirs(disk_path, exist_ok=True)
+    args_cli.collection_stop = CollectionStop(args_cli.stop_at, disk_path, args_cli.min_free_gb, args_cli.stop_file)
+    stop_reason = args_cli.collection_stop.reason()
+    if stop_reason:
+        print(f"[collection stop] {stop_reason}; no new episode started.")
+        simulation_app.close()
+        return
 
     is_direct_env = "Direct" in task_name
     _configure_env_cfg(env_cfg, args_cli, is_direct_env, output_dir, output_file_name)
@@ -449,6 +500,7 @@ def main():
                             "[INFO] Task object fell off the table; aborting this "
                             "episode and skipping to next."
                         )
+                        sm._collection_abort_reason = "object_fell"
                         sm._episode_done = True
 
                 if rate_limiter:
@@ -462,7 +514,11 @@ def main():
         print(f"\n[ERROR] An error occurred: {e}\n")
         traceback.print_exc()
         print("[INFO] Cleaning up resources...")
+        raise
     finally:
+        sampler = getattr(env, 'coverage_sampler', None)
+        if args_cli.balance_db and sampler is not None:
+            sampler.release()
         signal.signal(signal.SIGINT, original_sigint_handler)
         if args_cli.record and hasattr(env.recorder_manager, "finalize"):
             env.recorder_manager.finalize()

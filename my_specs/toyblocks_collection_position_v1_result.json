@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "store": "stores/toyblocks_sm_v1",
+      "spec": "toyblocks_collection_position_v1",
+      "spec_path": "/home/ai/Fang/physical-ai26-course-project/my_specs/toyblocks_collection_position_v1.ttl",
+      "num_episodes": 175,
+      "errors": [],
+      "violations": [],
+      "warnings": [],
+      "axes": [
+        {
+          "axis": "object_pose",
+          "findings": [],
+          "coverage": [
+            {
+              "object_name": "blue_block",
+              "x_range": [
+                3.35,
+                3.45
+              ],
+              "y_range": [
+                0.75,
+                0.85
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  24,
+                  18,
+                  16
+                ],
+                [
+                  22,
+                  22,
+                  15
+                ],
+                [
+                  23,
+                  15,
+                  20
+                ]
+              ]
+            },
+            {
+              "object_name": "green_block",
+              "x_range": [
+                3.2,
+                3.3
+              ],
+              "y_range": [
+                0.9,
+                1.0
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  25,
+                  28,
+                  31
+                ],
+                [
+                  19,
+                  23,
+                  15
+                ],
+                [
+                  16,
+                  10,
+                  8
+                ]
+              ]
+            },
+            {
+              "object_name": "red_block",
+              "x_range": [
+                3.45,
+                3.55
+              ],
+              "y_range": [
+                0.85,
+                0.95
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  9,
+                  18,
+                  25
+                ],
+                [
+                  19,
+                  28,
+                  18
+                ],
+                [
+                  20,
+                  22,
+                  16
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "comparisons": [],
+  "combined": []
+}

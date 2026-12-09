@@ -1,0 +1,661 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "store": "stores/toyblocks_sm_v1",
+      "spec": "toyblocks_shared_area_5x5",
+      "spec_path": "/home/ai/Fang/physical-ai26-course-project/my_specs/toyblocks_shared_area_5x5.ttl",
+      "num_episodes": 175,
+      "errors": [],
+      "violations": [
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=0, j=0) x=[3.15, 3.24] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/0"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=0, j=1) x=[3.15, 3.24] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/5"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=0, j=2) x=[3.15, 3.24] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/10"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=0, j=3) x=[3.15, 3.24] y=[0.84, 0.92] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/15"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=0, j=4) x=[3.15, 3.24] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/20"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=1, j=0) x=[3.24, 3.33] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=1, j=1) x=[3.24, 3.33] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/6"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=1, j=2) x=[3.24, 3.33] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/11"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=1, j=3) x=[3.24, 3.33] y=[0.84, 0.92] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/16"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=1, j=4) x=[3.24, 3.33] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/21"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=2, j=0) x=[3.33, 3.42] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/2"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=2, j=4) x=[3.33, 3.42] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/22"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=3, j=0) x=[3.42, 3.51] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/3"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=3, j=4) x=[3.42, 3.51] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/23"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=4, j=0) x=[3.51, 3.6] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/4"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=4, j=1) x=[3.51, 3.6] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/9"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=4, j=2) x=[3.51, 3.6] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/14"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=4, j=3) x=[3.51, 3.6] y=[0.84, 0.92] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/19"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=4, j=4) x=[3.51, 3.6] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/blue_block_grid/cell/24"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=0, j=0) x=[3.15, 3.24] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/0"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=0, j=1) x=[3.15, 3.24] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/5"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=0, j=2) x=[3.15, 3.24] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/10"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=1, j=0) x=[3.24, 3.33] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=1, j=1) x=[3.24, 3.33] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/6"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=1, j=2) x=[3.24, 3.33] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/11"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=2, j=0) x=[3.33, 3.42] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/2"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=2, j=1) x=[3.33, 3.42] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/7"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=2, j=2) x=[3.33, 3.42] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/12"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=2, j=3) x=[3.33, 3.42] y=[0.84, 0.92] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/17"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=2, j=4) x=[3.33, 3.42] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/22"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=3, j=0) x=[3.42, 3.51] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/3"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=3, j=1) x=[3.42, 3.51] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/8"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=3, j=2) x=[3.42, 3.51] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/13"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=3, j=3) x=[3.42, 3.51] y=[0.84, 0.92] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/18"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=3, j=4) x=[3.42, 3.51] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/23"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=4, j=0) x=[3.51, 3.6] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/4"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=4, j=1) x=[3.51, 3.6] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/9"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=4, j=2) x=[3.51, 3.6] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/14"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=4, j=3) x=[3.51, 3.6] y=[0.84, 0.92] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/19"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=4, j=4) x=[3.51, 3.6] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/green_block_grid/cell/24"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=0, j=0) x=[3.15, 3.24] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/0"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=0, j=1) x=[3.15, 3.24] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/5"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=0, j=2) x=[3.15, 3.24] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/10"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=0, j=3) x=[3.15, 3.24] y=[0.84, 0.92] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/15"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=0, j=4) x=[3.15, 3.24] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/20"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=1, j=0) x=[3.24, 3.33] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=1, j=1) x=[3.24, 3.33] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/6"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=1, j=2) x=[3.24, 3.33] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/11"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=1, j=3) x=[3.24, 3.33] y=[0.84, 0.92] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/16"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=1, j=4) x=[3.24, 3.33] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/21"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=2, j=0) x=[3.33, 3.42] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/2"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=2, j=1) x=[3.33, 3.42] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/7"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=2, j=2) x=[3.33, 3.42] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/12"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=2, j=3) x=[3.33, 3.42] y=[0.84, 0.92] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/17"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=2, j=4) x=[3.33, 3.42] y=[0.92, 1] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/22"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=3, j=0) x=[3.42, 3.51] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/3"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=3, j=1) x=[3.42, 3.51] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/8"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=3, j=2) x=[3.42, 3.51] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/13"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=4, j=0) x=[3.51, 3.6] y=[0.6, 0.68] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/4"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=4, j=1) x=[3.51, 3.6] y=[0.68, 0.76] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/9"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=4, j=2) x=[3.51, 3.6] y=[0.76, 0.84] has 0 episode(s); needs at least 1",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_shared_area_5x5/red_block_grid/cell/14"
+          ],
+          "verifier": "object_pose"
+        }
+      ],
+      "warnings": [],
+      "axes": [
+        {
+          "axis": "object_pose",
+          "findings": [],
+          "coverage": [
+            {
+              "object_name": "blue_block",
+              "x_range": [
+                3.15,
+                3.6
+              ],
+              "y_range": [
+                0.6,
+                1.0
+              ],
+              "min_episodes_per_cell": 1,
+              "counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  15,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  97,
+                  45,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  15,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "object_name": "green_block",
+              "x_range": [
+                3.15,
+                3.6
+              ],
+              "y_range": [
+                0.6,
+                1.0
+              ],
+              "min_episodes_per_cell": 1,
+              "counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  17,
+                  30,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  56,
+                  72,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "object_name": "red_block",
+              "x_range": [
+                3.15,
+                3.6
+              ],
+              "y_range": [
+                0.6,
+                1.0
+              ],
+              "min_episodes_per_cell": 1,
+              "counts": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  71,
+                  52
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  31,
+                  21
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "comparisons": [],
+  "combined": []
+}

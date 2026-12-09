@@ -84,7 +84,8 @@ test:
 		tests/test_rollout_comparison.py \
 		tests/test_image_augmentation_and_object_property.py \
 		tests/test_episode_buffers.py \
-		tests/test_balanced_sampling.py
+		tests/test_balanced_sampling.py \
+		tests/test_collection_control.py
 
 # Interactive shell with .venv active (exit to leave).
 launch-gen:

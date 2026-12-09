@@ -1,0 +1,4394 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "store": "stores/toyblocks_sm_v1",
+      "spec": "toyblocks_position_v1",
+      "spec_path": "/home/ai/Fang/physical-ai26-course-project/my_specs/toyblocks_position_v1.ttl",
+      "num_episodes": 175,
+      "errors": [],
+      "violations": [
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=0, j=0) x=[3.3, 3.32] y=[0.79, 0.81] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/blue_block_grid/cell/0"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=0, j=1) x=[3.3, 3.32] y=[0.81, 0.83] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/blue_block_grid/cell/3"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=0, j=2) x=[3.3, 3.32] y=[0.83, 0.85] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/blue_block_grid/cell/6"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=1, j=0) x=[3.32, 3.34] y=[0.79, 0.81] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/blue_block_grid/cell/1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=1, j=1) x=[3.32, 3.34] y=[0.81, 0.83] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/blue_block_grid/cell/4"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=1, j=2) x=[3.32, 3.34] y=[0.83, 0.85] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/blue_block_grid/cell/7"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'blue_block' cell (i=2, j=0) x=[3.34, 3.36] y=[0.79, 0.81] has 4 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/blue_block_grid/cell/2"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=0, j=0) x=[3.42, 3.44] y=[0.79, 0.81] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/green_block_grid/cell/0"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=0, j=1) x=[3.42, 3.44] y=[0.81, 0.83] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/green_block_grid/cell/3"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=0, j=2) x=[3.42, 3.44] y=[0.83, 0.85] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/green_block_grid/cell/6"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=1, j=0) x=[3.44, 3.46] y=[0.79, 0.81] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/green_block_grid/cell/1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=1, j=1) x=[3.44, 3.46] y=[0.81, 0.83] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/green_block_grid/cell/4"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=1, j=2) x=[3.44, 3.46] y=[0.83, 0.85] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/green_block_grid/cell/7"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=2, j=0) x=[3.46, 3.48] y=[0.79, 0.81] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/green_block_grid/cell/2"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=2, j=1) x=[3.46, 3.48] y=[0.81, 0.83] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/green_block_grid/cell/5"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'green_block' cell (i=2, j=2) x=[3.46, 3.48] y=[0.83, 0.85] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/green_block_grid/cell/8"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=0, j=0) x=[3.36, 3.38] y=[0.69, 0.71] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/red_block_grid/cell/0"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=0, j=1) x=[3.36, 3.38] y=[0.71, 0.73] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/red_block_grid/cell/3"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=0, j=2) x=[3.36, 3.38] y=[0.73, 0.75] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/red_block_grid/cell/6"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=1, j=0) x=[3.38, 3.4] y=[0.69, 0.71] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/red_block_grid/cell/1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=1, j=1) x=[3.38, 3.4] y=[0.71, 0.73] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/red_block_grid/cell/4"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=1, j=2) x=[3.38, 3.4] y=[0.73, 0.75] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/red_block_grid/cell/7"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=2, j=0) x=[3.4, 3.42] y=[0.69, 0.71] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/red_block_grid/cell/2"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=2, j=1) x=[3.4, 3.42] y=[0.71, 0.73] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/red_block_grid/cell/5"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Violation",
+          "message": "'red_block' cell (i=2, j=2) x=[3.4, 3.42] y=[0.73, 0.75] has 0 episode(s); needs at least 5",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1/spec/toyblocks_position_v1/red_block_grid/cell/8"
+          ],
+          "verifier": "object_pose"
+        }
+      ],
+      "warnings": [
+        {
+          "severity": "Warning",
+          "message": "Episode 0: initial position of 'blue_block' at (3.447235, 0.829086) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 0: initial position of 'green_block' at (3.239902, 0.951661) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 0: initial position of 'red_block' at (3.451945, 0.927335) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 100: initial position of 'blue_block' at (3.416033, 0.841301) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 100: initial position of 'green_block' at (3.297367, 0.924974) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 100: initial position of 'red_block' at (3.530269, 0.85701) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 101: initial position of 'blue_block' at (3.367304, 0.826169) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 101: initial position of 'green_block' at (3.202204, 0.960235) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 101: initial position of 'red_block' at (3.482478, 0.919701) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 102: initial position of 'green_block' at (3.284866, 0.939654) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 102: initial position of 'red_block' at (3.467355, 0.906392) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 103: initial position of 'blue_block' at (3.380701, 0.800896) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 103: initial position of 'green_block' at (3.248573, 0.950284) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 103: initial position of 'red_block' at (3.517315, 0.862964) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 104: initial position of 'blue_block' at (3.376158, 0.828161) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 104: initial position of 'green_block' at (3.216356, 0.968269) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 104: initial position of 'red_block' at (3.454078, 0.93531) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 105: initial position of 'blue_block' at (3.383974, 0.773117) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 105: initial position of 'green_block' at (3.284326, 0.92608) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 105: initial position of 'red_block' at (3.510339, 0.910454) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 106: initial position of 'blue_block' at (3.378896, 0.799742) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 106: initial position of 'green_block' at (3.24415, 0.962151) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 106: initial position of 'red_block' at (3.487378, 0.922661) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 107: initial position of 'blue_block' at (3.375103, 0.752116) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 107: initial position of 'green_block' at (3.215672, 0.918194) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 107: initial position of 'red_block' at (3.450351, 0.901016) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 108: initial position of 'blue_block' at (3.430358, 0.819321) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 108: initial position of 'green_block' at (3.276672, 0.92776) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 108: initial position of 'red_block' at (3.528962, 0.9183) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 109: initial position of 'blue_block' at (3.399402, 0.770625) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 109: initial position of 'green_block' at (3.232027, 0.912063) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 109: initial position of 'red_block' at (3.534476, 0.854879) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 10: initial position of 'blue_block' at (3.378251, 0.754734) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 10: initial position of 'green_block' at (3.264865, 0.948778) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 10: initial position of 'red_block' at (3.538189, 0.9224) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 110: initial position of 'green_block' at (3.251754, 0.909859) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 110: initial position of 'red_block' at (3.536394, 0.864668) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 111: initial position of 'blue_block' at (3.421663, 0.820775) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 111: initial position of 'green_block' at (3.275065, 0.905544) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 111: initial position of 'red_block' at (3.494255, 0.905311) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 112: initial position of 'blue_block' at (3.443685, 0.788906) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 112: initial position of 'green_block' at (3.212005, 0.937198) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 112: initial position of 'red_block' at (3.488592, 0.861486) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 113: initial position of 'blue_block' at (3.38177, 0.800312) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 113: initial position of 'green_block' at (3.229149, 0.900419) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 113: initial position of 'red_block' at (3.513582, 0.937276) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 114: initial position of 'blue_block' at (3.427725, 0.777192) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 114: initial position of 'green_block' at (3.279564, 0.971755) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 114: initial position of 'red_block' at (3.518544, 0.899539) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 115: initial position of 'green_block' at (3.225268, 0.991433) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 115: initial position of 'red_block' at (3.485564, 0.860501) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 116: initial position of 'green_block' at (3.212522, 0.908979) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 116: initial position of 'red_block' at (3.533039, 0.937759) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 117: initial position of 'blue_block' at (3.428724, 0.824575) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 117: initial position of 'green_block' at (3.253297, 0.956285) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 117: initial position of 'red_block' at (3.540437, 0.862465) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 118: initial position of 'blue_block' at (3.427986, 0.788308) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 118: initial position of 'green_block' at (3.220906, 0.918421) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 118: initial position of 'red_block' at (3.450571, 0.896334) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 119: initial position of 'blue_block' at (3.444821, 0.761338) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 119: initial position of 'green_block' at (3.28802, 0.900811) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 119: initial position of 'red_block' at (3.476412, 0.904281) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 11: initial position of 'blue_block' at (3.41403, 0.808973) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 11: initial position of 'green_block' at (3.238261, 0.996405) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 11: initial position of 'red_block' at (3.507131, 0.902396) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 120: initial position of 'blue_block' at (3.401225, 0.809803) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 120: initial position of 'green_block' at (3.245493, 0.922305) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 120: initial position of 'red_block' at (3.457765, 0.9187) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 121: initial position of 'blue_block' at (3.434979, 0.772227) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 121: initial position of 'green_block' at (3.200174, 0.98252) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 121: initial position of 'red_block' at (3.544177, 0.902152) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 122: initial position of 'blue_block' at (3.414582, 0.801469) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 122: initial position of 'green_block' at (3.217567, 0.921671) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 122: initial position of 'red_block' at (3.547451, 0.877804) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 123: initial position of 'blue_block' at (3.367869, 0.763561) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 123: initial position of 'green_block' at (3.284302, 0.906873) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 123: initial position of 'red_block' at (3.487239, 0.884593) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 124: initial position of 'blue_block' at (3.432932, 0.838739) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 124: initial position of 'green_block' at (3.295686, 0.965789) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 124: initial position of 'red_block' at (3.469132, 0.915012) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 125: initial position of 'blue_block' at (3.377547, 0.847066) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 125: initial position of 'green_block' at (3.20563, 0.904413) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 125: initial position of 'red_block' at (3.470105, 0.870431) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 126: initial position of 'blue_block' at (3.391984, 0.787302) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 126: initial position of 'green_block' at (3.205423, 0.930054) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 126: initial position of 'red_block' at (3.544595, 0.864687) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 127: initial position of 'blue_block' at (3.38226, 0.763221) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 127: initial position of 'green_block' at (3.24485, 0.919999) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 127: initial position of 'red_block' at (3.51203, 0.861483) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 128: initial position of 'blue_block' at (3.407933, 0.763174) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 128: initial position of 'green_block' at (3.289906, 0.923104) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 128: initial position of 'red_block' at (3.480845, 0.907328) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 129: initial position of 'blue_block' at (3.371475, 0.767219) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 129: initial position of 'green_block' at (3.226022, 0.946128) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 129: initial position of 'red_block' at (3.507052, 0.860109) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 12: initial position of 'blue_block' at (3.397503, 0.765452) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 12: initial position of 'green_block' at (3.249062, 0.926213) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 12: initial position of 'red_block' at (3.489832, 0.909891) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 130: initial position of 'blue_block' at (3.410931, 0.820207) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 130: initial position of 'green_block' at (3.298792, 0.996779) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 130: initial position of 'red_block' at (3.498307, 0.918391) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 131: initial position of 'blue_block' at (3.401876, 0.838349) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 131: initial position of 'green_block' at (3.256376, 0.902731) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 131: initial position of 'red_block' at (3.502747, 0.911193) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 132: initial position of 'blue_block' at (3.412105, 0.839071) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 132: initial position of 'green_block' at (3.287836, 0.945425) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 132: initial position of 'red_block' at (3.523678, 0.891704) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 133: initial position of 'blue_block' at (3.36264, 0.822421) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 133: initial position of 'green_block' at (3.209647, 0.951497) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 133: initial position of 'red_block' at (3.54522, 0.886293) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 134: initial position of 'green_block' at (3.21843, 0.977199) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 134: initial position of 'red_block' at (3.543004, 0.921684) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 135: initial position of 'blue_block' at (3.412372, 0.781956) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 135: initial position of 'green_block' at (3.253156, 0.969294) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 135: initial position of 'red_block' at (3.509921, 0.909551) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 136: initial position of 'blue_block' at (3.379207, 0.793654) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 136: initial position of 'green_block' at (3.287214, 0.93467) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 136: initial position of 'red_block' at (3.45768, 0.895288) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 137: initial position of 'blue_block' at (3.436711, 0.833829) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 137: initial position of 'green_block' at (3.271657, 0.9237) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 137: initial position of 'red_block' at (3.480115, 0.940455) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 138: initial position of 'blue_block' at (3.449587, 0.788361) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 138: initial position of 'green_block' at (3.266415, 0.972255) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 138: initial position of 'red_block' at (3.513049, 0.880668) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 139: initial position of 'blue_block' at (3.403442, 0.803219) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 139: initial position of 'green_block' at (3.225034, 0.926258) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 139: initial position of 'red_block' at (3.505735, 0.938686) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 13: initial position of 'blue_block' at (3.420947, 0.775371) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 13: initial position of 'green_block' at (3.279725, 0.91757) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 13: initial position of 'red_block' at (3.543651, 0.923204) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 140: initial position of 'blue_block' at (3.448116, 0.824686) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 140: initial position of 'green_block' at (3.233419, 0.90587) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 140: initial position of 'red_block' at (3.503068, 0.936404) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 141: initial position of 'blue_block' at (3.404632, 0.79865) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 141: initial position of 'green_block' at (3.206367, 0.909797) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 141: initial position of 'red_block' at (3.503436, 0.897501) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 142: initial position of 'green_block' at (3.217977, 0.996617) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 142: initial position of 'red_block' at (3.548005, 0.885053) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 143: initial position of 'green_block' at (3.291396, 0.951353) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 143: initial position of 'red_block' at (3.513319, 0.887068) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 144: initial position of 'blue_block' at (3.427195, 0.767459) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 144: initial position of 'green_block' at (3.287515, 0.92479) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 144: initial position of 'red_block' at (3.456985, 0.882461) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 145: initial position of 'blue_block' at (3.416153, 0.840007) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 145: initial position of 'green_block' at (3.283792, 0.995067) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 145: initial position of 'red_block' at (3.502695, 0.891622) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 146: initial position of 'green_block' at (3.259181, 0.943581) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 146: initial position of 'red_block' at (3.54936, 0.947667) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 147: initial position of 'blue_block' at (3.379616, 0.798733) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 147: initial position of 'green_block' at (3.279706, 0.900885) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 147: initial position of 'red_block' at (3.51098, 0.895131) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 148: initial position of 'blue_block' at (3.412334, 0.785918) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 148: initial position of 'green_block' at (3.297969, 0.994609) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 148: initial position of 'red_block' at (3.497185, 0.92464) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 149: initial position of 'blue_block' at (3.371876, 0.795446) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 149: initial position of 'green_block' at (3.288843, 0.994687) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 149: initial position of 'red_block' at (3.480656, 0.939384) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 14: initial position of 'blue_block' at (3.381091, 0.770411) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 14: initial position of 'green_block' at (3.239701, 0.930402) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 14: initial position of 'red_block' at (3.537935, 0.86082) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 150: initial position of 'blue_block' at (3.351039, 0.751298) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 150: initial position of 'green_block' at (3.252547, 0.947157) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 150: initial position of 'red_block' at (3.486375, 0.892948) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 151: initial position of 'blue_block' at (3.397296, 0.835678) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 151: initial position of 'green_block' at (3.278637, 0.935165) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 151: initial position of 'red_block' at (3.465072, 0.933558) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 152: initial position of 'blue_block' at (3.397512, 0.787351) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 152: initial position of 'green_block' at (3.286385, 0.935784) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 152: initial position of 'red_block' at (3.491598, 0.892298) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 153: initial position of 'blue_block' at (3.359902, 0.772325) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 153: initial position of 'green_block' at (3.207278, 0.995252) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 153: initial position of 'red_block' at (3.46036, 0.923983) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 154: initial position of 'blue_block' at (3.36602, 0.820884) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 154: initial position of 'green_block' at (3.214984, 0.917705) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 154: initial position of 'red_block' at (3.536694, 0.874183) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 155: initial position of 'blue_block' at (3.374761, 0.824184) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 155: initial position of 'green_block' at (3.299338, 0.913166) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 155: initial position of 'red_block' at (3.530212, 0.905334) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 156: initial position of 'blue_block' at (3.365221, 0.750394) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 156: initial position of 'green_block' at (3.22462, 0.926752) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 156: initial position of 'red_block' at (3.505975, 0.895152) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 157: initial position of 'blue_block' at (3.427243, 0.844339) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 157: initial position of 'green_block' at (3.272143, 0.900747) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 157: initial position of 'red_block' at (3.535646, 0.942559) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 158: initial position of 'blue_block' at (3.428161, 0.839104) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 158: initial position of 'green_block' at (3.236175, 0.953947) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 158: initial position of 'red_block' at (3.51985, 0.920219) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 159: initial position of 'blue_block' at (3.353538, 0.789714) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 159: initial position of 'green_block' at (3.259385, 0.917125) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 159: initial position of 'red_block' at (3.491904, 0.941237) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 15: initial position of 'blue_block' at (3.412862, 0.814776) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 15: initial position of 'green_block' at (3.299514, 0.92655) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 15: initial position of 'red_block' at (3.511636, 0.918106) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 160: initial position of 'blue_block' at (3.445662, 0.777139) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 160: initial position of 'green_block' at (3.200086, 0.929095) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 160: initial position of 'red_block' at (3.528479, 0.89177) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 161: initial position of 'blue_block' at (3.437862, 0.797334) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 161: initial position of 'green_block' at (3.21038, 0.968322) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 161: initial position of 'red_block' at (3.505128, 0.862263) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 162: initial position of 'blue_block' at (3.356279, 0.789995) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 162: initial position of 'green_block' at (3.234118, 0.942855) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 162: initial position of 'red_block' at (3.549742, 0.913055) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 163: initial position of 'blue_block' at (3.379316, 0.813673) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 163: initial position of 'green_block' at (3.24046, 0.993072) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 163: initial position of 'red_block' at (3.453651, 0.886349) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 164: initial position of 'blue_block' at (3.405909, 0.792098) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 164: initial position of 'green_block' at (3.267025, 0.901036) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 164: initial position of 'red_block' at (3.53261, 0.887607) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 165: initial position of 'blue_block' at (3.420149, 0.830743) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 165: initial position of 'green_block' at (3.241883, 0.904891) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 165: initial position of 'red_block' at (3.50261, 0.884607) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 166: initial position of 'blue_block' at (3.439313, 0.823294) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 166: initial position of 'green_block' at (3.201053, 0.946125) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 166: initial position of 'red_block' at (3.466149, 0.905038) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 167: initial position of 'blue_block' at (3.394491, 0.788054) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 167: initial position of 'green_block' at (3.234963, 0.956778) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 167: initial position of 'red_block' at (3.48143, 0.856253) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 168: initial position of 'blue_block' at (3.427555, 0.806902) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 168: initial position of 'green_block' at (3.238095, 0.922572) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 168: initial position of 'red_block' at (3.453476, 0.93796) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 169: initial position of 'blue_block' at (3.372661, 0.820346) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 169: initial position of 'green_block' at (3.242253, 0.91356) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 169: initial position of 'red_block' at (3.537041, 0.923163) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 16: initial position of 'blue_block' at (3.447622, 0.762296) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 16: initial position of 'green_block' at (3.251233, 0.973421) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 16: initial position of 'red_block' at (3.540484, 0.887765) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 170: initial position of 'blue_block' at (3.393457, 0.78408) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 170: initial position of 'green_block' at (3.280272, 0.935334) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 170: initial position of 'red_block' at (3.514456, 0.940418) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 171: initial position of 'blue_block' at (3.398193, 0.784592) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 171: initial position of 'green_block' at (3.261337, 0.921861) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 171: initial position of 'red_block' at (3.487701, 0.88981) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 172: initial position of 'blue_block' at (3.424758, 0.772908) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 172: initial position of 'green_block' at (3.206486, 0.924025) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 172: initial position of 'red_block' at (3.463034, 0.854184) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 173: initial position of 'blue_block' at (3.449865, 0.790341) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 173: initial position of 'green_block' at (3.21612, 0.960877) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 173: initial position of 'red_block' at (3.546964, 0.86941) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 174: initial position of 'blue_block' at (3.407261, 0.792739) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 174: initial position of 'green_block' at (3.223064, 0.943678) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 174: initial position of 'red_block' at (3.531297, 0.942511) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 17: initial position of 'blue_block' at (3.42103, 0.802455) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 17: initial position of 'green_block' at (3.223867, 0.988709) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 17: initial position of 'red_block' at (3.496591, 0.896408) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 18: initial position of 'blue_block' at (3.413349, 0.771577) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 18: initial position of 'green_block' at (3.297189, 0.971113) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 18: initial position of 'red_block' at (3.470354, 0.861923) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 19: initial position of 'blue_block' at (3.421361, 0.838214) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 19: initial position of 'green_block' at (3.201944, 0.97157) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 19: initial position of 'red_block' at (3.510509, 0.928926) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 1: initial position of 'blue_block' at (3.415909, 0.758345) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 1: initial position of 'green_block' at (3.271358, 0.905563) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 1: initial position of 'red_block' at (3.474912, 0.924197) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 20: initial position of 'blue_block' at (3.402876, 0.78672) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 20: initial position of 'green_block' at (3.216249, 0.995787) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 20: initial position of 'red_block' at (3.532533, 0.922016) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 21: initial position of 'blue_block' at (3.420941, 0.7803) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 21: initial position of 'green_block' at (3.267421, 0.942207) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 21: initial position of 'red_block' at (3.497464, 0.94558) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 22: initial position of 'green_block' at (3.258206, 0.90955) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 22: initial position of 'red_block' at (3.534656, 0.874308) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 23: initial position of 'blue_block' at (3.408798, 0.829938) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 23: initial position of 'green_block' at (3.206261, 0.93337) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 23: initial position of 'red_block' at (3.485477, 0.899398) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 24: initial position of 'blue_block' at (3.392904, 0.776432) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 24: initial position of 'green_block' at (3.242975, 0.911832) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 24: initial position of 'red_block' at (3.527066, 0.863391) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 25: initial position of 'green_block' at (3.212085, 0.991064) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 25: initial position of 'red_block' at (3.503533, 0.931762) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 26: initial position of 'blue_block' at (3.393448, 0.800409) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 26: initial position of 'green_block' at (3.230146, 0.914122) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 26: initial position of 'red_block' at (3.48892, 0.873998) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 27: initial position of 'blue_block' at (3.439498, 0.789501) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 27: initial position of 'green_block' at (3.248631, 0.933262) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 27: initial position of 'red_block' at (3.502366, 0.909413) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 28: initial position of 'blue_block' at (3.396938, 0.846661) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 28: initial position of 'green_block' at (3.268937, 0.933086) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 28: initial position of 'red_block' at (3.513099, 0.920178) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 29: initial position of 'blue_block' at (3.429337, 0.817643) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 29: initial position of 'green_block' at (3.298286, 0.902339) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 29: initial position of 'red_block' at (3.465292, 0.902566) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 2: initial position of 'blue_block' at (3.412889, 0.775449) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 2: initial position of 'green_block' at (3.210378, 0.990509) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 2: initial position of 'red_block' at (3.482454, 0.945673) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 30: initial position of 'blue_block' at (3.410099, 0.757897) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 30: initial position of 'green_block' at (3.231137, 0.944138) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 30: initial position of 'red_block' at (3.47347, 0.906117) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 31: initial position of 'blue_block' at (3.439246, 0.832928) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 31: initial position of 'green_block' at (3.261443, 0.953114) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 31: initial position of 'red_block' at (3.520542, 0.910126) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 32: initial position of 'blue_block' at (3.421041, 0.810117) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 32: initial position of 'green_block' at (3.240703, 0.932947) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 32: initial position of 'red_block' at (3.498708, 0.853813) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 33: initial position of 'blue_block' at (3.445904, 0.786314) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 33: initial position of 'green_block' at (3.249353, 0.906782) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 33: initial position of 'red_block' at (3.505236, 0.887156) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 34: initial position of 'blue_block' at (3.405394, 0.783673) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 34: initial position of 'green_block' at (3.201803, 0.948204) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 34: initial position of 'red_block' at (3.515398, 0.870974) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 35: initial position of 'blue_block' at (3.418464, 0.771768) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 35: initial position of 'green_block' at (3.204426, 0.930369) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 35: initial position of 'red_block' at (3.460812, 0.921542) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 36: initial position of 'blue_block' at (3.421833, 0.784946) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 36: initial position of 'green_block' at (3.219964, 0.924295) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 36: initial position of 'red_block' at (3.518407, 0.899044) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 37: initial position of 'blue_block' at (3.370909, 0.811788) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 37: initial position of 'green_block' at (3.252188, 0.988123) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 37: initial position of 'red_block' at (3.530185, 0.928286) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 38: initial position of 'blue_block' at (3.410183, 0.786466) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 38: initial position of 'green_block' at (3.252076, 0.935591) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 38: initial position of 'red_block' at (3.48095, 0.898663) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 39: initial position of 'blue_block' at (3.408239, 0.842475) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 39: initial position of 'green_block' at (3.277937, 0.923556) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 39: initial position of 'red_block' at (3.528476, 0.866384) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 3: initial position of 'blue_block' at (3.413308, 0.79796) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 3: initial position of 'green_block' at (3.248569, 0.967919) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 3: initial position of 'red_block' at (3.516642, 0.939992) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 40: initial position of 'blue_block' at (3.446758, 0.808161) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 40: initial position of 'green_block' at (3.255836, 0.990637) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 40: initial position of 'red_block' at (3.464917, 0.930643) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 41: initial position of 'blue_block' at (3.354337, 0.762507) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 41: initial position of 'green_block' at (3.23373, 0.926277) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 41: initial position of 'red_block' at (3.533499, 0.874377) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 42: initial position of 'blue_block' at (3.40824, 0.776184) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 42: initial position of 'green_block' at (3.211322, 0.914351) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 42: initial position of 'red_block' at (3.458692, 0.946891) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 43: initial position of 'blue_block' at (3.372524, 0.771671) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 43: initial position of 'green_block' at (3.223379, 0.992821) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 43: initial position of 'red_block' at (3.536787, 0.918116) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 44: initial position of 'blue_block' at (3.36272, 0.818418) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 44: initial position of 'green_block' at (3.293315, 0.940157) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 44: initial position of 'red_block' at (3.471787, 0.88287) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 45: initial position of 'blue_block' at (3.38663, 0.83516) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 45: initial position of 'green_block' at (3.275402, 0.956329) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 45: initial position of 'red_block' at (3.518936, 0.888745) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 46: initial position of 'blue_block' at (3.381544, 0.752967) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 46: initial position of 'green_block' at (3.27938, 0.918583) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 46: initial position of 'red_block' at (3.506092, 0.942257) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 47: initial position of 'blue_block' at (3.419662, 0.790518) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 47: initial position of 'green_block' at (3.277428, 0.901782) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 47: initial position of 'red_block' at (3.476715, 0.901972) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 48: initial position of 'blue_block' at (3.431491, 0.778703) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 48: initial position of 'green_block' at (3.20376, 0.952749) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 48: initial position of 'red_block' at (3.503767, 0.923773) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 49: initial position of 'blue_block' at (3.39871, 0.799641) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 49: initial position of 'green_block' at (3.296467, 0.901643) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 49: initial position of 'red_block' at (3.545904, 0.866176) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 4: initial position of 'blue_block' at (3.35214, 0.763852) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 4: initial position of 'green_block' at (3.260114, 0.95653) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 4: initial position of 'red_block' at (3.526921, 0.87855) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 50: initial position of 'blue_block' at (3.375543, 0.798907) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 50: initial position of 'green_block' at (3.294038, 0.948652) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 50: initial position of 'red_block' at (3.531773, 0.873719) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 51: initial position of 'blue_block' at (3.431423, 0.816266) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 51: initial position of 'green_block' at (3.282051, 0.919976) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 51: initial position of 'red_block' at (3.45609, 0.899409) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 52: initial position of 'blue_block' at (3.359593, 0.788244) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 52: initial position of 'green_block' at (3.248154, 0.995983) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 52: initial position of 'red_block' at (3.506737, 0.856122) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 53: initial position of 'blue_block' at (3.374423, 0.756577) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 53: initial position of 'green_block' at (3.244089, 0.956714) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 53: initial position of 'red_block' at (3.495198, 0.893328) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 54: initial position of 'blue_block' at (3.372382, 0.828703) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 54: initial position of 'green_block' at (3.201839, 0.959559) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 54: initial position of 'red_block' at (3.534342, 0.861192) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 55: initial position of 'blue_block' at (3.396643, 0.84331) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 55: initial position of 'green_block' at (3.227818, 0.920777) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 55: initial position of 'red_block' at (3.52245, 0.897492) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 56: initial position of 'blue_block' at (3.39439, 0.842122) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 56: initial position of 'green_block' at (3.271065, 0.998266) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 56: initial position of 'red_block' at (3.495088, 0.858127) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 57: initial position of 'blue_block' at (3.378155, 0.766858) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 57: initial position of 'green_block' at (3.201577, 0.939628) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 57: initial position of 'red_block' at (3.47469, 0.943225) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 58: initial position of 'blue_block' at (3.374203, 0.771492) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 58: initial position of 'green_block' at (3.254409, 0.945893) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 58: initial position of 'red_block' at (3.509255, 0.865964) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 59: initial position of 'blue_block' at (3.404208, 0.815013) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 59: initial position of 'green_block' at (3.285989, 0.947473) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 59: initial position of 'red_block' at (3.496339, 0.9218) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 5: initial position of 'blue_block' at (3.381928, 0.790494) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 5: initial position of 'green_block' at (3.255641, 0.959275) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 5: initial position of 'red_block' at (3.48364, 0.872303) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 60: initial position of 'blue_block' at (3.401737, 0.836183) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 60: initial position of 'green_block' at (3.260736, 0.94703) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 60: initial position of 'red_block' at (3.534894, 0.869347) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 61: initial position of 'blue_block' at (3.42357, 0.764741) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 61: initial position of 'green_block' at (3.257358, 0.952326) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 61: initial position of 'red_block' at (3.53277, 0.914496) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 62: initial position of 'blue_block' at (3.354928, 0.786386) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 62: initial position of 'green_block' at (3.237142, 0.915765) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 62: initial position of 'red_block' at (3.521941, 0.871735) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 63: initial position of 'blue_block' at (3.427084, 0.82628) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 63: initial position of 'green_block' at (3.284283, 0.906065) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 63: initial position of 'red_block' at (3.548807, 0.902176) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 64: initial position of 'blue_block' at (3.367056, 0.765228) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 64: initial position of 'green_block' at (3.237085, 0.915914) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 64: initial position of 'red_block' at (3.52141, 0.875715) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 65: initial position of 'blue_block' at (3.387084, 0.761337) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 65: initial position of 'green_block' at (3.28523, 0.952943) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 65: initial position of 'red_block' at (3.480603, 0.891409) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 66: initial position of 'blue_block' at (3.353401, 0.761276) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 66: initial position of 'green_block' at (3.207898, 0.942453) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 66: initial position of 'red_block' at (3.486349, 0.850074) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 67: initial position of 'blue_block' at (3.412535, 0.751171) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 67: initial position of 'green_block' at (3.227477, 0.998875) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 67: initial position of 'red_block' at (3.489081, 0.906335) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 68: initial position of 'green_block' at (3.24858, 0.94656) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 68: initial position of 'red_block' at (3.4937, 0.878139) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 69: initial position of 'blue_block' at (3.353682, 0.781199) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 69: initial position of 'green_block' at (3.266711, 0.914456) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 69: initial position of 'red_block' at (3.457746, 0.902423) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 6: initial position of 'blue_block' at (3.364341, 0.757745) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 6: initial position of 'green_block' at (3.264072, 0.939268) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 6: initial position of 'red_block' at (3.51033, 0.946319) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 70: initial position of 'blue_block' at (3.431834, 0.7845) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 70: initial position of 'green_block' at (3.272153, 0.934084) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 70: initial position of 'red_block' at (3.54371, 0.90684) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 71: initial position of 'blue_block' at (3.44932, 0.819808) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 71: initial position of 'green_block' at (3.289071, 0.914438) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 71: initial position of 'red_block' at (3.493216, 0.902186) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 72: initial position of 'blue_block' at (3.36574, 0.761921) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 72: initial position of 'green_block' at (3.249914, 0.929382) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 72: initial position of 'red_block' at (3.477092, 0.947917) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 73: initial position of 'blue_block' at (3.395314, 0.753738) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 73: initial position of 'green_block' at (3.240992, 0.946779) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 73: initial position of 'red_block' at (3.454791, 0.871102) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 74: initial position of 'blue_block' at (3.441707, 0.770437) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 74: initial position of 'green_block' at (3.219874, 0.995696) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 74: initial position of 'red_block' at (3.456731, 0.948636) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 75: initial position of 'blue_block' at (3.435886, 0.752145) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 75: initial position of 'green_block' at (3.265081, 0.909279) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 75: initial position of 'red_block' at (3.537246, 0.867146) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 76: initial position of 'blue_block' at (3.403069, 0.7575) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 76: initial position of 'green_block' at (3.262652, 0.920927) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 76: initial position of 'red_block' at (3.492001, 0.876742) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 77: initial position of 'blue_block' at (3.360863, 0.847581) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 77: initial position of 'green_block' at (3.286809, 0.928628) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 77: initial position of 'red_block' at (3.497486, 0.893329) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 78: initial position of 'blue_block' at (3.380673, 0.840393) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 78: initial position of 'green_block' at (3.258903, 0.911074) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 78: initial position of 'red_block' at (3.46069, 0.884916) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 79: initial position of 'blue_block' at (3.435128, 0.776164) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 79: initial position of 'green_block' at (3.223828, 0.925085) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 79: initial position of 'red_block' at (3.509321, 0.936313) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 7: initial position of 'blue_block' at (3.40217, 0.843062) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 7: initial position of 'green_block' at (3.221688, 0.99634) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 7: initial position of 'red_block' at (3.492305, 0.906784) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 80: initial position of 'blue_block' at (3.439467, 0.847252) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 80: initial position of 'green_block' at (3.27285, 0.926839) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 80: initial position of 'red_block' at (3.534883, 0.943337) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 81: initial position of 'green_block' at (3.240103, 0.944142) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 81: initial position of 'red_block' at (3.475972, 0.887907) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 82: initial position of 'blue_block' at (3.382736, 0.801605) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 82: initial position of 'green_block' at (3.21546, 0.934927) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 82: initial position of 'red_block' at (3.460122, 0.886067) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 83: initial position of 'green_block' at (3.230053, 0.900083) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 83: initial position of 'red_block' at (3.498741, 0.891071) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 84: initial position of 'blue_block' at (3.408563, 0.807225) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 84: initial position of 'green_block' at (3.215616, 0.96046) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 84: initial position of 'red_block' at (3.478092, 0.928339) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 85: initial position of 'blue_block' at (3.375852, 0.823937) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 85: initial position of 'green_block' at (3.203012, 0.942999) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 85: initial position of 'red_block' at (3.505844, 0.893281) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 86: initial position of 'blue_block' at (3.412368, 0.754504) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 86: initial position of 'green_block' at (3.292225, 0.922035) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 86: initial position of 'red_block' at (3.453096, 0.871274) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 87: initial position of 'blue_block' at (3.419081, 0.82951) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 87: initial position of 'green_block' at (3.272163, 0.9676) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 87: initial position of 'red_block' at (3.506706, 0.874345) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 88: initial position of 'blue_block' at (3.384456, 0.777697) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 88: initial position of 'green_block' at (3.255126, 0.93073) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 88: initial position of 'red_block' at (3.492617, 0.864194) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 89: initial position of 'blue_block' at (3.425423, 0.825525) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 89: initial position of 'green_block' at (3.205393, 0.90524) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 89: initial position of 'red_block' at (3.544988, 0.854453) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 8: initial position of 'blue_block' at (3.398698, 0.84887) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 8: initial position of 'green_block' at (3.209663, 0.950448) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 8: initial position of 'red_block' at (3.492157, 0.907091) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 90: initial position of 'blue_block' at (3.363081, 0.804354) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 90: initial position of 'green_block' at (3.258805, 0.931431) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 90: initial position of 'red_block' at (3.454001, 0.882488) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 91: initial position of 'green_block' at (3.248495, 0.994364) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 91: initial position of 'red_block' at (3.5202, 0.900902) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 92: initial position of 'blue_block' at (3.365937, 0.750216) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 92: initial position of 'green_block' at (3.219037, 0.926709) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 92: initial position of 'red_block' at (3.455734, 0.949959) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 93: initial position of 'blue_block' at (3.366355, 0.846464) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 93: initial position of 'green_block' at (3.227703, 0.951913) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 93: initial position of 'red_block' at (3.492287, 0.933229) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 94: initial position of 'blue_block' at (3.368668, 0.77072) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 94: initial position of 'green_block' at (3.2686, 0.911052) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 94: initial position of 'red_block' at (3.460123, 0.947135) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 95: initial position of 'blue_block' at (3.412773, 0.776693) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 95: initial position of 'green_block' at (3.23532, 0.919003) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 95: initial position of 'red_block' at (3.529755, 0.879887) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 96: initial position of 'blue_block' at (3.445102, 0.767217) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 96: initial position of 'green_block' at (3.209236, 0.931547) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 96: initial position of 'red_block' at (3.544244, 0.924139) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 97: initial position of 'blue_block' at (3.354182, 0.758325) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 97: initial position of 'green_block' at (3.262337, 0.953135) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 97: initial position of 'red_block' at (3.508619, 0.93805) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 98: initial position of 'green_block' at (3.207793, 0.924814) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 98: initial position of 'red_block' at (3.542093, 0.943495) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 99: initial position of 'blue_block' at (3.368888, 0.836364) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 99: initial position of 'green_block' at (3.234952, 0.901304) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 99: initial position of 'red_block' at (3.51265, 0.924073) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 9: initial position of 'blue_block' at (3.435213, 0.833197) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 9: initial position of 'green_block' at (3.271979, 0.906712) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        },
+        {
+          "severity": "Warning",
+          "message": "Episode 9: initial position of 'red_block' at (3.5367, 0.862881) is outside the required area; it does not count toward coverage",
+          "focus_nodes": [
+            "http://taica.course/cp/data/toyblocks_sm_v1"
+          ],
+          "verifier": "object_pose"
+        }
+      ],
+      "axes": [
+        {
+          "axis": "object_pose",
+          "findings": [],
+          "coverage": [
+            {
+              "object_name": "blue_block",
+              "x_range": [
+                3.3,
+                3.36
+              ],
+              "y_range": [
+                0.79,
+                0.85
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  0,
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            },
+            {
+              "object_name": "green_block",
+              "x_range": [
+                3.42,
+                3.48
+              ],
+              "y_range": [
+                0.79,
+                0.85
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "object_name": "red_block",
+              "x_range": [
+                3.36,
+                3.42
+              ],
+              "y_range": [
+                0.69,
+                0.75
+              ],
+              "min_episodes_per_cell": 5,
+              "counts": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "comparisons": [],
+  "combined": []
+}
