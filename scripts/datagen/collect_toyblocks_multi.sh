@@ -9,6 +9,7 @@
 #   scripts/datagen/collect_toyblocks_multi.sh fangfang777/toyblocks_wide_v2 "1 2 3" 12 20
 #   scripts/datagen/collect_toyblocks_multi.sh fangfang777/toyblocks_wide_v2 "1 1 2 2 3 3" 12 20
 #
+#   MULTI_EXTRA="--num_envs 2" scripts/datagen/collect_toyblocks_multi.sh ...   # several envs inside each worker (see HANDOFF_COLLECTION.md)
 #   scripts/datagen/collect_toyblocks_multi.sh stop     # finish cleanly (about a minute)
 #
 # Afterwards merge the per-GPU datasets into one (see 改進紀錄.md). Run it again after a stop: the
@@ -26,7 +27,7 @@ STATE=outputs/collect/shared_counts_${REPO_ID//\//_}.json
 
 rm -f outputs/collect/stop
 export COLLECT_MULTI=1 COLLECT_BALANCE_TARGET=$BASE
-export COLLECT_EXTRA="--balance_grid 12 --balance_edge_target $EDGE --balance_state $PWD/$STATE"
+export COLLECT_EXTRA="--balance_grid 12 --balance_edge_target $EDGE --balance_state $PWD/$STATE ${MULTI_EXTRA:-}"
 mkdir -p outputs/collect
 
 w=0
