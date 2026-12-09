@@ -30,13 +30,14 @@ export COLLECT_MULTI=1 COLLECT_BALANCE_TARGET=$BASE
 export COLLECT_EXTRA="--balance_grid 12 --balance_edge_target $EDGE --balance_state $PWD/$STATE ${MULTI_EXTRA:-}"
 mkdir -p outputs/collect
 
-w=0
+w=${WORKER_START:-0}   # WORKER_START=3 adds workers w3, w4, ... to a collection that is already running
 for gpu in $GPUS; do
-    COLLECT_DEVICE="cuda:$gpu" COLLECT_LOGS="outputs/collect/w$w" \
+    # Show the worker only its own GPU: with --device cuda:N Isaac Sim still renders on GPU 0.
+    CUDA_VISIBLE_DEVICES="$gpu" COLLECT_DEVICE=cuda COLLECT_LOGS="outputs/collect/w$w" \
         setsid nohup scripts/datagen/collect_toyblocks.sh "${REPO_ID}_w$w" 100000 50 \
         > "outputs/collect/worker_w$w.log" 2>&1 &
     echo "worker $w: GPU $gpu, dataset ${REPO_ID}_w$w, log outputs/collect/worker_w$w.log"
     w=$((w + 1))
-    sleep 20   # start one after the other so they do not all load the scene at the same moment
+    sleep "${START_GAP:-60}"   # loading the scene takes 3-5 CPU cores for ~1 minute; start one after the other so the peaks do not add up
 done
 echo "Shared counts: $STATE   (watch: grep -a '\[balance\]' outputs/collect/w*/*.log | tail)"
