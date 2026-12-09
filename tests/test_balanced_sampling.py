@@ -118,3 +118,40 @@ def test_shared_workers_count_together(tmp_path):
         assert a.counts[name].sum() == 1
         assert (a.counts[name] == b.counts[name]).all()
         assert a.fails[name].sum() == 1  # b's failure is visible to a too
+
+
+def _total(sampler):
+    return {name: int(c.sum()) for name, c in sampler.counts.items()}
+
+
+def _check_two_envs(sampler):
+    """One round of two envs (lockstep): env 0 succeeds, env 1 fails. Only env 0's positions may be counted,
+    and in the cells they were drawn in (not env 1's)."""
+    drawn = {env_id: sampler.sample(env_id, min_distance=0.10) for env_id in (0, 1)}
+    sampler.record(0, True)
+    sampler.record(1, False)
+    assert _total(sampler) == {name: 1 for name in AREAS}
+    for name in AREAS:
+        cell = sampler._cell(name, *drawn[0][name])
+        assert sampler.counts[name][cell] == 1
+    # the next round: both succeed -> two more demonstrations per object
+    for env_id in (0, 1):
+        sampler.sample(env_id, min_distance=0.10)
+    sampler.record(0, True)
+    sampler.record(1, True)
+    assert _total(sampler) == {name: 3 for name in AREAS}
+
+
+def test_two_envs_in_one_process_are_counted_separately():
+    _check_two_envs(_sampler())
+
+
+def test_two_envs_shared_state_are_counted_separately(tmp_path):
+    sampler = SharedCoverageSampler(str(tmp_path / "state.json"), seed=0)
+    sampler.set_areas(AREAS)
+    _check_two_envs(sampler)
+    # a second process reading the same file sees the same totals
+    other = SharedCoverageSampler(str(tmp_path / "state.json"), seed=1)
+    other.set_areas(AREAS)
+    other.refresh()
+    assert _total(other) == {name: 3 for name in AREAS}
