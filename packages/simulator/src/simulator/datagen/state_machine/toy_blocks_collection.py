@@ -85,13 +85,13 @@ _GRASP_XY_OFFSET_PER_OBJECT: dict[str, tuple[float, float]] = {
     "blue_block": (-0.036, 0.0),
     "red_block": (0.0105, 0.0),
 }
-# Per-object world-frame xy offset added to the storage box position when
-# placing each object. Triangle layout so the three blocks land in clearly
-# separated quadrants of the box rather than along the same line.
+# Per-object world-frame xy offset added to the storage box position when placing each object.
+# The box is long along y, so the blocks are spread along y (blue low, green middle, red high).
+# Close drops made the red block hit the blue one and tip the light box over (extreme-position test).
 _DROP_XY_OFFSET_PER_OBJECT: dict[str, tuple[float, float]] = {
-    "green_block": (-0.05, 0.04),
-    "blue_block": (0.02, 0.0),
-    "red_block": (0.03, 0.04),
+    "green_block": (-0.05, 0.0),
+    "blue_block": (0.02, -0.04),
+    "red_block": (0.03, 0.08),
 }
 
 # Same region as the task's toys_in_box, written as world offsets (the box is yawed 90 degrees).
@@ -112,7 +112,7 @@ _FRANKA_REST_JOINT_POS = {
 }
 
 # Per-object phase durations: hover, approach, grasp, lift, move_above_box, lower, release/retreat
-_PHASE_DURATIONS_PER_OBJECT = (250, 150, 30, 100, 350, 30, 15)
+_PHASE_DURATIONS_PER_OBJECT = (250, 150, 30, 100, 350, 50, 30)
 _PHASES_PER_OBJECT = len(_PHASE_DURATIONS_PER_OBJECT)
 # The 2nd and 3rd object are reached from the storage box, up to ~75 cm away, and the hand only moves
 # about 13 cm/s, so they need a longer hover phase to be on the grasp point before descending.
