@@ -53,6 +53,9 @@ parser.add_argument("--lerobot_dataset_fps", type=int, default=60, help="Lerobot
 
 parser.add_argument("--balance", action="store_true", help="Draw start positions where the dataset is still thin (toy blocks).")
 parser.add_argument("--balance_target", type=int, default=3, help="Demonstrations wanted per cell and object.")
+parser.add_argument("--balance_edge_target", type=int, default=None, help="Demonstrations wanted in the outer ring of cells (default: same as --balance_target).")
+parser.add_argument("--balance_edge_width", type=int, default=1, help="How many rings of cells count as the edge.")
+parser.add_argument("--balance_state", type=str, default=None, help="JSON file shared by several collector processes (one per GPU) so they count together.")
 parser.add_argument("--balance_grid", type=int, default=10, help="Cells per side of each object's area.")
 
 AppLauncher.add_app_launcher_args(parser)
@@ -199,9 +202,16 @@ def _any_object_fell(env, object_names, z_threshold: float) -> bool:
 
 def _make_sampler(env, args_cli):
     """Coverage-balanced sampler, pre-filled with the first frame of every episode when resuming."""
-    from simulator.utils.balanced_sampling import CoverageSampler
+    from simulator.utils.balanced_sampling import CoverageSampler, SharedCoverageSampler
 
-    sampler = CoverageSampler(args_cli.balance_grid, args_cli.balance_grid, args_cli.balance_target, env.cfg.seed)
+    grid = (args_cli.balance_grid, args_cli.balance_grid, args_cli.balance_target)
+    extra = dict(edge_target=args_cli.balance_edge_target, edge_width=args_cli.balance_edge_width)
+    # Different seeds, otherwise workers that start together draw the same positions.
+    seed = (env.cfg.seed or 0) + os.getpid()
+    if args_cli.balance_state:
+        sampler = SharedCoverageSampler(args_cli.balance_state, *grid, seed=seed, **extra)
+    else:
+        sampler = CoverageSampler(*grid, seed=env.cfg.seed, **extra)
     if args_cli.record and args_cli.resume:
         import glob
 
@@ -303,11 +313,14 @@ def _on_episode_done(
     if sampler is not None:
         for env_id, ok in enumerate(successes):
             sampler.record(env_id, ok)
+        if hasattr(sampler, "refresh"):
+            sampler.refresh()
         print(f"[balance] {sampler.summary()}")
         for line in sampler.stuck()[:5]:
             print(f"[balance] stuck: {line}")
         if sampler.complete():
-            print(f"[balance] every cell has {sampler.target} demonstrations; raise --balance_target or stop (Ctrl+C).")
+            print("[balance] every cell reached its target; raise --balance_target or stop (Ctrl+C).")
+    all_cells_full = bool(args_cli.balance_state) and sampler is not None and sampler.complete()
 
     # RecorderManager exports the episode from its pre-reset hook.  In
     # particular, LeRobotRecorderManager.finalize() only finalizes the dataset
@@ -320,8 +333,8 @@ def _on_episode_done(
     auto_terminate(env, False)
 
     # This round ran episodes next_episode_idx .. next_episode_idx + num_envs - 1.
-    if next_episode_idx + env.num_envs - 1 >= total_episodes:
-        print(f"Completed all {total_episodes} episodes. Exiting the app.")
+    if all_cells_full or next_episode_idx + env.num_envs - 1 >= total_episodes:
+        print(f"Completed all {total_episodes} episodes (or every cell is full). Exiting the app.")
         return next_episode_idx, current_recorded_demo_count, start_record_state, True, successes
 
     next_episode_idx += env.num_envs

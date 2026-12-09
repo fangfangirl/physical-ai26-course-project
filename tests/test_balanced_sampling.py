@@ -12,6 +12,7 @@ _spec = importlib.util.spec_from_file_location(
 balanced_sampling = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(balanced_sampling)
 CoverageSampler = balanced_sampling.CoverageSampler
+SharedCoverageSampler = balanced_sampling.SharedCoverageSampler
 
 AREAS = {
     "green_block": (3.18, 3.58, 0.61, 1.00),
@@ -85,3 +86,35 @@ def test_stuck_cells_are_reported_until_they_succeed():
     sampler.sample(0, 0.10)
     sampler.record(0, success=True)
     assert sampler.stuck() == []
+
+
+def test_edge_cells_want_more():
+    sampler = _sampler(target=3, edge_target=5)
+    t = sampler.targets["green_block"]
+    assert t[0, 0] == 5 and t[0, 5] == 5 and t[5, 9] == 5
+    assert t[5, 5] == 3 and t[1, 1] == 3
+    assert not sampler.complete()
+    for name in AREAS:
+        sampler.counts[name][:] = t
+    assert sampler.complete()
+
+
+def test_shared_workers_count_together(tmp_path):
+    path = str(tmp_path / "state.json")
+    a = SharedCoverageSampler(path, seed=1, target=1)
+    b = SharedCoverageSampler(path, seed=2, target=1)
+    a.set_areas(AREAS)
+    b.set_areas(AREAS)
+    # both workers draw before either finishes: they must not pick the same cells
+    pa = a.sample(0, 0.10)
+    pb = b.sample(0, 0.10)
+    for name in AREAS:
+        assert a._cell(name, *pa[name]) != b._cell(name, *pb[name])
+    a.record(0, True)
+    b.record(0, False)
+    a.refresh()
+    b.refresh()
+    for name in AREAS:
+        assert a.counts[name].sum() == 1
+        assert (a.counts[name] == b.counts[name]).all()
+        assert a.fails[name].sum() == 1  # b's failure is visible to a too

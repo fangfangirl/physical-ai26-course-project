@@ -41,8 +41,9 @@ _MAX_ROT_DELTA = 0.08
 _IK_DLS_LAMBDA = 0.01
 
 _HOVER_Z_OFFSET = 0.3
-_GRASP_Z_OFFSET = 0.02
 _LIFT_Z_OFFSET = 0.4
+_CARRY_LIFT_HEIGHT = 0.13  # hand rises this much straight up before moving sideways
+_CARRY_HOLD_STEPS = 20  # extra steps at the top so the arm catches up
 _RELEASE_Z_OFFSET = 0.15
 _GRIPPER_DOWN_ROLL_W = math.pi
 _GRIPPER_DOWN_PITCH_W = 0.0
@@ -53,8 +54,8 @@ _GRIPPER_DOWN_YAW_OFFSET_RANGE = (-0.15, 0.15)
 # lives in env_cfg's ``per_object_yaw_offset``.
 #_GRASP_YAW_OFFSET: float = math.pi / 2.0
 _GRASP_YAW_OFFSET_PER_OBJECT: dict[str, float] = {
-    # Same wrist direction as the cylinder: fingers close along world y. 10/10 vs 7/10 with 0.378 rad.
-    "green_block": math.pi / 2.0,
+    # The bridge sits yawed 18.5 deg in its USD: close square onto two opposite faces (notch is filled by the convexHull collider).
+    "green_block": math.radians(18.5),
     "blue_block": math.pi / 2.0,
     "red_block": 0.0,
 }
@@ -64,24 +65,25 @@ _GRASP_YAW_OFFSET_PER_OBJECT: dict[str, float] = {
 # Triangle) can miss the grip if the fingers land off-centre.
 _GRASP_RETREAT_PER_OBJECT: dict[str, float] = {
     "green_block": 0.0,
-    "blue_block": 0.025,
+    "blue_block": 0.0,
     "red_block": 0.0,
 }
-# Per-object z target during the grasp (close) phase, relative to obj_pos_w.
-# Setting it below ``_GRASP_Z_OFFSET`` lets the EE descend further while the
-# fingers close (helps short / hollow shapes like Bridge); equal to it keeps
-# the EE still while fingers close (helps wide cylinders like the Cylinder USD).
-_GRASP_Z_AT_CLOSE_PER_OBJECT: dict[str, float] = {
-    "green_block": 0.0,
-    "blue_block": _GRASP_Z_OFFSET,
-    "red_block": 0.0,
+# Height of the controlled hand body above the block origin when it stops to grasp
+# (approach and close). The finger pads sit about 10.3 cm below that body. A lower
+# target is unreachable: the arm keeps pushing, tilts and slides a few cm sideways.
+# Fingertip pads end up about 1.2 cm above the table (green 3.6 cm, so the palm
+# clears the 6.4 cm tall bridge).
+_GRASP_Z_PER_OBJECT: dict[str, float] = {
+    "green_block": 0.109,
+    "blue_block": 0.095,
+    "red_block": 0.115,
 }
 # Per-object world-frame xy nudge added to the grasp anchor. Use this when a
 # specific USD's centre-of-mesh is offset from the tag-detected pose.
 _GRASP_XY_OFFSET_PER_OBJECT: dict[str, tuple[float, float]] = {
-    "green_block": (-0.005, -0.01),
-    "blue_block": (-0.04, 0.015),
-    "red_block": (0.0, 0.0),
+    "green_block": (-0.006, 0.0155),
+    "blue_block": (-0.036, 0.0),
+    "red_block": (0.0105, 0.0),
 }
 # Per-object world-frame xy offset added to the storage box position when
 # placing each object. Triangle layout so the three blocks land in clearly
@@ -110,8 +112,11 @@ _FRANKA_REST_JOINT_POS = {
 }
 
 # Per-object phase durations: hover, approach, grasp, lift, move_above_box, lower, release/retreat
-_PHASE_DURATIONS_PER_OBJECT = (250, 100, 30, 100, 250, 50, 30)
+_PHASE_DURATIONS_PER_OBJECT = (250, 150, 30, 100, 350, 30, 15)
 _PHASES_PER_OBJECT = len(_PHASE_DURATIONS_PER_OBJECT)
+# The 2nd and 3rd object are reached from the storage box, up to ~75 cm away, and the hand only moves
+# about 13 cm/s, so they need a longer hover phase to be on the grasp point before descending.
+_HOVER_STEPS_AFTER_FIRST = 360
 
 
 def _constant_gripper(num_envs: int, device: torch.device, value: float) -> torch.Tensor:
@@ -184,7 +189,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
     The action vector is ``[panda_joint1, ..., panda_joint7, gripper]``.
     """
 
-    MAX_STEPS: int = len(_OBJECT_NAMES) * sum(_PHASE_DURATIONS_PER_OBJECT) + 100
+    MAX_STEPS: int = len(_OBJECT_NAMES) * sum(_PHASE_DURATIONS_PER_OBJECT) + (len(_OBJECT_NAMES) - 1) * (_HOVER_STEPS_AFTER_FIRST - _PHASE_DURATIONS_PER_OBJECT[0]) + 100
 
     def __init__(self) -> None:
         self._step_count: int = 0
@@ -201,6 +206,8 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         self._current_object_idx: int = 0
         self._event: int = 0
         self._events_dt: list[int] = list(_PHASE_DURATIONS_PER_OBJECT) * len(_OBJECT_NAMES)
+        for k in range(1, len(_OBJECT_NAMES)):
+            self._events_dt[k * _PHASES_PER_OBJECT] = _HOVER_STEPS_AFTER_FIRST
 
     # ------------------------------------------------------------------
     # StateMachineBase interface
@@ -325,18 +332,20 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         drop_pos_w[:, 1] += drop_dy
 
         if phase_in_cycle == 0:
-            target_pos_w, gripper_cmd = self._phase_move_above_object(obj_pos_w, num_envs, device)
+            target_pos_w, gripper_cmd = self._phase_move_above_object(grasp_anchor_w, num_envs, device)
         elif phase_in_cycle == 1:
-            target_pos_w, gripper_cmd = self._phase_approach_object(grasp_anchor_w, num_envs, device)
+            target_pos_w, gripper_cmd = self._phase_approach_object(
+                grasp_anchor_w, num_envs, device, self._ee_pos_w(robot), _GRASP_Z_PER_OBJECT[obj_name]
+            )
         elif phase_in_cycle == 2:
             target_pos_w, gripper_cmd = self._phase_grasp(
                 grasp_anchor_w,
                 num_envs,
                 device,
-                z_offset=_GRASP_Z_AT_CLOSE_PER_OBJECT.get(obj_name, 0.0),
+                z_offset=_GRASP_Z_PER_OBJECT[obj_name],
             )
         elif phase_in_cycle == 3:
-            target_pos_w, gripper_cmd = self._phase_lift(obj_pos_w, num_envs, device)
+            target_pos_w, gripper_cmd = self._phase_lift(self._ee_pos_w(robot), num_envs, device)
         elif phase_in_cycle == 4:
             target_pos_w, gripper_cmd = self._phase_move_above_box(drop_pos_w, num_envs, device)
         elif phase_in_cycle == 5:
@@ -354,14 +363,20 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         target = obj_pos_w.clone()
         target[:, 2] += _HOVER_Z_OFFSET
         if self._initial_ee_pos_w is not None:
-            denom = max(self._events_dt[self._event] - 1, 1)
+            # arrive 60 steps early and wait there, so the arm has settled before descending
+            denom = max(self._events_dt[self._event] - 1 - 60, 1)
             alpha = min(self._step_count / denom, 1.0)
             target = (1.0 - alpha) * self._initial_ee_pos_w + alpha * target
         return target, _constant_gripper(num_envs, device, _GRIPPER_OPEN)
 
-    def _phase_approach_object(self, obj_pos_w, num_envs, device):
-        target = obj_pos_w.clone()
-        target[:, 2] += _GRASP_Z_OFFSET
+    def _phase_approach_object(self, anchor_pos_w, num_envs, device, ee_pos_w, z_offset: float):
+        # xy stays on the grasp point; only the height is lowered, a little each step
+        if self._step_count == 0:
+            self._approach_start_z = ee_pos_w[:, 2].clone()
+        alpha = min(self._step_count / (self._events_dt[self._event] - 1 - 30), 1.0)
+        target = anchor_pos_w.clone()
+        end_z = target[:, 2] + z_offset
+        target[:, 2] = (1.0 - alpha) * self._approach_start_z + alpha * end_z
         return target, _constant_gripper(num_envs, device, _GRIPPER_OPEN)
 
     def _phase_grasp(self, obj_pos_w, num_envs, device, z_offset: float):
@@ -369,14 +384,21 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         target[:, 2] += z_offset
         return target, _constant_gripper(num_envs, device, _GRIPPER_CLOSE)
 
-    def _phase_lift(self, obj_pos_w, num_envs, device):
-        target = obj_pos_w.clone()
-        target[:, 2] += _LIFT_Z_OFFSET
-        return target, _constant_gripper(num_envs, device, _GRIPPER_CLOSE)
+    def _phase_lift(self, ee_pos_w, num_envs, device):
+        # Straight up: x, y frozen at where the hand closed, so the carried block
+        # clears everything on the table before any sideways motion starts.
+        if self._step_count == 0:
+            self._carry_pos_w = ee_pos_w.clone()
+            self._carry_pos_w[:, 2] += _CARRY_LIFT_HEIGHT
+        return self._carry_pos_w.clone(), _constant_gripper(num_envs, device, _GRIPPER_CLOSE)
 
     def _phase_move_above_box(self, box_pos_w, num_envs, device):
+        # Hold the lifted pose for a moment, then glide sideways over the box.
         target = box_pos_w.clone()
         target[:, 2] += _LIFT_Z_OFFSET
+        n = max(self._events_dt[self._event] - 1 - _CARRY_HOLD_STEPS - 20, 1)
+        alpha = min(max(self._step_count - _CARRY_HOLD_STEPS, 0) / n, 1.0)
+        target = (1.0 - alpha) * self._carry_pos_w + alpha * target
         return target, _constant_gripper(num_envs, device, _GRIPPER_CLOSE)
 
     def _phase_lower_to_release(self, box_pos_w, num_envs, device):

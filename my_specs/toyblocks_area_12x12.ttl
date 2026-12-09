@@ -1,0 +1,48 @@
+# Toy Blocks 擴大蒐集範圍的初始位置覆蓋檢查（每個積木 12×12 格，每格 3.25×3.4 cm）
+# 三個積木的「座標原點」使用相同範圍 x 3.21～3.60、y 0.64～1.05，與 toy_blocks_collection_env_cfg.py 的 pose_ranges 一致；下緣受手臂第 4 關節限制。
+# 每格至少 3 段成功示範（第一階段）。之後可改成 6、10。自訂診斷標準，不是老師指定門檻。
+# 執行：uv run python scripts/store.py verify --store stores/toyblocks_wide_v2 --spec my_specs/toyblocks_area_12x12.ttl
+
+@prefix cp: <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_pose_axis a cp:ObjectPoseAxis .
+
+spec:object_pose_axis cp:hasRequirement spec:green_block_requirement .
+spec:green_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:green_block ;
+    cp:hasAreaConfiguration spec:green_block_area ;
+    cp:minEpisodesPerCell 3 .
+spec:green_block a cp:TaskObject ; cp:name "green_block" .
+spec:green_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:green_block_grid ;
+    cp:areaXMin 3.21 ; cp:areaXMax 3.60 ;
+    cp:areaYMin 0.64 ; cp:areaYMax 1.05 .
+spec:green_block_grid a cp:CoverageGrid ;
+    cp:numCellW 12 ; cp:numCellH 12 .
+
+spec:object_pose_axis cp:hasRequirement spec:blue_block_requirement .
+spec:blue_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:blue_block ;
+    cp:hasAreaConfiguration spec:blue_block_area ;
+    cp:minEpisodesPerCell 3 .
+spec:blue_block a cp:TaskObject ; cp:name "blue_block" .
+spec:blue_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:blue_block_grid ;
+    cp:areaXMin 3.21 ; cp:areaXMax 3.60 ;
+    cp:areaYMin 0.64 ; cp:areaYMax 1.05 .
+spec:blue_block_grid a cp:CoverageGrid ;
+    cp:numCellW 12 ; cp:numCellH 12 .
+
+spec:object_pose_axis cp:hasRequirement spec:red_block_requirement .
+spec:red_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:red_block ;
+    cp:hasAreaConfiguration spec:red_block_area ;
+    cp:minEpisodesPerCell 3 .
+spec:red_block a cp:TaskObject ; cp:name "red_block" .
+spec:red_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:red_block_grid ;
+    cp:areaXMin 3.21 ; cp:areaXMax 3.60 ;
+    cp:areaYMin 0.64 ; cp:areaYMax 1.05 .
+spec:red_block_grid a cp:CoverageGrid ;
+    cp:numCellW 12 ; cp:numCellH 12 .

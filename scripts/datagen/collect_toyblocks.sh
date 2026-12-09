@@ -11,7 +11,7 @@
 # recording can leave the dataset unreadable.
 set -u
 
-STOP_FILE="$(dirname "$0")/../../outputs/collect/stop"
+STOP_FILE="$(cd "$(dirname "$0")/../.." && pwd)/outputs/collect/stop"
 if [ "${1:-}" = stop ]; then
     mkdir -p "$(dirname "$STOP_FILE")" && touch "$STOP_FILE"
     # SIGINT lets generate.py finalize the dataset before it exits.
@@ -34,11 +34,11 @@ cd "$(dirname "$0")/../.." || exit 1
 set +u; source scripts/sim_env.sh >/dev/null; set -u
 
 DATA="$HF_LEROBOT_HOME/$REPO_ID"
-LOGS=outputs/collect
+LOGS=${COLLECT_LOGS:-outputs/collect}
 mkdir -p "$LOGS"
 exec 9>"$LOGS/lock"
 flock -n 9 || { echo "A collection is already running."; exit 1; }
-rm -f "$LOGS/stop"
+[ -z "${COLLECT_MULTI:-}" ] && rm -f "$STOP_FILE"
 
 saved() {
     [ -f "$DATA/meta/info.json" ] || { echo 0; return; }
@@ -58,9 +58,9 @@ while true; do
 
     # generate.py counts --num_demos from the episodes already saved.
     PYTHONUNBUFFERED=1 python scripts/datagen/generate.py \
-        --task HCIS-ToyBlocksCollection-SingleArm-v0 --device cuda --enable_cameras --headless \
+        --task HCIS-ToyBlocksCollection-SingleArm-v0 --device "${COLLECT_DEVICE:-cuda}" --enable_cameras --headless \
         --record --use_lerobot_recorder --lerobot_dataset_repo_id "$REPO_ID" \
-        --balance --balance_target 3 --num_demos $((before + attempts)) "${resume[@]}" >"$log" 2>&1
+        --balance --balance_target "${COLLECT_BALANCE_TARGET:-3}" ${COLLECT_EXTRA:-} --num_demos $((before + attempts)) "${resume[@]}" >"$log" 2>&1
     status=$?
 
     after=$(saved) || { echo "Dataset unreadable after exit $status. Restore it from $DATA.backup."; exit 1; }
@@ -71,7 +71,8 @@ while true; do
         rm -rf "$DATA.backup" && cp -r "$DATA" "$DATA.backup"
         empty_chunks=0
     fi
-    [ -f "$LOGS/stop" ] && { echo "Stopped on request: $after episodes saved."; exit 0; }
+    grep -aq "every cell reached its target" "$log" && { echo "Every cell is full: $after episodes saved."; exit 0; }
+    [ -f "$STOP_FILE" ] && { echo "Stopped on request: $after episodes saved."; exit 0; }
     if [ "$status" -ne 0 ] || [ "$after" -le "$before" ]; then
         empty_chunks=$((empty_chunks + 1))
         if [ "$empty_chunks" -ge 2 ]; then
