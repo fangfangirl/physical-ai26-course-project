@@ -42,7 +42,7 @@
 | 項目 | 設定 |
 |---|---|
 | 架構 | LeRobot 預設（同 §2），decoder 1 層，VAE 開 |
-| `chunk_size` / 推論 | 100；`n_action_steps=1`＋`temporal_ensemble_coeff=0.01` |
+| `chunk_size` / 推論 | 100；訓練時用 LeRobot 預設 `n_action_steps=100`、不開 temporal ensemble（理由見下方） |
 | GPU | 1、2、3，每卡 batch 8 → 總 batch 24（LeRobot 自動乘，**lr 不會自動調**） |
 | lr | 2e-5（backbone 同），固定不衰減。batch 從 8 變 24，所以 lr 調高；這個值未驗證 |
 | 訓練量 | **約 270k 步 = 1 epoch**（640 萬幀 ÷ 24），估約 11 小時。每 25k 步存一次 |
@@ -61,7 +61,7 @@ cd /home/ai/Fang/physical-ai26-course-project
 CUDA_VISIBLE_DEVICES=1,2,3 setsid nohup accelerate launch --multi_gpu --num_processes=3 \
   $(which lerobot-train) \
   --policy.type=act --policy.device=cuda --policy.push_to_hub=false \
-  --policy.chunk_size=100 --policy.n_action_steps=1 --policy.temporal_ensemble_coeff=0.01 \
+  --policy.chunk_size=100 --policy.n_action_steps=100 \
   --policy.optimizer_lr=2e-5 --policy.optimizer_lr_backbone=2e-5 \
   --dataset.repo_id=fangfang777/toyblocks_wide_v2 \
   --steps=270000 --batch_size=8 --save_freq=25000 --num_workers=8 --seed=42 \
@@ -70,6 +70,12 @@ CUDA_VISIBLE_DEVICES=1,2,3 setsid nohup accelerate launch --multi_gpu --num_proc
   --wandb.project=toyblocks-act --wandb.disable_artifact=true \
   > outputs/train/act_wide_v2_base.log 2>&1 &
 ```
+
+**為什麼訓練時不開 temporal ensemble：** `n_action_steps` 和 `temporal_ensemble_coeff` 只影響推論，訓練的 loss 和權重完全一樣。但 `scripts/rollout.py` 遇到開了 ensemble 的 checkpoint，`--policy_action_horizon` 只能用 1。所以訓練時用 LeRobot 預設，之後同一個 checkpoint 可以測兩種推論方式：
+- 每次執行幾步：`--policy_action_horizon` 測 1、16、32、50、100。PickOrange 的 ACT 用 16 會卡住，用 32 才正常。
+- ACT 原論文的 temporal ensemble：複製一份 checkpoint，把 `pretrained_model/config.json` 裡的 `n_action_steps` 改成 1、`temporal_ensemble_coeff` 改成 0.01。
+
+參考：原論文評估時開 ensemble（k=0.01）；LeRobot 官方的 `lerobot/act_aloha_sim_*` 是 100 步、不開 ensemble；示範集數比較那篇沒寫 ACT 的推論設定。
 
 訓練完：用 100k、200k、270k 的 checkpoint 各做 public eval rollout（加 `--video_dir`），看成功率有沒有隨訓練量上升。還在上升就接著跑第 2 個 epoch。
 
