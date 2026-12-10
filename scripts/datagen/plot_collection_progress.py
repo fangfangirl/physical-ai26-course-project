@@ -99,10 +99,10 @@ def main():
     grids = {}
     for name, *_ in NAMES:
         saved, tried = np.zeros((n, n), int), np.zeros((n, n), int)
-        for pos, ok in attempts:
+        for pos, success in attempts:
             j, i = cell(*pos[name])
             tried[j, i] += 1
-            saved[j, i] += ok
+            saved[j, i] += success
         grids[name] = saved, tried
 
     counts_file = Path(f"outputs/collect/shared_counts_{a.repo_id.replace('/', '_')}.json")
