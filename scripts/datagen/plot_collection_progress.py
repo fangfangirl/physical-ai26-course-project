@@ -42,6 +42,24 @@ def read_attempts(logs):
     return out
 
 
+def draw_scatter(ax, attempts, name, color, xe, ye):
+    """One dot per attempt at this block's start; failed episodes as x."""
+    for good, style in [(True, dict(s=9, c=color, alpha=0.55, linewidths=0, label="成功")),
+                        (False, dict(s=110, c="#d7191c", marker="x", linewidths=2.2, label="失敗那集"))]:
+        xy = np.array([pos[name] for pos, s in attempts if s == good]).reshape(-1, 2)
+        ax.scatter(xy[:, 0], xy[:, 1], zorder=3, **style)
+    for v in xe:
+        ax.axvline(v, color="#d5d9de", lw=0.6, zorder=1)
+    for v in ye:
+        ax.axhline(v, color="#d5d9de", lw=0.6, zorder=1)
+    ax.add_patch(plt.Rectangle((xe[1], ye[1]), xe[-2] - xe[1], ye[-2] - ye[1], fill=False, ec="#7a8691", lw=1.2, ls="--", zorder=2))
+    ax.set_xlim(xe[0], xe[-1])
+    ax.set_ylim(ye[0], ye[-1])
+    ax.set_aspect("equal")
+    ax.set_xlabel("X 起始位置（公尺）")
+    ax.set_ylabel("Y 起始位置（公尺）")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("repo_id")
@@ -67,20 +85,7 @@ def main():
         fig, axes = plt.subplots(1, 3, figsize=(21, 8.2))
         fig.subplots_adjust(left=0.05, right=0.98, bottom=0.17, top=0.8, wspace=0.22)
         for ax, (name, label, color) in zip(axes, NAMES):
-            for good, style in [(True, dict(s=9, c=color, alpha=0.55, linewidths=0, label="成功")),
-                                (False, dict(s=110, c="#d7191c", marker="x", linewidths=2.2, label="失敗那集"))]:
-                xy = np.array([pos[name] for pos, s in attempts if s == good]).reshape(-1, 2)
-                ax.scatter(xy[:, 0], xy[:, 1], zorder=3, **style)
-            for v in xe:
-                ax.axvline(v, color="#d5d9de", lw=0.6, zorder=1)
-            for v in ye:
-                ax.axhline(v, color="#d5d9de", lw=0.6, zorder=1)
-            ax.add_patch(plt.Rectangle((xe[1], ye[1]), xe[-2] - xe[1], ye[-2] - ye[1], fill=False, ec="#7a8691", lw=1.2, ls="--", zorder=2))
-            ax.set_xlim(x0 - 0.01, x1 + 0.01)
-            ax.set_ylim(y0 - 0.01, y1 + 0.01)
-            ax.set_aspect("equal")
-            ax.set_xlabel("X 起始位置（公尺）")
-            ax.set_ylabel("Y 起始位置（公尺）")
+            draw_scatter(ax, attempts, name, color, xe, ye)
             ax.set_title(f"{label}｜{ok} 成功、{len(attempts) - ok} 失敗", color=color, fontsize=14, fontweight="bold")
             ax.legend(loc="upper left", bbox_to_anchor=(0, -0.1), ncol=2, frameon=False)
         fig.suptitle(f"{a.repo_id} 起始位置散點圖", fontsize=21, fontweight="bold", y=0.97)
@@ -111,8 +116,8 @@ def main():
         diff = int(np.abs(np.array(shared[name]) - grids[name][0]).sum())
         print(f"{name}: logs {grids[name][0].sum()} saved, counts file {np.sum(shared[name])}, cells differing by {diff} in total")
 
-    fig, axes = plt.subplots(3, 2, figsize=(15, 19))
-    fig.subplots_adjust(left=0.07, right=0.91, bottom=0.13, top=0.88, hspace=0.32, wspace=0.3)
+    fig, axes = plt.subplots(3, 3, figsize=(20, 19))
+    fig.subplots_adjust(left=0.05, right=0.98, bottom=0.13, top=0.88, hspace=0.32, wspace=0.42)
     fail_max = max(1, max(int((t - s).max()) for s, t in grids.values()))
     for row, (name, label, color) in enumerate(NAMES):
         saved, tried = grids[name]
@@ -138,16 +143,24 @@ def main():
             else:
                 title = f"{label}｜失敗那集的起點\n共 {failed.sum()} 次；格內數字＝失敗／總嘗試"
             ax.set_title(title, color=color, fontsize=13, pad=10, fontweight="bold")
+        ax = axes[row, 2]
+        draw_scatter(ax, attempts, name, color, xe, ye)
+        ax.set_title(f"{label}｜每次嘗試的起點\n點＝成功、×＝失敗那集", color=color, fontsize=13, pad=10, fontweight="bold")
+    def colorbar_x(ax):
+        ax.apply_aspect()  # equal aspect shrinks the box; place the bar beside the drawn grid
+        return ax.get_position().x1 + 0.01
+
     for col, (cmap, vmax, label) in enumerate([("YlGnBu", 1, "成功段數 ÷ 該格目標"), ("YlOrRd", fail_max, "失敗次數")]):
-        bar = fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(0, vmax), cmap=cmap), cax=fig.add_axes([0.445 if col == 0 else 0.925, 0.2, 0.012, 0.6]))
+        bar = fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(0, vmax), cmap=cmap), cax=fig.add_axes([colorbar_x(axes[1, col]), 0.2, 0.008, 0.6]))
         bar.set_label(label)
 
     fig.suptitle(f"{a.repo_id} 蒐集進度與失敗位置", fontsize=22, fontweight="bold", y=0.975)
     fig.text(0.5, 0.945, f"{now:%Y/%m/%d %H:%M:%S}（台北）｜已完成 {len(attempts)} 次：成功 {ok}、失敗 {len(attempts) - ok}", ha="center", fontsize=13)
     fig.text(0.5, 0.92, f"每種積木各自 {n} × {n} 格；目標：內部每格 {a.target} 段、最外圈每格 {a.edge_target} 段。X 向右、Y 向上。", ha="center", fontsize=12)
     note = ("左圖：格內數字＝成功段數，顏色＝相對該格目標的進度（深藍＝已達標）；灰格＝尚無成功示範。\n"
-            "右圖：log 只記整集成功或失敗，沒記是哪顆積木沒進盒子，所以失敗那集三顆積木的起點都會標出；灰格＝尚無嘗試。\n"
-            "數字 1/5 代表該格嘗試 5 次、其中 1 次那集失敗；樣本少時不能視為穩定失敗率。位置來自各 worker 的 log，不含進行中的那集。")
+            "中圖：log 只記整集成功或失敗，沒記是哪顆積木沒進盒子，所以失敗那集三顆積木的起點都會標出；灰格＝尚無嘗試。\n"
+            "數字 1/5 代表該格嘗試 5 次、其中 1 次那集失敗；樣本少時不能視為穩定失敗率。位置來自各 worker 的 log，不含進行中的那集。\n"
+            "右圖：每點＝一次嘗試中該積木的起點，灰線同左兩圖的格子，虛線框外＝最外圈。")
     fig.text(0.5, 0.06, note, ha="center", va="center", fontsize=11, linespacing=1.7)
     png = a.out / f"progress_{a.repo_id.split('/')[-1]}_{now:%Y%m%d_%H%M%S}.png"
     fig.savefig(png, dpi=150, facecolor="white")
