@@ -1,4 +1,5 @@
 import math
+import os
 
 import isaaclab.sim as sim_utils
 import torch
@@ -26,6 +27,14 @@ from simulator.tasks.template.single_arm_franka_cfg import (
     SingleArmFrankaTaskSceneCfg,
     SingleArmFrankaTerminationsCfg,
 )
+
+# TOYBLOCKS_LIGHT -> rect_light ranges: (intensity, colour temperature K, excluded intensity, excluded K).
+_LIGHT_MODES = {
+    "default": ((2500.0, 8000.0), (3000.0, 6500.0), None, None),
+    "extreme": ((1500.0, 10000.0), (2200.0, 8000.0), (2500.0, 8000.0), (3000.0, 6500.0)),
+    "extreme2": ((1000.0, 12500.0), (1000.0, 10000.0), (1500.0, 10000.0), (2200.0, 8000.0)),
+}
+_LIGHT = _LIGHT_MODES.get(os.environ.get("TOYBLOCKS_LIGHT"), _LIGHT_MODES["default"])
 
 LIVING_OBJECTS_ROOT = ASSETS_ROOT / "scenes" / "living_room" / "objects"
 
@@ -227,12 +236,17 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 ),
                 # The scene's RectLight, the light the evaluation files randomize. Choose the ranges your data
                 # should cover; the evaluation files use intensity 2500-8000 and 3000-6500 K.
+                # TOYBLOCKS_LIGHT=extreme: only lights OUTSIDE the evaluation range, drawn from a wider one
+                # (intensity 1500-10000, 2200-8000 K; the valid USD colour temperature range is 1000-10000 K).
+                # TOYBLOCKS_LIGHT=extreme2: only lights OUTSIDE the extreme box, drawn from 1000-12500, 1000-10000 K.
                 randomize_light_conditions(
                     "rect_light",
-                    intensity_range=(2500.0, 8000.0),
+                    intensity_range=_LIGHT[0],
                     color_variation=0.0,
                     textures=[],
-                    color_temperature_range=(3000.0, 6500.0),
+                    color_temperature_range=_LIGHT[1],
+                    exclude_intensity_range=_LIGHT[2],
+                    exclude_temperature_range=_LIGHT[3],
                 ),
                 choose_object_reference_forms(self.reference_weights),
             ],

@@ -51,6 +51,8 @@ class randomize_light(ManagerTermBase):
         color_variation: float,
         textures: list[str],
         color_temperature_range: tuple[float, float] | None = None,
+        exclude_intensity_range: tuple[float, float] | None = None,
+        exclude_temperature_range: tuple[float, float] | None = None,
         asset_cfg: SceneEntityCfg = SceneEntityCfg("light"),
     ):
         from .scene_factors import env_prims, is_env_scoped
@@ -63,15 +65,26 @@ class randomize_light(ManagerTermBase):
 
         rng = self._rng
         for prim in prims:
-            prim.GetAttribute("inputs:intensity").Set(rng.uniform(*intensity_range))
+            intensity = rng.uniform(*intensity_range)
 
             offsets = [rng.uniform(-color_variation, color_variation) for _ in range(3)]
             avg = sum(offsets) / 3
             prim.GetAttribute("inputs:color").Set(tuple(max(0.0, min(1.0, 0.75 + o - avg)) for o in offsets))
 
-            if color_temperature_range is not None:
+            temperature = rng.uniform(*color_temperature_range) if color_temperature_range is not None else None
+            if exclude_intensity_range is not None and exclude_temperature_range is not None and temperature is not None:
+                # Keep only lights outside the excluded rectangle (both values inside it = rejected, drawn again).
+                while (
+                    exclude_intensity_range[0] <= intensity <= exclude_intensity_range[1]
+                    and exclude_temperature_range[0] <= temperature <= exclude_temperature_range[1]
+                ):
+                    intensity = rng.uniform(*intensity_range)
+                    temperature = rng.uniform(*color_temperature_range)
+
+            prim.GetAttribute("inputs:intensity").Set(intensity)
+            if temperature is not None:
                 prim.GetAttribute("inputs:enableColorTemperature").Set(True)
-                prim.GetAttribute("inputs:colorTemperature").Set(rng.uniform(*color_temperature_range))
+                prim.GetAttribute("inputs:colorTemperature").Set(temperature)
 
             if textures:
                 prim.GetAttribute("inputs:texture:file").Set(rng.choice(textures))
@@ -83,6 +96,8 @@ def randomize_light_conditions(
     color_variation: float = 0.4,
     textures: list[str] | None = None,
     color_temperature_range: tuple[float, float] | None = None,
+    exclude_intensity_range: tuple[float, float] | None = None,
+    exclude_temperature_range: tuple[float, float] | None = None,
 ) -> EventTerm:
     return EventTerm(
         func=randomize_light,
@@ -93,6 +108,8 @@ def randomize_light_conditions(
             "color_variation": color_variation,
             "textures": textures if textures is not None else DEFAULT_HDR_TEXTURES,
             "color_temperature_range": color_temperature_range,
+            "exclude_intensity_range": exclude_intensity_range,
+            "exclude_temperature_range": exclude_temperature_range,
         },
     )
 
