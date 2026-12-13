@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import math
+import os
 
+import numpy as np
 import torch
 from isaaclab.utils.math import (
     axis_angle_from_quat,
@@ -111,12 +113,49 @@ _FRANKA_REST_JOINT_POS = {
     "panda_finger_joint2": 0.04,
 }
 
+# Hover duration follows the distance to travel. The hand tops out around 0.0022 m/step; 0.0018 leaves margin,
+# also at the 0.9 duration factor (0.002 m/step).
+_HOVER_SPEED = 0.0018  # m/step
+_HOVER_MIN_STEPS = 60  # time for the wrist to turn
+_HOVER_MAX_DIST = 1.0  # m, longest hover assumed by MAX_STEPS
+
+
+def _hover_steps(dist: float, scale: float = 1.0) -> int:
+    """Hover duration for ``dist`` metres, times the random duration factor."""
+    return round(max(_HOVER_MIN_STEPS, math.ceil(dist / _HOVER_SPEED)) * scale)
+
+
 # Per-object phase durations: hover, approach, grasp, lift, move_above_box, lower, release/retreat
-_PHASE_DURATIONS_PER_OBJECT = (250, 150, 30, 100, 350, 50, 30)
+# The hover entry is the worst case (for MAX_STEPS); it is replaced when each hover starts.
+_PHASE_DURATIONS_PER_OBJECT = (_hover_steps(_HOVER_MAX_DIST), 100, 30, 100, 350, 50, 30)
 _PHASES_PER_OBJECT = len(_PHASE_DURATIONS_PER_OBJECT)
-# The 2nd and 3rd object are reached from the storage box, up to ~75 cm away, and the hand only moves
-# about 13 cm/s, so they need a longer hover phase to be on the grasp point before descending.
-_HOVER_STEPS_AFTER_FIRST = 360
+_BASE_EVENTS_DT = list(_PHASE_DURATIONS_PER_OBJECT) * len(_OBJECT_NAMES)
+# Per-episode random duration factor: grasp/lower/retreat (phase 2, 5, 6) are only stretched, [1, 1.1]
+# (lower >= 50, grasp/retreat >= 30); the other phases may also shrink a bit, [0.9, 1.1].
+_MAX_DURATION_SCALE = 1.1
+
+# Optional "settle" gate (TOYBLOCKS_SETTLE=1): before approach (end of hover) and before grasp (end of
+# approach) the timeline pauses on the phase's last target until the hand is there and nearly still.
+_SETTLE_ENABLED = os.environ.get("TOYBLOCKS_SETTLE") == "1"
+_SETTLE_POS_TOL = 0.01  # m, hand-to-target distance (IK delta clamp is 0.018 m/step, so 1 cm is ~half a step)
+_SETTLE_SPEED_TOL = 2e-4  # m/step, hand displacement between two consecutive control steps
+_SETTLE_MAX_WAIT = 60  # steps per switch point, then released anyway so an episode cannot stall
+_SETTLE_PHASES = (0, 1)  # phase_in_cycle values whose last step is gated
+_SETTLE_EXTRA_STEPS = _SETTLE_MAX_WAIT * len(_SETTLE_PHASES) * len(_OBJECT_NAMES) if _SETTLE_ENABLED else 0
+
+
+def _settle_release(max_dist: float, max_speed: float, waited: int) -> bool:
+    """True when the timeline may move on: every env is on target and still, or the wait budget is spent."""
+    if max_dist < _SETTLE_POS_TOL and max_speed < _SETTLE_SPEED_TOL:
+        return True
+    return waited >= _SETTLE_MAX_WAIT
+
+
+def _sample_events_dt(rng: np.random.Generator) -> list[int]:
+    return [
+        round(d * rng.uniform(1.0 if i % _PHASES_PER_OBJECT in (2, 5, 6) else 0.9, _MAX_DURATION_SCALE))
+        for i, d in enumerate(_BASE_EVENTS_DT)
+    ]
 
 
 def _constant_gripper(num_envs: int, device: torch.device, value: float) -> torch.Tensor:
@@ -189,7 +228,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
     The action vector is ``[panda_joint1, ..., panda_joint7, gripper]``.
     """
 
-    MAX_STEPS: int = len(_OBJECT_NAMES) * sum(_PHASE_DURATIONS_PER_OBJECT) + (len(_OBJECT_NAMES) - 1) * (_HOVER_STEPS_AFTER_FIRST - _PHASE_DURATIONS_PER_OBJECT[0]) + 100
+    MAX_STEPS: int = sum(round(d * _MAX_DURATION_SCALE) for d in _BASE_EVENTS_DT) + 100 + _SETTLE_EXTRA_STEPS
 
     def __init__(self) -> None:
         self._step_count: int = 0
@@ -205,9 +244,12 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         self._gripper_down_yaw_offset_w: torch.Tensor | None = None
         self._current_object_idx: int = 0
         self._event: int = 0
-        self._events_dt: list[int] = list(_PHASE_DURATIONS_PER_OBJECT) * len(_OBJECT_NAMES)
-        for k in range(1, len(_OBJECT_NAMES)):
-            self._events_dt[k * _PHASES_PER_OBJECT] = _HOVER_STEPS_AFTER_FIRST
+        self._hold: bool = False  # settle gate: do not advance the timeline this step
+        self._prev_ee_pos_w: torch.Tensor | None = None
+        self._settle_waited: int = 0  # waited steps at the current switch point
+        self._settle_steps: int = 0  # total waited steps this episode
+        self._rng = np.random.default_rng()
+        self._events_dt: list[int] = _sample_events_dt(self._rng)
 
     # ------------------------------------------------------------------
     # StateMachineBase interface
@@ -303,9 +345,6 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         box_pos_w = env.scene[_STORAGE_BOX_NAME].data.root_pos_w.clone()
         robot_root_pos_w = robot.data.root_pos_w.clone()
 
-        if self._step_count == 0 and self._event == 0:
-            self._initial_ee_pos_w = self._ee_pos_w(robot).clone()
-
         phase_in_cycle = self._event % _PHASES_PER_OBJECT
 
         target_quat_w = self._gripper_down_quat_w(
@@ -332,7 +371,9 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         drop_pos_w[:, 1] += drop_dy
 
         if phase_in_cycle == 0:
-            target_pos_w, gripper_cmd = self._phase_move_above_object(grasp_anchor_w, num_envs, device)
+            target_pos_w, gripper_cmd = self._phase_move_above_object(
+                grasp_anchor_w, num_envs, device, self._ee_pos_w(robot)
+            )
         elif phase_in_cycle == 1:
             target_pos_w, gripper_cmd = self._phase_approach_object(
                 grasp_anchor_w, num_envs, device, self._ee_pos_w(robot), _GRASP_Z_PER_OBJECT[obj_name]
@@ -353,27 +394,58 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         else:
             target_pos_w, gripper_cmd = self._phase_retreat(drop_pos_w, num_envs, device)
 
+        if _SETTLE_ENABLED:
+            ee_pos_w = self._ee_pos_w(robot)
+            if phase_in_cycle in _SETTLE_PHASES and self._step_count == self._events_dt[self._event] - 1:
+                dist = torch.linalg.norm(ee_pos_w - target_pos_w, dim=-1).max().item()
+                speed = (
+                    math.inf
+                    if self._prev_ee_pos_w is None
+                    else torch.linalg.norm(ee_pos_w - self._prev_ee_pos_w, dim=-1).max().item()
+                )
+                self._hold = not _settle_release(dist, speed, self._settle_waited)
+                if self._hold:
+                    self._settle_waited += 1
+                    self._settle_steps += 1
+                else:
+                    delta = ee_pos_w - target_pos_w
+                    dxy = torch.linalg.norm(delta[:, :2], dim=-1).max().item()
+                    dz = delta[:, 2].abs().max().item()
+                    print(
+                        f"[settle] object={self._current_object_idx} phase={phase_in_cycle} "
+                        f"waited={self._settle_waited} dist={dist:.4f} speed={speed:.6f} "
+                        f"dxy={dxy:.4f} dz={dz:.4f}"
+                    )
+                    self._settle_waited = 0
+            self._prev_ee_pos_w = ee_pos_w.clone()
+
         return self._joint_position_franka_action(env, target_pos_w, target_quat_w, gripper_cmd)
 
     # ------------------------------------------------------------------
     # Phase helpers
     # ------------------------------------------------------------------
 
-    def _phase_move_above_object(self, obj_pos_w, num_envs, device):
+    def _phase_move_above_object(self, obj_pos_w, num_envs, device, ee_pos_w):
         target = obj_pos_w.clone()
         target[:, 2] += _HOVER_Z_OFFSET
-        if self._initial_ee_pos_w is not None:
-            # arrive 60 steps early and wait there, so the arm has settled before descending
-            denom = max(self._events_dt[self._event] - 1 - 60, 1)
-            alpha = min(self._step_count / denom, 1.0)
-            target = (1.0 - alpha) * self._initial_ee_pos_w + alpha * target
+        if self._step_count == 0:
+            # every object starts from where the hand is now; the slowest env sets the duration
+            self._initial_ee_pos_w = ee_pos_w.clone()
+            dist = torch.linalg.norm(target - ee_pos_w, dim=-1).max().item()
+            steps = _hover_steps(dist, self._rng.uniform(0.9, _MAX_DURATION_SCALE))
+            self._events_dt[self._event] = steps
+            print(f"[hover] object={self._current_object_idx} dist={dist:.3f} steps={steps}")
+        # reach the hover point exactly at the end of the phase; the approach phase absorbs the residual
+        denom = max(self._events_dt[self._event] - 1, 1)
+        alpha = min(self._step_count / denom, 1.0)
+        target = (1.0 - alpha) * self._initial_ee_pos_w + alpha * target
         return target, _constant_gripper(num_envs, device, _GRIPPER_OPEN)
 
     def _phase_approach_object(self, anchor_pos_w, num_envs, device, ee_pos_w, z_offset: float):
         # xy stays on the grasp point; only the height is lowered, a little each step
         if self._step_count == 0:
             self._approach_start_z = ee_pos_w[:, 2].clone()
-        alpha = min(self._step_count / (self._events_dt[self._event] - 1 - 30), 1.0)
+        alpha = min(self._step_count / max(self._events_dt[self._event] - 1, 1), 1.0)
         target = anchor_pos_w.clone()
         end_z = target[:, 2] + z_offset
         target[:, 2] = (1.0 - alpha) * self._approach_start_z + alpha * end_z
@@ -416,7 +488,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
     # ------------------------------------------------------------------
 
     def advance(self) -> None:
-        if self._episode_done:
+        if self._episode_done or self._hold:
             return
 
         self._step_count += 1
@@ -441,6 +513,11 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         self._step_count = 0
         self._episode_done = False
         self._event = 0
+        self._hold = False
+        self._prev_ee_pos_w = None
+        self._settle_waited = 0
+        self._settle_steps = 0
+        self._events_dt = _sample_events_dt(self._rng)
         self._current_object_idx = 0
         self._initial_ee_pos_w = None
         self._gripper_down_yaw_w = None
