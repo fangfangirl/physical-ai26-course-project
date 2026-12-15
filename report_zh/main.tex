@@ -232,7 +232,7 @@ Lab）中，把桌上的三顆積木全部放進收納箱：綠色橋形（bridg
 
 懸停加長到 360 步後，下降前誤差降為 0.5--2.9 cm；移到箱子上方在 250 步時 10 次有 7 次未到位，加長到 350 步後 12 次全部到位；下降由 100 步改為 150 步。這些加長讓手臂走得到、對得準，成功率沒有看到明確提升，卻讓近處的位置等得更久：同一組固定步數要同時適用遠近兩種距離，近處手臂早就到位，仍要等到步數結束。
 
-回頭看 \texttt{wide\_v2} 的示範，手臂在每個懸停點大約原地等待 3 秒（圖~\ref{fig:dwell}，灰底的部分是手臂沒有移動的時間）。對模仿學習來說，相似的畫面和關節狀態之後卻有時不動、有時開始下降，模型難以判斷何時該動。我們因此推測長停頓是第一階段模型停住的原因之一。
+回頭看 \texttt{wide\_v2} 的示範，手臂在每個懸停點大約原地等待 3 秒（圖~\ref{fig:dwell}，灰底的部分是手臂沒有移動的時間）。對模仿學習來說，相似的畫面和關節狀態之後卻有時不動、有時開始下降，模型難以判斷何時該動。我們因此推測長停頓是 M1 停住的原因之一。
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth,height=0.42\textheight,keepaspectratio]{figures/dataset_compare.png}
@@ -283,77 +283,100 @@ Lab）中，把桌上的三顆積木全部放進收納箱：綠色橋形（bridg
 \texttt{sm\_v1} & 175／300 & 無（原版程式：起點 ±5 cm，順序綠→藍→紅） & 早期模型 \\
 \texttt{wide\_v0} & 855／1004 & 起點範圍與燈光加寬、覆蓋平衡抽樣；綠色角度 90° & 分析問題 \\
 \texttt{wide\_v1} & 201／283 & 順序改為藍→紅→綠 & 分析問題 \\
-\texttt{wide\_v2} & 2085／2091 & 瞄準積木中心、各色夾取高度、垂直下降、綠色 18.5°、先抬後移、落點分開、判定同任務；y 範圍改 0.64--1.05；動作階段加長 & 第一階段訓練 \\
-\texttt{nodwell\_v3} & 443／448（訓練用 431 集） & 手臂穩定就進下一步、懸停點 ±3 cm 偏移、下降時間隨機 & finetune \\
+\texttt{wide\_v2} & 2085／2091 & 瞄準積木中心、各色夾取高度、垂直下降、綠色 18.5°、先抬後移、落點分開、判定同任務；y 範圍改 0.64--1.05；動作階段加長 & M1、M2 \\
+\texttt{nodwell\_v3} & 443／448（訓練用 431 集） & 手臂穩定就進下一步、懸停點 ±3 cm 偏移、下降時間隨機 & M3、M4 \\
 \end{longtable}}
 
 訓練用的資料分兩輪收集。第一輪 \texttt{wide\_v2} 重點在資料分布與動作可靠；第二輪 \texttt{nodwell\_v3} 重點在時序。它收集到 443 集，其中 12 集有連續靜止超過 1 秒（60 格）的片段，訓練時排除，所以 finetune 和從零訓練都只用剩下的 431 集。兩輪合計收集 2528 集，實際訓練用 2516 集。所有資料集都在 3 張 RTX 3090 上收集。
 
 \section{Policy Training}\label{policy-training}
 
+本章說明模型、四組訓練實驗的設計與訓練設定，以及推論方式；結果在第 4 章。
+
 \subsection{模型}\label{ux6a21ux578b}
 
-我們使用 LeRobot~\cite{lerobot} 的 ACT（Action Chunking
-Transformer）。輸入為兩張相機影像和關節狀態，影像用 ImageNet 預訓練的
-ResNet-18 編碼，模型一次預測未來 100 步的動作。總參數量約 5200 萬。ACT
-不使用語言指令。
+我們使用 LeRobot~\cite{lerobot} 的 ACT（Action Chunking Transformer）~\cite{act}。輸入是前方與手腕兩張 480×640 的相機影像和 9 維關節狀態，影像用 ImageNet 預訓練的 ResNet-18 編碼；模型一次預測未來 100 步的動作，每步 8 維（7 個關節的目標位置與夾爪）。ACT 不使用語言指令。主要設定見表~\ref{tab:act}。
 
-\subsection{兩階段訓練}\label{ux5169ux968eux6bb5ux8a13ux7df4}
+\begin{table}[H]\centering
+\caption{ACT 的主要設定}\label{tab:act}
+\begin{tabular}{ll}
+\toprule
+設定 & 數值 \\
+\midrule
+影像編碼器 & ResNet-18（ImageNet 預訓練） \\
+Transformer & 隱藏維度 512、encoder 4 層、decoder 1 層、8 個 head \\
+CVAE & 使用，latent 維度 32，KL weight 10 \\
+Chunk size／執行步數 & 100／100 \\
+Optimizer & AdamW，weight decay 1e-4 \\
+總參數量 & 約 5200 萬 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-第一階段用 \texttt{wide\_v2} 從頭訓練。發現停頓的問題後，我們沒有丟掉這個模型，而是以它的權重為起點，用新資料 finetune，沿用它在大範圍資料上學到的部分，訓練步數也少很多（設定見表~\ref{tab:twostage}）。
+\subsection{訓練策略與實驗設計}\label{ux5169ux968eux6bb5ux8a13ux7df4}
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\caption{兩階段訓練設定}\label{tab:twostage}\\
+第 2 章建立了兩個訓練資料集：\texttt{wide\_v2}（2085 集）著重資料範圍與動作可靠；\texttt{nodwell\_v3}（431 集）著重示範時序。我們訓練四個模型（表~\ref{tab:models}），每一組比較對應一個問題：
+
+\begin{itemize}
+\tightlist
+\item M1 對 M2：用原本的資料繼續訓練並更改學習率，能否改善初始模型？
+\item M2 對 M3：兩者的初始權重、學習率、步數都相同，只差微調資料；改善後的示範資料是否更適合學習？
+\item M3 對 M4：沒有第一階段的權重，只用新資料是否也夠？
+\end{itemize}
+
+\begin{table}[H]\centering
+\caption{四個模型的訓練資料與初始權重}\label{tab:models}
+\begin{tabular}{llll}
+\toprule
+模型 & 初始權重 & 訓練資料 & 目的 \\
+\midrule
+M1 & 隨機初始化 & \texttt{wide\_v2} & 初始模型 \\
+M2 & M1 的 75k & \texttt{wide\_v2} & 舊資料繼續訓練（對照組） \\
+M3 & M1 的 75k & \texttt{nodwell\_v3} & 新資料 finetune \\
+M4 & 隨機初始化 & \texttt{nodwell\_v3} & 新資料從零訓練 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+M1 用 \texttt{wide\_v2} 從頭訓練 270000 步，每 5000 步存一個 checkpoint，後續比較採用 75k。M2 和 M3 以它為起點，optimizer 重置、學習率降為 1e-5，訓練 40000 步。M4 不用 M1 的權重，直接用新資料訓練 115000 步；這裡的「從零」指不使用第一階段權重，影像編碼器仍是 ImageNet 預訓練。各模型的設定見表~\ref{tab:twostage}。
+
+\begin{longtable}[]{@{}lllll@{}}
+\caption{四個模型的訓練設定}\label{tab:twostage}\\
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-設定
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-第一階段
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-第二階段（finetune）
-\end{minipage} \\
+設定 & M1 & M2 & M3 & M4 \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-資料 & \texttt{wide\_v2}，2085 集 & \texttt{nodwell\_v3}，431 集 \\
-起點 & 隨機初始化（影像 backbone 預訓練） & 第一階段 75k
-步的權重，optimizer 重置 \\
-學習率 & 2e-5 & 1e-5 \\
-步數 & 270000（選用 75000） & 40000 \\
-Batch size & 8 × 3 GPU & 8 × 3 GPU \\
-Chunk size & 100 & 100 \\
-影像增強 & 關 & 關 \\
-KL weight & 10 & 10 \\
-Seed & 42 & 42 \\
+資料 & \texttt{wide\_v2} & \texttt{wide\_v2} & \texttt{nodwell\_v3} & \texttt{nodwell\_v3} \\
+集數 & 2085 & 2085 & 431 & 431 \\
+初始權重 & 隨機 & M1 75k & M1 75k & 隨機 \\
+學習率 & 2e-5 & 1e-5 & 1e-5 & 2e-5 \\
+訓練步數 & 270000（選用 75000） & 40000 & 40000 & 115000 \\
+Batch size & 8 × 3 GPU & 8 × 3 GPU & 8 × 3 GPU & 8 × 3 GPU \\
+影像增強 & 關 & 關 & 關 & 關 \\
+Seed & 42 & 42 & 42 & 42 \\
 \end{longtable}
 
-第一階段每 5000 步存一個 checkpoint。報告採用 75k。掃描所有 checkpoint 的結果見圖~\ref{fig:sweep}（公開情境，seed
-42、每點 16 集）：70k 以前全部失敗，75k 到 270k 在 0 到 4 集之間跳動，loss
-持續下降（圖~\ref{fig:loss}）但成功率沒有跟著上升。用
-\texttt{nodwell\_v3} finetune 的版本從 5k 步起就是
-16/16；用同一份資料從零訓練的版本在 20k 步仍是 0/16，40k 步起 16/16。
+\subsection{推論方式}\label{ux63a8ux8ad6ux65b9ux5f0f}
 
-\begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{figures/F4_loss.png}
-\caption{兩階段的訓練 loss。}\label{fig:loss}
-\end{figure}
+ACT 每次預測 100 步，但不一定要執行完 100 步才重新看畫面。我們比較兩種做法：
 
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{figures/ckpt_sweep.png}
-\caption{checkpoint 掃描（公開情境、seed 42、每點 16 集）。左：第一階段；右：finetune 與從零訓練。}\label{fig:sweep}
-\end{figure}
+\begin{itemize}
+\tightlist
+\item \textbf{固定執行步數（action horizon）}：每次預測後只執行前 $k$ 步（$k$ = 100、50、25、10），再重新預測。$k$ 越小，重新參考畫面的頻率越高。
+\item \textbf{Temporal ensemble}：每一步都重新預測，把不同時間點對同一步動作的預測加權平均，使動作更平滑。
+\end{itemize}
 
-為了分辨進步來自新資料還是 finetune
-本身，我們另外用完全相同的第二階段設定，只以 \texttt{wide\_v2} 做
-finetune 作為對照組（結果見 \ref{ux6539ux9032ux8207ux5c0dux7167} 節）。
+第 4 章的模型比較使用 temporal ensemble；兩種做法的差異在 \ref{ux63a8ux8ad6ux65b9ux5f0fux7684ux5f71ux97ff} 節。
 
 \section{Experimental Results}\label{experimental-results}
 
-\subsection{資料覆蓋驗證}\label{ux8cc7ux6599ux8986ux84cbux9a57ux8b49}
+\subsection{實驗設定與評估指標}\label{evalsetup}
+
+公開評估使用課程提供的環境，seed 42--45 各 16 集，共 64 集，時限 60 秒；同一個 seed 下各模型的起始擺放完全相同。另外有 228 集自訂情境（\ref{ux7a69ux5065ux5ea6ux8207ux5931ux6557ux5206ux6790} 節）。成功率 = 成功集數 / 總集數，一集成功的條件是三顆積木在時限內都放進收納箱（\ref{task-description} 節的條件）；信賴區間為 95\% Wilson 區間。除 \ref{ux63a8ux8ad6ux65b9ux5f0fux7684ux5f71ux97ff} 節外，推論都使用 temporal ensemble。
+
+\subsection{資料集覆蓋驗證}\label{ux8cc7ux6599ux8986ux84cbux9a57ux8b49}
 
 我們用課程提供的 \texttt{store.py\ ingest} 和 \texttt{verify}
 檢查兩個軸：積木起始位置和燈光。指令說法這個軸我們不列為要求，因為 ACT
@@ -388,12 +411,10 @@ Image Augmentations（燈光） & 強度 2500--8000、色溫 3000--6500 K 切成
 cm，比這個方框小，所以「每格都有示範」代表評估抽到的任何起點附近都有示範。12×12
 是收集時平衡抽樣使用的格子；每格 3
 集是我們訂的下限，沒有用實驗比較過其他數字。\texttt{wide\_v2}
-實際上每格至少有 11 集。我們也試過 10×10 格：\texttt{nodwell\_v3} 會有
-7--9 格不足，因為收集和驗證的格線沒有對齊，判定會隨切法改變。
+實際上每格至少有 11 集。
 
 燈光範圍。
-與公開評估的燈光隨機範圍相同；這個範圍本身已經包含明顯偏暗、偏暖和偏冷的情況。我們另外收過超出此範圍的極端燈光資料，但沒有用於訓練：改進後的模型在範圍外的偏暗、極暗、暖色和冷色測試（4.5
-節）已全部成功。之後也補測了偏亮和超亮兩組，同樣全部成功。
+與公開評估的燈光隨機範圍相同；這個範圍本身已經包含明顯偏暗、偏暖和偏冷的情況。M3 在範圍外的偏暗、極暗、暖色和冷色測試（\ref{ux7a69ux5065ux5ea6ux8207ux5931ux6557ux5206ux6790} 節）已全部成功，之後補測的偏亮和超亮兩組也全部成功。
 
 結果見表~\ref{tab:cov}：
 
@@ -410,96 +431,126 @@ Object Poses & 三顆皆 144/144，\textbf{通過} & 三顆皆 144/144，\textbf
 \end{longtable}
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.48\linewidth,height=0.42\textheight,keepaspectratio]{figures/pose_12x12_min3__green_block.png}\hfill
-\includegraphics[width=0.48\linewidth,height=0.42\textheight,keepaspectratio]{figures/pose_12x12_min3__blue_block.png}\hfill
-\includegraphics[width=0.48\linewidth,height=0.42\textheight,keepaspectratio]{figures/pose_12x12_min3__red_block.png}\hfill
-\includegraphics[width=0.48\linewidth,height=0.42\textheight,keepaspectratio]{figures/lighting_5x5_min5__rect_light.png}
+\includegraphics[width=0.36\linewidth,height=0.26\textheight,keepaspectratio]{figures/pose_12x12_min3__green_block.png}\hspace{1em}
+\includegraphics[width=0.36\linewidth,height=0.26\textheight,keepaspectratio]{figures/pose_12x12_min3__blue_block.png}\hfill
+\includegraphics[width=0.36\linewidth,height=0.26\textheight,keepaspectratio]{figures/pose_12x12_min3__red_block.png}\hspace{1em}
+\includegraphics[width=0.36\linewidth,height=0.26\textheight,keepaspectratio]{figures/lighting_5x5_min5__rect_light.png}
 \caption{覆蓋圖（三顆積木位置與燈光）。}\label{fig:coverage}
 \end{figure}
 
-兩個資料集收集完時都通過兩項要求。但 \texttt{nodwell\_v3} 排除 12 集靜止過長的 episode 後，訓練實際用的 431 集在位置上有 9--12 格剩 2 集，低於每格 3 集的下限，燈光仍然通過。這 12 集是因為停頓被排除，而不是因為位置，所以缺口的格子是被連帶拿掉的。\texttt{wide\_v2} 的覆蓋情形見圖~\ref{fig:coverage}。然而下一節顯示，用 \texttt{wide\_v2}
-訓練出的策略表現並不好；規模只有約五分之一的
-\texttt{nodwell\_v3}，finetune 後在公開情境全部成功。
+收集完成時，兩個資料集都通過兩項要求。但 \texttt{nodwell\_v3} 排除 12 集靜止過長的 episode 後，訓練實際用的 431 集在位置上有 9--12 格剩 2 集，低於每格 3 集的下限，燈光仍然通過。這 12 集是因為停頓被排除，而不是因為位置，所以缺口的格子是被連帶拿掉的。\texttt{wide\_v2} 的覆蓋情形見圖~\ref{fig:coverage}。下一節顯示，通過全部要求的 \texttt{wide\_v2} 訓練出的 M1 表現並不好；位置覆蓋未完全達標、規模只有約五分之一的 \texttt{nodwell\_v3}，卻讓 M3、M4 在公開情境全部成功（\ref{ux6539ux9032ux8207ux5c0dux7167} 節）。
 
-\subsection{通過驗證，策略卻表現不佳}\label{ux901aux904eux9a57ux8b49ux7b56ux7565ux537bux8868ux73feux4e0dux4f73}
+\subsection{初始模型表現與失敗分析}\label{ux901aux904eux9a57ux8b49ux7b56ux7565ux537bux8868ux73feux4e0dux4f73}
 
-用 \texttt{wide\_v2} 訓練的 75k checkpoint，在公開情境（temporal
-ensemble、seed 42--45 各 16 集）只成功 26/64（41\%，95\% 信賴區間
-29--53\%），各 seed 為 3、10、8、5（每組 16 集）。
+\textbf{訓練收斂與成功率。} M1 的訓練 loss 持續下降（圖~\ref{fig:loss}），但 rollout 的成功率沒有跟著上升。每 5000 步存的 checkpoint 在公開情境（seed 42、每點 16 集）的結果見圖~\ref{fig:sweep}：70k 以前全部失敗，75k 到 270k 在 0 到 4 集之間跳動。較低的 loss 不代表較高的成功率，所以只看訓練 loss 無法選 checkpoint。
 
-失敗大多不是因為超出覆蓋範圍。 我們用
-\texttt{store.py\ compare} 把 rollout 的起始條件和 \texttt{wide\_v2}
-的覆蓋格子（位置 12×12、燈光 5×5）比對。公開情境與自訂情境共 292 集，
-其中 196 集的位置與燈光都落在已覆蓋的格子內，只成功 83 集（42\%）；超出覆蓋的
-96 集成功 20 集（21\%）。超出覆蓋時確實更差（主要是燈光），但 189 次失敗中仍有
-113 次發生在覆蓋範圍內。
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{figures/F4_loss.png}
+\caption{M1 與 M3 的訓練 loss。}\label{fig:loss}
+\end{figure}
 
-失敗集中在後面的步驟。 公開情境 64
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/ckpt_sweep.png}
+\caption{checkpoint 掃描（公開情境、seed 42、每點 16 集）。左：第一階段；右：finetune 與從零訓練。}\label{fig:sweep}
+\end{figure}
+
+後續採用的 75k checkpoint 在公開情境（seed 42--45 各 16 集）只成功 26/64（41\%，95\% 信賴區間 29--53\%），各 seed 為 3、10、8、5。
+
+\textbf{失敗大多不是因為超出覆蓋範圍。} 我們用
+\texttt{store.py\ compare} 把每集 rollout 的起始條件和 \texttt{wide\_v2}
+的覆蓋格子（位置 12×12、燈光 5×5）比對，把公開情境與自訂情境共 292 集分成「都在覆蓋內」和「有任一項超出覆蓋」兩組（表~\ref{tab:covfail}）。
+
+\begin{table}[H]\centering
+\caption{M1：起始條件在覆蓋內外的成功率}\label{tab:covfail}
+\begin{tabular}{llrrr}
+\toprule
+條件 & 組別 & 集數 & 成功 & 成功率 \\
+\midrule
+位置 & 在覆蓋內 & 284 & 100 & 35\% \\
+ & 超出覆蓋 & 8 & 3 & 38\% \\
+燈光 & 在覆蓋內 & 200 & 85 & 43\% \\
+ & 超出覆蓋 & 92 & 18 & 20\% \\
+位置與燈光合計 & 兩項都在覆蓋內 & 196 & 83 & 42\% \\
+ & 任一項超出覆蓋 & 96 & 20 & 21\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+超出覆蓋的主要是燈光：位置超出的只有 8 集，成功率和覆蓋內差不多；燈光超出的 92 集成功率較低（20\% 對 43\%）。即使把兩項都在覆蓋內的 196 集單獨看，仍有 113 次失敗（成功率 42\%），佔全部 189 次失敗的 60\%。我們選的位置與燈光覆蓋指標，無法解釋 M1 的大部分失敗。
+
+\textbf{失敗集中在後面的步驟。} 公開情境 64
 集中，各顆積木最後在箱內的次數：藍色 64/64、紅色 40/64、綠色
 27/64（依示範順序為藍 → 紅 →
 綠）。第一顆全部成功，越後面的步驟失敗越多。
 
-第一階段的 loss 無法預測 rollout。 loss
-持續下降，但 75k 之後的成功集數仍在 0 到 4
-之間跳動（圖~\ref{fig:sweep}）。
+\textbf{推測原因。} 觀看多個 rollout 影片之後，我們發現多個都是在執行第二個失敗，\ref{ux793aux7bc4ux4e2dux7684ux505cux9813ux8207ux7b2cux4e8cux8f2aux6536ux96c6} 節的長停頓是主要問題：手臂靜止時，影像和關節狀態幾乎不變，模型容易學到「停著不動」。覆蓋驗證只檢查起始條件（位置、燈光、指令），看不到示範在時間上的特性。這個推測由 \ref{ux6539ux9032ux8207ux5c0dux7167} 節的實驗檢驗。
 
-推測原因。 檢視示範後，我們認為 \ref{ux793aux7bc4ux4e2dux7684ux505cux9813ux8207ux7b2cux4e8cux8f2aux6536ux96c6} 節的長停頓是主要問題：手臂靜止時，影像和關節狀態幾乎不變，模型容易學到「停著不動」。覆蓋驗證只檢查起始條件（位置、燈光、指令），看不到示範在時間上的特性。這個推測由
-4.3 的實驗檢驗。
+\subsection{示範資料改善的有效性}\label{ux6539ux9032ux8207ux5c0dux7167}
 
-\subsection{改進與對照}\label{ux6539ux9032ux8207ux5c0dux7167}
+\subsubsection{新舊資料的對照}
 
 以下所有評估都使用公開情境、60 秒時限、temporal ensemble，seed 42--45 各
-16 集。同一個 seed 下，各模型面對完全相同的起始擺放（表~\ref{tab:main}）。
+16 集（表~\ref{tab:main}）。
 
 \begin{longtable}[]{@{}llll@{}}
-\caption{各模型在公開情境的成功率}\label{tab:main}\\
+\caption{四個模型在公開情境的成功率}\label{tab:main}\\
 \toprule\noalign{}
 模型 & 成功 & 95\% 信賴區間 & 只看 seed 43--45 \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-第一階段 75k & 26/64 & 29--53\% & 23/48 \\
-75k ＋ \texttt{wide\_v2} finetune（對照組） & 8/64 & 6--23\% & 7/48 \\
-75k ＋ \texttt{nodwell\_v3} finetune & \textbf{64/64} & 94--100\% &
+M1：\texttt{wide\_v2} 從零（75k） & 26/64 & 29--53\% & 23/48 \\
+M2：M1 ＋ \texttt{wide\_v2} finetune & 8/64 & 6--23\% & 7/48 \\
+M3：M1 ＋ \texttt{nodwell\_v3} finetune & \textbf{64/64} & 94--100\% &
 48/48 \\
-只用 \texttt{nodwell\_v3} 從零訓練 & \textbf{64/64} & 94--100\% &
+M4：\texttt{nodwell\_v3} 從零 & \textbf{64/64} & 94--100\% &
 48/48 \\
 \end{longtable}
 
-對照組和改進後的模型只差在 finetune
-資料。用舊資料繼續訓練沒有改善，反而比 75k
-差；用新資料則全部成功。因此進步來自新資料，而不是 finetune 這個做法。只用新資料從零訓練 115k 步，在公開情境同樣 64/64，不需要第一階段的權重。
+M1 對 M2：用舊資料繼續訓練並降低學習率沒有改善，成功率由 41\% 降到 13\%。M2 對 M3：兩者的初始權重、學習率與步數相同，只差微調資料，用舊資料是 8/64，用新資料是 64/64，所以進步來自新資料，而不是 finetune 這個做法。
 
-新資料只有 443
-集，規模約為舊資料的五分之一，兩者通過相同的覆蓋要求，結果卻差很多。這表示覆蓋驗證通過與否，無法單獨預測策略的成敗。
+新資料只有 431 集，規模約為舊資料的五分之一，位置覆蓋還沒有完全達標，結果卻比通過全部要求的舊資料好很多。這表示資料量和我們選的覆蓋指標，都無法單獨預測策略的成敗。M3 完成一集的過程見圖~\ref{fig:rollout}。
 
-覆蓋比較。 改進後模型的 292 集（公開情境與自訂情境）以
-\texttt{nodwell\_v3} 或 \texttt{wide\_v2}
-為參照，結果相同：位置與燈光都在覆蓋內為
-193/196（98\%），任一項超出覆蓋為
-91/96（95\%）（算法見圖~\ref{fig:covhow}）。超出覆蓋時成功率只略低；唯一明顯下降的是位置超出收集範圍（4/8）。
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/rollout_frames.png}
+\caption{M3 在公開情境的 rollout 連續截圖（seed 42、第 1 集，前方相機）。}\label{fig:rollout}
+\end{figure}
+
+\subsubsection{兩階段訓練是否必要}
+
+M4 不使用第一階段的權重，只用新資料訓練 115k 步，在公開情境同樣 64/64，自訂情境 221/228，與 M3 的 220/228 相近。第一階段的權重不是取得高成功率的必要條件。
+
+兩者的訓練量不同（表~\ref{tab:twostage}、圖~\ref{fig:sweep} 右）：以 seed 42 的 checkpoint 掃描為準，M3 微調 5k 步就 16/16，M4 要 40k 步才 16/16。若計入 M3 起點用掉的 75k 步，M3 共 80k 步，比 M4 的 40k 步多。已有第一階段模型時，微調可以很快達標；從一開始就有改善後的資料時，直接訓練更省。
+
+\subsubsection{改善前後的覆蓋內外表現}
+
+對 292 集（公開情境與自訂情境），M1 與 M3 在覆蓋內外的成功率如表~\ref{tab:covfail2}（以 \texttt{wide\_v2} 為覆蓋參照；M3 改用 \texttt{nodwell\_v3} 為參照，結果相同；算法見圖~\ref{fig:covhow}）。
+
+\begin{table}[H]\centering
+\caption{M1 與 M3：起始條件在覆蓋內外的成功率}\label{tab:covfail2}
+\begin{tabular}{llrrr}
+\toprule
+條件 & 組別 & 集數 & M1 成功 & M3 成功 \\
+\midrule
+位置 & 在覆蓋內 & 284 & 100（35\%） & 280（99\%） \\
+ & 超出覆蓋 & 8 & 3（38\%） & 4（50\%） \\
+燈光 & 在覆蓋內 & 200 & 85（43\%） & 195（98\%） \\
+ & 超出覆蓋 & 92 & 18（20\%） & 89（97\%） \\
+位置與燈光合計 & 兩項都在覆蓋內 & 196 & 83（42\%） & 193（98\%） \\
+ & 任一項超出覆蓋 & 96 & 20（21\%） & 91（95\%） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+M3 在覆蓋內外都高：燈光超出覆蓋時，成功率由 M1 的 20\% 升到 97\%。唯一明顯下降的是位置超出收集範圍（4/8），但只有 8 集。
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{figures/coverage_how.png}
 \caption{覆蓋內外的算法（改進後模型，參照 \texttt{nodwell\_v3}）。}\label{fig:covhow}
 \end{figure}
 
-解讀時有三點限制：
-
-\begin{itemize}
-\tightlist
-\item
-  「停頓是失敗原因」是推論。兩個資料集除了停頓之外，集數和分布也不同。
-\item
-  兩邊都訓練 40000 步，但舊資料只看了約 0.15 個 epoch，新資料約 0.77 個
-  epoch。
-\end{itemize}
-
-我們把 seed 42 用於挑選 checkpoint，因此表中另外列出只看 seed 43--45
-的結果，結論相同。
-
-\subsection{推論方式的影響}\label{ux63a8ux8ad6ux65b9ux5f0fux7684ux5f71ux97ff}
+\subsection{推論設定的影響}\label{ux63a8ux8ad6ux65b9ux5f0fux7684ux5f71ux97ff}
 
 同一個
 checkpoint，每次預測後實際執行的步數不同，結果差異很大（表~\ref{tab:infer}，公開情境）。
@@ -507,7 +558,7 @@ checkpoint，每次預測後實際執行的步數不同，結果差異很大（�
 \begin{longtable}[]{@{}lll@{}}
 \caption{推論方式的比較}\label{tab:infer}\\
 \toprule\noalign{}
-推論方式 & 改進後模型 & 第一階段 75k \\
+推論方式 & M3 & M1 \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -519,47 +570,47 @@ Temporal ensemble & 16/16 & 10/16 \\
 執行 100 步（整個 chunk） & 10/48 & 3/16 \\
 \end{longtable}
 
-除「改進後模型、100 步」使用 seed 43--45 外，其餘為 seed 43。
+除「M3、100 步」使用 seed 43--45 外，其餘為 seed 43。
 
 checkpoint 預設的推論設定是執行完整的 100
-步，在我們的任務上成功率只有約兩成。因此提交的 checkpoint 改用 temporal
+步，在我們的任務上成功率只有約兩成。縮短到 50 或 25 步後 M3 全部成功，但縮到 10 步又降到 11/16，所以更頻繁地重新預測並不一定更好。因此提交的 checkpoint 改用 temporal
 ensemble。\todo{提交版尚未製作與測試}造成 100
 步失敗的原因我們沒有進一步驗證。
 
-\subsection{穩健度與失敗分析}\label{ux7a69ux5065ux5ea6ux8207ux5931ux6557ux5206ux6790}
+\subsection{泛化能力與殘餘失敗分析}\label{ux7a69ux5065ux5ea6ux8207ux5931ux6557ux5206ux6790}
 
 我們另外定義了一組超出公開情境的測試。\textbf{這些是我們自己定義的情境，不是課程的評分條件。}各情境的範圍畫在圖~\ref{fig:scen}，結果見表~\ref{tab:scen}。
 
 \begin{longtable}[]{@{}lllll@{}}
 \caption{自訂情境的成功率}\label{tab:scen}\\
 \toprule\noalign{}
-情境 & 與公開情境的差異 & 改進後模型 & 只用新資料 & 第一階段 75k \\
+情境 & 與公開情境的差異 & M1 & M3 & M4 \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-近距離 & 積木間距限制在 8--10 cm & 32/32 & 32/32 & 13/32 \\
-遠距離 & 積木間距 ≥ 10 cm & 32/32 & 32/32 & 16/32 \\
-整個桌面 & 起始位置遍及整個收集範圍 & 46/48 & 48/48 & 20/48 \\
-較寬位置 & 位置 ±12 cm、角度 ±0.15 rad & 9/12 & 8/12 & 6/12 \\
-困難組合 & 較寬位置＋偏暗偏暖燈光 & 9/12 & 9/12 & 5/12 \\
-偏暗 & 強度 1000--2500 & 12/12 & 12/12 & 1/12 \\
-極暗 & 強度 200--800 & 16/16 & 16/16 & 0/16 \\
-暖色／冷色 & 2000--2500 K／8000--10000 K & 12/12、12/12 & 12/12、12/12 & 4/12、4/12 \\
-色溫 3000 K & 固定 3000 K & 12/12 & 12/12 & 4/12 \\
-偏亮 & 強度 8000--12000 & 12/12 & 12/12 & 2/12 \\
-超亮 & 強度 15000--30000 & 16/16 & 16/16 & 2/16 \\
-\textbf{合計} & & \textbf{220/228} & 221/228 & 77/228 \\
+近距離 & 積木間距限制在 8--10 cm & 13/32 & 32/32 & 32/32 \\
+遠距離 & 積木間距 ≥ 10 cm & 16/32 & 32/32 & 32/32 \\
+整個桌面 & 起始位置遍及整個收集範圍 & 20/48 & 46/48 & 48/48 \\
+較寬位置 & 位置 ±12 cm、角度 ±0.15 rad & 6/12 & 9/12 & 8/12 \\
+困難組合 & 較寬位置＋偏暗偏暖燈光 & 5/12 & 9/12 & 9/12 \\
+偏暗 & 強度 1000--2500 & 1/12 & 12/12 & 12/12 \\
+極暗 & 強度 200--800 & 0/16 & 16/16 & 16/16 \\
+暖色／冷色 & 2000--2500 K／8000--10000 K & 4/12、4/12 & 12/12、12/12 & 12/12、12/12 \\
+色溫 3000 K & 色溫固定 3000 K（訓練範圍的暖色邊界） & 4/12 & 12/12 & 12/12 \\
+偏亮 & 強度 8000--12000 & 2/12 & 12/12 & 12/12 \\
+超亮 & 強度 15000--30000 & 2/16 & 16/16 & 16/16 \\
+\textbf{合計} & & 77/228 & \textbf{220/228} & 221/228 \\
 \end{longtable}
 
 \begin{figure}[H]\centering
 \includegraphics[width=1\linewidth,height=0.42\textheight,keepaspectratio]{figures/scenario_ranges.png}
-\caption{自訂情境的位置與燈光範圍，方塊內為改進後模型的成功／集數。}\label{fig:scen}
+\caption{自訂情境的位置與燈光範圍，方塊內為 M3 的成功／集數。}\label{fig:scen}
 \end{figure}
 
-「只用新資料」是從零訓練 115k 步的模型（不含第一階段權重）。它與改進後模型的總成功率相近（221/228 對 220/228），兩者的失敗都集中在較寬位置的情境。
+M4 與 M3 的總成功率相近（221/228 對 220/228），兩者的失敗都集中在較寬位置的情境。
 
-只改燈光的情境，兩個模型都沒有任何失敗。改進後模型的 8
+只改燈光的情境，M3 和 M4 都沒有任何失敗。M3 的 8
 次失敗全部出現在位置範圍較大的情境，而且只有 5
 種不同擺放（圖~\ref{fig:failmap}）（「較寬位置」和「困難組合」使用同一組位置，表~\ref{tab:fail}）：
 
@@ -590,73 +641,19 @@ ensemble。\todo{提交版尚未製作與測試}造成 100
 
 \section{Discussion}\label{discussion}
 
-\subsection{主要心得}\label{ux4e3bux8981ux5fc3ux5f97}
+\subsection{主要發現}
 
-覆蓋驗證適合用來診斷，但不能保證成功。 \texttt{wide\_v2}
-通過位置和燈光兩項驗證，但 75k 模型在公開情境只成功
-26/64，而且失敗大多發生在覆蓋範圍內。覆蓋驗證只告訴我們起始條件有沒有看過，示範裡的動作好不好學要另外檢查。對我們來說，若只看驗證結果，會誤以為資料已經足夠。
+\textbf{覆蓋驗證是診斷，不保證成功。} \texttt{wide\_v2} 的位置與燈光都達標，M1 在公開情境卻只成功 26/64，189 次失敗中有 113 次發生在覆蓋範圍內。驗證只描述起始條件的分布，沒有衡量示範動作的品質。
 
-示範的時間特性值得列入檢查。 我們改掉長停頓後重新收集，443 集
-finetune 就在公開情境全部成功；用舊資料做同樣的 finetune
-反而更差。我們認為停頓是主要原因。如果驗證工具能多一個時間軸，例如每集最長靜止時間，或靜止
-frame 所占比例，這個問題在訓練前就能看到。
+\textbf{示範的設計比資料量更值得檢查。} 改善時序與軌跡後，431 集新資料在相同的微調設定下由 8/64 提高到 64/64，從零訓練也是 64/64。舊資料約為新資料的五倍，位置達標率 100\%，新資料只有 92.6\%，成功率卻低很多。如果驗證工具能加入每集最長靜止時間這類指標，停頓的問題在訓練前就看得到。
 
-大量資料不一定比乾淨的資料有用。
-舊資料約為新資料的五倍。加寬範圍、增加集數沒有解決問題，改變示範的做法才有效。\todo{從零訓練的結果出來後，補上「只用新資料是否就夠」}
+\textbf{策略要用 rollout 評估。} M1 的 loss 持續下降，成功率卻沒有跟著上升；同一個 checkpoint，temporal ensemble 是 16/16，執行完整 100 步只有 10/48。
 
-推論設定和資料一樣重要。 同一個 checkpoint，用 temporal
-ensemble 為 16/16，每次執行完整 100 步只有
-10/48。若只用預設設定評估，會嚴重低估模型，也可能因此做出錯誤的資料結論。
+\subsection{挑戰、限制與未來方向}
 
-\subsection{遇到的困難}\label{ux9047ux5230ux7684ux56f0ux96e3}
+示範程式本身的問題（瞄準點不在積木中心、手掌目標高度到不了）要看手腕相機和實際座標才看得出來；小規模測試只看有沒有夾起，沒有看夾得是否端正。每個訓練只跑一個 seed，公開情境每個模型 64 集，且只在模擬中測試。靠近底座（y \textless{} 0.64）沒有資料，策略在那裡會失敗；示範全是一次成功的動作，策略在夾空或掉落後不太會補救。
 
-\begin{itemize}
-\tightlist
-\item
-  示範程式本身的問題。
-  瞄準點不在積木中心、手掌目標低到無法到達，都會讓積木在合爪時被推動。這些問題要看手腕相機和實際座標才看得出來，只看「有沒有成功」看不到。
-\item
-  小規模測試容易誤導。 我們曾因為 10 次中夾起 10 次就改用 90°
-  夾取綠色積木，沒有檢查夾得是否端正。之後用這個角度收集、訓練才發現效果不好（策略常夾歪），因此再修正角度與瞄準點。之後的測試除了成功與否，也量測偏移和積木移動量。
-\item
-  checkpoint 很敏感。 loss 下降不代表 rollout 變好，只能靠實際
-  rollout 挑選，而每一輪模擬都很花時間。
-\end{itemize}
-
-\subsection{限制}\label{ux9650ux5236}
-
-\begin{itemize}
-\tightlist
-\item
-  兩個 finetune 都是 40000 步，但舊資料約 0.15 個 epoch，新資料約 0.77
-  個 epoch。
-\item
-  每個訓練只跑一個 seed；公開情境每個模型 64 集。
-\item
-  示範全部是一次成功的動作，策略在夾空或掉落後不太會補救。
-\item
-  靠近手臂底座（y \textless{} 0.64）沒有資料，策略在那裡會失敗。
-\item
-  只在模擬中測試。
-\end{itemize}
-
-\subsection{未來改進與真實部署}\label{ux672aux4f86ux6539ux9032ux8207ux771fux5be6ux90e8ux7f72}
-
-\begin{itemize}
-\tightlist
-\item
-  恢復動作： 收集夾空、掉落後重新夾取的示範。
-\item
-  擴大範圍： 靠底座時降低懸停高度，補上目前到不了的區域。
-\item
-  困難擺放： 針對積木幾乎貼在一起的情況補收資料。
-\item
-  驗證工具： 加入時間特性的檢查。
-\item
-  真實部署：
-  目前的示範程式直接讀取模擬中積木的座標，真實環境需要改用遙操作或另外做物體定位。相機位置、燈光、接觸物理和控制延遲也和模擬不同，需要真實資料重新收集或
-  finetune。我們在模擬中看到的穿箱現象，在真實環境不會發生，但會換成積木反彈、夾爪打滑等模擬沒有充分呈現的問題。
-\end{itemize}
+未來可以補收夾空、掉落後重新夾取的恢復示範，在靠底座時降低懸停高度以擴大範圍，並針對積木幾乎貼在一起的擺放補收資料。真實部署需要改用遙操作或另外做物體定位，相機、燈光、接觸物理和控制延遲也和模擬不同，需要真實資料重新收集或 finetune。
 
 \section{Work Distribution}
 \todo{組員姓名、負責項目、百分比（合計 100\%）}
@@ -665,14 +662,14 @@ ensemble 為 16/16，每次執行完整 100 步只有
 \begin{itemize}
 \item Hugging Face datasets：
   \begin{itemize}
-  \item \texttt{toyblocks\_sm\_v1}（\texttt{jimmy0214}），commit \texttt{0687dd44956d7d0f69738d0e9e501487e665a498}
-  \item \texttt{toyblocks\_wide\_v0}（HF 目前名稱 \texttt{toyblocks\_wide\_20261208\_855}），commit \texttt{5bf00b6606151e56d1cfe6993e5e4f3c9521f600}
-  \item \texttt{toyblocks\_wide\_v1}，commit \texttt{d78cb0716f1ef01069adba78501d0b7d5c619a9b}，\todo{設為公開}
-  \item \texttt{toyblocks\_wide\_v2}，commit \texttt{5a003429513ab63989c3c46a1315bcc9da37cf48}，\todo{公開連結}
-  \item \texttt{toyblocks\_nodwell\_v3}，commit \texttt{300a7ac7843390aa2d223b6ad5a0fd298a781335}，\todo{目前為私人，需設為公開或開放存取}
+  \item \href{https://huggingface.co/datasets/jimmy0214/toyblocks_sm_v1}{\texttt{jimmy0214/toyblocks\_sm\_v1}}
+  \item \href{https://huggingface.co/datasets/fangfang777/toyblocks_wide_20261208_855}{\texttt{fangfang777/toyblocks\_wide\_20261208\_855}}（即 \texttt{wide\_v0}），commit \texttt{5bf00b6606151e56d1cfe6993e5e4f3c9521f600}
+  \item \texttt{toyblocks\_wide\_v1}，commit \texttt{d78cb0716f1ef01069adba78501d0b7d5c619a9b}，\todo{連結與設為公開}
+  \item \href{https://huggingface.co/datasets/fangfang777/toyblocks_wide_v2}{\texttt{fangfang777/toyblocks\_wide\_v2}}，commit \texttt{5a003429513ab63989c3c46a1315bcc9da37cf48}
+  \item \href{https://huggingface.co/datasets/fangfang777/toyblocks_nodwell_v3}{\texttt{fangfang777/toyblocks\_nodwell\_v3}}，commit \texttt{300a7ac7843390aa2d223b6ad5a0fd298a781335}，\todo{目前為私人，需設為公開或開放存取}
   \end{itemize}
-\item Model checkpoints：\todo{連結}
-\item GitHub repository：\todo{連結與 commit hash}
+\item Model checkpoints：\todo{上傳後填連結}
+\item GitHub repository：\href{https://github.com/fangfangirl/physical-ai26-course-project}{\texttt{fangfangirl/physical-ai26-course-project}}，\todo{最終 commit hash}
 \end{itemize}
 
 \begin{thebibliography}{9}

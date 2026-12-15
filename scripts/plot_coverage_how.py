@@ -36,8 +36,8 @@ inside, out = r[r.inside], r[~r.inside]
 only_l, both, only_p = (r.pos & ~r.light).sum(), (~r.pos & ~r.light).sum(), (~r.pos & r.light).sum()
 print(len(r), len(inside), inside.ok.sum(), len(out), out.ok.sum(), only_l, both, only_p)
 
-fig = plt.figure(figsize=(15, 10), dpi=120)
-gs = fig.add_gridspec(2, 2, height_ratios=[2.5, 1], hspace=0.3, wspace=0.22)
+fig = plt.figure(figsize=(15, 7), dpi=120)
+gs = fig.add_gridspec(1, 2, wspace=0.22)
 def dots(ax, xy, mask_ok):
     ax.scatter(*xy[mask_ok].T, s=16, c='#111', edgecolors='white', linewidths=0.5, label='rollout 成功', zorder=3)
     ax.scatter(*xy[~mask_ok].T, s=90, c='#e34948', marker='X', edgecolors='white', linewidths=0.8, label='rollout 失敗', zorder=4)
@@ -57,13 +57,5 @@ b.set_xticks([200, 500, 1000, 2500, 8000, 15000, 30000], ['200', '500', '1000', 
 b.set_title('② 燈光：5×5 格，每格 ≥5 集才算覆蓋', fontsize=13); b.set_xlabel('燈光強度（對數刻度）'); b.set_ylabel('色溫 (K)')
 b.text(600, 9300, '黑框外 = 超出訓練範圍\n→ 覆蓋外', ha='center', fontsize=12)
 b.legend(loc='lower right', fontsize=10)
-c = fig.add_subplot(gs[1, :]); c.axis('off'); c.set_xlim(0, 100); c.set_ylim(0, 10)
-def card(x, w, head, body, fc):
-    c.add_patch(FancyBboxPatch((x, 0.5), w, 8.5, boxstyle='round,pad=0,rounding_size=1', fc=fc, ec='none'))
-    c.text(x + w / 2, 6.8, head, ha='center', va='center', fontsize=13)
-    c.text(x + w / 2, 3.0, body, ha='center', va='center', fontsize=13.5, linespacing=1.6)
-card(0, 30, '③ 每一集：紅、藍、綠位置＋燈光\n四項都在覆蓋格子裡？', f'共 {len(r)} 集，成功 {r.ok.sum()} 集', '#eeeeee')
-card(34, 30, '全部都是 → 覆蓋內', f'{len(inside)} 集\n成功 {inside.ok.sum()}（{inside.ok.mean():.0%}）', '#dcebd5')
-card(68, 32, '任一項不是 → 覆蓋外', f'{len(out)} 集，成功 {out.ok.sum()}（{out.ok.mean():.0%}）\n只有燈光 {only_l}｜兩者 {both}｜只有位置 {only_p}', '#f8e0d0')
-fig.text(0.5, 0.04, '藍色格子裡的數字 = nodwell_v3 有幾集從這格開始；黑點和叉 = 評估時的起始條件', ha='center', fontsize=11.5, color='#555')
+fig.text(0.5, 0.0, '藍色格子裡的數字 = nodwell_v3 有幾集從這格開始；黑點和叉 = 評估時的起始條件', ha='center', fontsize=11.5, color='#555')
 fig.savefig('outputs/report_figs/coverage_how.png', bbox_inches='tight')

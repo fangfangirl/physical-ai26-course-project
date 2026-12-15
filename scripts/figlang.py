@@ -6,6 +6,9 @@ EN = os.environ.get('FIG_LANG') == 'en'
 N = {'綠色橋形': 'Green bridge', '藍色圓柱（橫放）': 'Blue cylinder (lying)', '紅色三角柱': 'Red triangular prism', '綠色': 'Green', '藍色': 'Blue', '紅色': 'Red',
      '綠': 'Green', '藍': 'Blue', '紅': 'Red'}
 RULES = [  # (regex, replacement)；依序套用
+    (r'^\((\d)\) 開始$', lambda m: f'({m[1]}) Start'), (r'^\((\d)\) 夾起藍色$', lambda m: f'({m[1]}) Grasp blue'), (r'^\((\d)\) 藍色放入箱中$', lambda m: f'({m[1]}) Blue in box'),
+    (r'^\((\d)\) 夾起紅色$', lambda m: f'({m[1]}) Grasp red'), (r'^\((\d)\) 搬運紅色$', lambda m: f'({m[1]}) Carry red'), (r'^\((\d)\) 夾起綠色$', lambda m: f'({m[1]}) Grasp green'),
+    (r'^\((\d)\) 搬運綠色$', lambda m: f'({m[1]}) Carry green'), (r'^\((\d)\) 完成$', lambda m: f'({m[1]}) Done'),
     (r'^(\d+) 步：每步降 ([\d.]+) cm$', lambda m: f'{m[1]} steps: {m[2]} cm per step'), (r'^下降階段內的步數$', 'Steps in descent phase'), (r'^手的目標高度 \(cm\)$', 'Target hand height (cm)'),
     (r'^\(b\) 下降階段長度隨機 120–180 步$', '(b) Descent length drawn from 120–180 steps'),
     (r'^懸停點隨機落在 ±3 cm 內$', 'Hover point drawn within ±3 cm'), (r'^下降時修正回積木正上方$', 'Corrected to directly above the block'), (r'^積木$', 'Block'),

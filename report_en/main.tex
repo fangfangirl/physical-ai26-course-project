@@ -1,0 +1,544 @@
+% Build: cd report_en; latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build main.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,graphicx,xcolor,longtable,booktabs,array,calc,caption,float}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\emergencystretch=2em
+\captionsetup{font=small}
+\title{Full Coverage Does Not Guarantee a Working Policy:\\ A Data-Quality Study on Toy Blocks Collection}
+\author{\todo{Group, names, student IDs}}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Task Description}\label{task}
+
+The task is to have a Franka arm put three blocks into a storage box in simulation (Isaac Sim / Isaac Lab): a green bridge, a blue cylinder and a red triangular prism. Fig.~\ref{fig:scene} shows the scene and the two camera views.
+
+\begin{itemize}\tightlist
+\item \textbf{Instruction:} objects are referred to by name or color, e.g.\ ``pick up the bridge, the cylinder and the triangle and place them into the storage box.''
+\item \textbf{Success:} all three blocks are inside the box (0.296 $\times$ 0.209 m, shrunk by 1 cm per side), 0--11 cm above the box floor.
+\item \textbf{Time limit:} 60 s.
+\item \textbf{Randomization:} block positions, light intensity and color temperature, and instruction wording change at every reset. Block rotation and color are fixed.
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\linewidth,height=0.24\textheight,keepaspectratio]{figures/F1_scene.png}
+\caption{The task scene: front camera and wrist camera.}\label{fig:scene}
+\end{figure}
+
+\section{Data Collection}\label{collection}
+
+An imitation-learning policy is only as good as its demonstrations. A successful demonstration is not necessarily a well-executed one, and wide coverage is not necessarily easy to learn from. Starting from the scripted state machine provided by the course, we improved collection along three axes: \textbf{diversity} (wider start and lighting ranges with balanced sampling, Sec.~\ref{diversity}), \textbf{motion quality} (grasp, carry, place and success check, Sec.~\ref{quality}) and \textbf{timing quality} (fewer idle pauses, more variation in trajectory and speed, Sec.~\ref{timing}).
+
+\subsection{Baseline collection}\label{original}
+
+The provided state machine reads the true block coordinates from the simulator and runs: move above $\rightarrow$ descend $\rightarrow$ close gripper $\rightarrow$ lift $\rightarrow$ move above the box $\rightarrow$ release $\rightarrow$ retreat, once per block (Fig.~\ref{fig:sm}). Only successful episodes are saved. Each frame stores the front and wrist cameras (640$\times$480, 60 fps), a 9-D joint state and an 8-D action.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.65\linewidth,height=0.26\textheight,keepaspectratio]{figures/state_machine.png}
+\caption{The six phases of the original state machine (side view, not to scale).}\label{fig:sm}
+\end{figure}
+
+Every phase lasts a fixed number of steps (60 Hz) regardless of whether the arm has arrived (Table~\ref{tab:phase}). Three blocks take 2430 steps (40.5 s), plus 100 closing steps, about 70\% of the time limit.
+
+\begin{table}[htbp]\centering
+\caption{Fixed phase lengths of the original state machine.}\label{tab:phase}
+\begin{tabular}{llrr}
+\toprule
+Phase & Meaning & Steps & Seconds \\
+\midrule
+Hover & move above the block & 250 & 4.2 \\
+Approach & descend to the grasp pose & 100 & 1.7 \\
+Grasp & close the gripper & 30 & 0.5 \\
+Lift & lift the block & 100 & 1.7 \\
+Move over box & move to the box & 250 & 4.2 \\
+Release & lower and release & 50 & 0.8 \\
+Retreat & & 30 & 0.5 \\
+\midrule
+Total per block & & 810 & 13.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Before large-scale collection we ran the original script 300 times: only 175 succeeded (58\%). The script reads exact coordinates and still fails more than 40\% of the time, so the grasp and place procedure itself is unreliable, and even successful episodes are inconsistent.
+
+\subsection{Diversity and sampling}\label{diversity}
+
+\subsubsection{Block positions and randomization}\label{range}
+
+The public evaluation starts blocks only in about x 3.33--3.45, y 0.72--0.82. The leaderboard uses a private test configuration, so we widened the collection range to the region the arm can actually reach (Table~\ref{tab:range}, Fig.~\ref{fig:ranges}). With the default range, the red and green blocks never overlap the public start area and the blue block only overlaps a 1 cm strip, so most public layouts would be unseen. The final range is a 39$\times$41 cm rectangle shared by all three colors and contains every public start.
+
+\begin{table}[htbp]\centering
+\caption{Collection settings: course default versus ours.}\label{tab:range}
+\begin{tabular}{p{0.2\linewidth}p{0.3\linewidth}p{0.38\linewidth}}
+\toprule
+Condition & Course default & Ours \\
+\midrule
+Block position & $\pm$5 cm around the start & x 3.21--3.60, y 0.64--1.05 m \\
+Min.\ block spacing & 8 cm & 10 cm \\
+Light intensity / temperature & 4500--5500 / 5300--5900 K & 2500--8000 / 3000--6500 K \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\linewidth,keepaspectratio]{figures/ranges_table.png}
+\caption{Collection range: (a) the half of the table near the arm; (b) zoomed range with the 12$\times$12 grid.}\label{fig:ranges}
+\end{figure}
+
+Each boundary has a reason. Below x 3.21 the hand is blocked by the storage box. Below y 0.64 the base is too close and the elbow hits the window behind the scene while hovering. Near x 3.76 the table edge causes failures, so we cap x at 3.60. In a reachability test y 1.10 was still reachable and 1.15 only partly, so we conservatively cap y at 1.05. A spacing of 10 cm avoids overlapping blocks and the palm touching a neighbor; the cost is that the 8--10 cm layouts allowed by the public evaluation are not collected, so we test that interval separately in Sec.~\ref{robust}. The lighting range is the public evaluation's randomization range.
+
+\subsubsection{Coverage-balanced sampling}
+
+Only successful episodes are saved, so purely random sampling leaves fewer demonstrations at hard positions. Balanced sampling splits the range into 12$\times$12 cells and preferentially draws cells with fewer successful episodes. \texttt{wide\_v2} used a target of 12 episodes per inner cell and 20 for the outer ring: near the boundary the arm poses are unusual and mechanical limits (elbow near its joint limit, collisions with the box or scene) make demonstrations harder. \texttt{nodwell\_v3} used at least 3 per cell. Coverage verification itself is in Sec.~\ref{coverage}.
+
+\subsection{Demonstration motion quality}\label{quality}
+
+An episode can succeed while still containing unstable grasps, pushed blocks or collisions. Running the same start position once with each version (both succeed), the original slides much more during closing (Table~\ref{tab:slide}, Fig.~\ref{fig:grasp}).
+
+\begin{table}[htbp]\centering
+\caption{Palm slide and block displacement while closing (green / blue / red).}\label{tab:slide}
+\begin{tabular}{lll}
+\toprule
+During closing & Course original & Ours \\
+\midrule
+Horizontal palm slide & 2.1 / 1.2 / 1.5 cm & 0.3 / 0.4 / 0.2 cm \\
+Block pushed & 1.9 / 0.1 / 1.6 cm & 0.1 / 0.4 / 0.1 cm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth,height=0.28\textheight,keepaspectratio]{figures/grasp_original_vs_ours_front.png}
+\caption{Front camera before and after closing (fixed view). The blue dashed line is the block position before closing.}\label{fig:grasp}
+\end{figure}
+
+\subsubsection{Grasp strategy}
+
+\textbf{Aim point and grasp height.} The controller receives the 3D model origin, and none of the three origins is at the block center. In world coordinates the green center is offset by $(-0.6,+1.55)$ cm, blue by $(-3.6,0)$ cm and red by $(+1.05,0)$ cm. The original kept an old offset, so its aim point missed the center by about 2.6 cm (green), 1.6 cm (blue) and 1.1 cm (red) (Fig.~\ref{fig:aim}) and the fingers pressed on the block. We aim at each block's center.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.8\linewidth,height=0.22\textheight,keepaspectratio]{figures/aim_topdown.png}
+\caption{Aim points for the three blocks: original and final.}\label{fig:aim}
+\end{figure}
+
+The height was also wrong. The controller commands the top of the hand, the center of the \texttt{panda\_hand} link (called the palm below; the finger pad center is 10.34 cm below it). The original set the palm target 0--2 cm above the block origin, which would put the finger pads 5--10 cm below the table surface, unreachable for the arm. Extending the descent to 500 steps confirmed this: the palm stayed at 10.0 / 9.5 / 11.3 cm (green / blue / red) and never went lower, while the commanded height stayed 7.5--9.3 cm below it, so the arm pushed down continuously. At the end of the 100-step descent the palm only just reaches that height, yet the 30 closing steps keep pushing; the longer the descent, the longer the pushing. The palm slides 1.2--2.1 cm sideways while closing and pushes the block 1.9 / 0.1 / 1.6 cm.
+
+We set targets that avoid pressing on the table or block: green 10.9 cm, blue 9.5 cm, red 11.5 cm above each block origin. For blue and red the fingertips stop about 1.2 cm above the table; the green bridge is 6.4 cm tall and the target must clear its top so the palm does not press on it (fingertips 3.6 cm above the table). These heights are compromises found by trial: lower for green topples the bridge, higher for blue and red leaves the pads too far from the table to lift. Only one face of the bridge has a hollow; we grasp the two neighboring side faces, whose edges near the hollow are partly missing (about 1.6--4.8 cm tall) but are better than the hollow face. The green grasp height is 3.6 cm, slightly above the middle (3.2 cm), so the pads touch more textured surface. The descent path now first aligns with the block center and then goes straight down. The final palm stops within 0.2 cm of the target, does not go lower even with a 500-step descent, tilts less than 0.3$^\circ$, slides 0.3 / 0.4 / 0.2 cm and pushes the block 0.1 / 0.4 / 0.1 cm (Fig.~\ref{fig:height} compares the old and new heights).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth,height=0.27\textheight,keepaspectratio]{figures/grasp_height.png}
+\caption{Palm target height per color: original (top) and final (bottom).}\label{fig:height}
+\end{figure}
+
+\textbf{Green grasp angle.} This angle was changed twice. We first changed it from the original about 22$^\circ$ to 90$^\circ$, the same wrist direction as the blue cylinder, because a small test improved grasping from 7/10 to 10/10. Collecting \texttt{wide\_v0} with 90$^\circ$ then made green hard: almost all failures were green, concentrated at the lower right near the box ($x\ge 3.48$, $y\le 0.76$): 100/146 failures there versus 36/846 elsewhere (Fig.~\ref{fig:v0fail}, 992 attempts), and classmates' models trained on that data often grasped green crookedly. Looking back, the small test only checked whether the block was lifted, not whether it was held squarely, and the aim point was off-center then.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\linewidth,height=0.25\textheight,keepaspectratio]{figures/v0_failure_map.png}
+\caption{Failure rate by start cell for each color in \texttt{wide\_v0} (10$\times$10 cells; failed / attempts).}\label{fig:v0fail}
+\end{figure}
+
+The bridge model is rotated 18.5$^\circ$ in the scene; with the same wrist angle the two fingers lie flat on two opposite faces, while 90$^\circ$ grips a corner. Fig.~\ref{fig:topdown} sketches the three versions from above: the original aim point is about 2.6 cm off and the fingers land on the edge, the 90$^\circ$ version is still off-center and grips a corner, and the final version aims at the center with the fingers flat on two faces. With the aim point deliberately off by 2 cm, 90$^\circ$ succeeded 12/15 and 18.5$^\circ$ succeeded 15/15, so we use 18.5$^\circ$. Afterwards we ran the three versions from the same three start positions (Fig.~\ref{fig:green}; replayed in the simulator with random angle jitter off and the other blocks moved away). The original pushed the block 1.8--3.9 cm and missed one of three; 90$^\circ$ pushed 0.4--0.8 cm and lifted all but the block was clearly tilted; 18.5$^\circ$ pushed 0.1--0.4 cm with the block square between the fingers. The three versions also differ in aim point and height and each cell is one run, so the difference cannot be attributed to the angle alone.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.65\linewidth,height=0.18\textheight,keepaspectratio]{figures/green_grasp_topdown.png}
+\caption{Top-down sketch of the green bridge grasp: original, 90$^\circ$ and final.}\label{fig:topdown}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\linewidth,height=0.3\textheight,keepaspectratio]{figures/green_angle_3.png}
+\caption{Wrist camera just before closing. Columns: start position; rows: demonstrator version; red dashed line: midline between the fingers.}\label{fig:green}
+\end{figure}
+
+\textbf{Grasp order.} A model trained on \texttt{sm\_v1} (175 episodes) sometimes continued the routine after missing the first block and ended up stuck above the box, or retried repeatedly at the wrong place. All demonstrations are first-try successes, so the model never saw re-grasping after a miss, and one early failure sinks the episode. Green looked hardest, so we moved it last: blue $\rightarrow$ red $\rightarrow$ green. The logs support this: in \texttt{wide\_v1} (new order, grasp not yet fixed), 283 attempts left green out of the box 73 times (26\%), blue 4 and red 7.
+
+\subsubsection{Carrying and placing}
+
+The original moved toward the box while lifting and hit neighboring blocks at low height. One episode recorded before the change shows this: the carried blue block, only about 5.6 cm above the table, hit the 6.4 cm green block and pushed it 1.6 cm (the episode still succeeded). That start (y 0.60) was outside the collection range and there is only one record, so it is not an incidence rate. We now lift 0.13 m vertically before moving sideways. That exceeds the tallest block (6.4 cm) and the box (10.9 cm); since the block bottom rests on the table before lifting, the clearance that matters is that of the block bottom, not the palm. After lifting 13 cm the bottom is 2.1 cm above the box rim and 6.6 cm above the tallest block on the table.
+
+We also spread the three drop points along the long side of the box (Fig.~\ref{fig:place}(a)) so that blocks do not collide and bounce out. The original drop points formed a triangle with red and blue only 4.1 cm apart.
+
+\subsubsection{Success check and filtering}
+
+The success check decides which episodes are saved. The original used $\pm$12 cm around the box center and $\pm$8 cm in height, about 2.5 cm wider than the task along the short side (so a block outside the box could count) and stricter along the long side (Fig.~\ref{fig:place}(b)). We now use the same condition as the task score, so demonstrations that fail the score are not used for training.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.45\linewidth,keepaspectratio]{figures/place_success.png}
+\caption{Drop points and success regions, drawn from the actual values in the code.}\label{fig:place}
+\end{figure}
+
+\subsection{Demonstration timing quality}\label{timing}
+
+\texttt{wide\_v2} had a high success rate and wide starts, yet models trained on it often froze in front of the red or green block. We therefore examined the temporal structure of the demonstrations, and the second round of collection aimed at timing rather than quantity.
+
+\subsubsection{Limits of fixed-step control}\label{fixedstep}
+
+Pauses come from fixed-length phases. The original only interpolated the first block's move-above phase; blocks two and three jump to the target and wait until the step count ends. After widening the range, far positions could not reach the hover point in 250 steps (15--17 cm error before descent), so \texttt{wide\_v2} lengthened some phases (Table~\ref{tab:v2steps}): hover 250$\rightarrow$360, approach 100$\rightarrow$150, move over box 250$\rightarrow$350. This reduced the error before descent to 0.5--2.9 cm and made all 12 of 12 moves over the box arrive (7 of 10 missed at 250 steps), but success did not clearly improve and near positions simply waited longer: one set of fixed steps must serve both near and far targets.
+
+\begin{table}[htbp]\centering
+\caption{Phase lengths (steps): original and \texttt{wide\_v2}.}\label{tab:v2steps}
+\begin{tabular}{lrr}
+\toprule
+Phase & Original & \texttt{wide\_v2} \\
+\midrule
+Hover & 250 & 360 \\
+Approach & 100 & 150 \\
+Move over box & 250 & 350 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In \texttt{wide\_v2} the arm waits about 3 s in place at each hover point (Fig.~\ref{fig:dwell}; grey areas are when the arm is not moving). For imitation learning, similar images and joint states are followed sometimes by waiting and sometimes by descending, so the model cannot tell when to move. We therefore suspected long pauses to be one reason the first-stage model freezes.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth,height=0.28\textheight,keepaspectratio]{figures/dataset_compare.png}
+\caption{Pauses in the two datasets (representative episodes).}\label{fig:dwell}
+\end{figure}
+
+\subsubsection{State-based phase switching}
+
+In the second round the next phase starts when the arm's state says so (Fig.~\ref{fig:ctrl}). Once the arm is stable at the hover point (within 2 cm of the target, joints nearly still for 5--15 consecutive steps) it starts to descend instead of waiting for the full step count. We still require stability because in early tests descending before the hand arrived grasped air or knocked the block away. The descent likewise must reach the target height and be stable before closing. In Fig.~\ref{fig:dwell} the grey segments of the representative episode drop from 4 to 1 and the longest pause from 3.0 s to 0.6 s.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.65\linewidth,keepaspectratio]{figures/ctrl_schematic.png}
+\caption{Two ways of switching phases. Time proportions are illustrative.}\label{fig:ctrl}
+\end{figure}
+
+\subsubsection{Trajectory perturbation and time randomization}\label{perturb}
+
+Besides removing pauses, the second round added two changes with different purposes (Fig.~\ref{fig:perturb}):
+
+\begin{itemize}\tightlist
+\item \textbf{Hover point offset of $\pm$3 cm}, corrected during descent. When the policy runs, the arm may wobble and not stop exactly above the block, so we want demonstrations that include being slightly off and correcting.
+\item \textbf{Descent length randomized by $\pm$20\%} (150 steps become 120--180). During descent the hand's target height goes linearly from 30 cm to the grasp height over these steps, so more steps means a smaller drop per step and a slower descent; every episode therefore has a different descent speed and length. The model sees only images and joint states, with no time input; if all demonstrations had the same speed it would learn a single rhythm, so the same view is paired with fast and slow motions.
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.85\linewidth,keepaspectratio]{figures/perturb.png}
+\caption{Hover offset, and descent speed for different descent lengths (green block as an example).}\label{fig:perturb}
+\end{figure}
+
+\subsection{Dataset composition}\label{final}
+
+All demonstrations come from the scripted state machine (100\%); no teleoperation was used. Table~\ref{tab:datasets} lists the datasets in time order; each row's improvements add to the rows before it. All datasets were collected on 3 RTX 3090 GPUs.
+
+\begin{table}[htbp]\centering\small
+\caption{Dataset versions.}\label{tab:datasets}
+\begin{tabular}{p{0.14\linewidth}p{0.13\linewidth}p{0.5\linewidth}p{0.12\linewidth}}
+\toprule
+Dataset & Success / attempts & Change over previous rows & Use \\
+\midrule
+\texttt{sm\_v1} & 175 / 300 & none (original: start $\pm$5 cm, order green$\rightarrow$blue$\rightarrow$red) & early model \\
+\texttt{wide\_v0} & 855 / 1004 & wider start and lighting ranges, balanced sampling; green angle 90$^\circ$ & analysis \\
+\texttt{wide\_v1} & 201 / 283 & order blue$\rightarrow$red$\rightarrow$green & analysis \\
+\texttt{wide\_v2} & 2085 / 2091 & center aim, per-color grasp heights, vertical descent, green 18.5$^\circ$, lift-then-move, separated drop points, task-identical success check; y range 0.64--1.05; longer phases & stage 1 training \\
+\texttt{nodwell\_v3} & 443 / 448 (431 used) & switch phases when stable, hover offset $\pm$3 cm, random descent time & finetune \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Training data was collected in two rounds. \texttt{wide\_v2} focused on distribution and reliable motion; \texttt{nodwell\_v3} on timing. Of its 443 episodes, 12 contain a still segment longer than 1 s (60 frames) and are excluded, so finetuning and from-scratch training both use the remaining 431. In total 2528 episodes were collected and 2516 used for training.
+
+\section{Policy Training}\label{training}
+
+\subsection{Model}
+
+We use ACT (Action Chunking Transformer)~\cite{act} from LeRobot~\cite{lerobot}. The input is two camera images and the joint state; images are encoded by an ImageNet-pretrained ResNet-18, and the model predicts the next 100 actions at once. It has about 52 M parameters and does not use the language instruction.
+
+\subsection{Two-stage training}
+
+Stage 1 trains from scratch on \texttt{wide\_v2}. After finding the pause problem we kept this model and finetuned from its weights on the new data, reusing what it learned on the wide-range data with far fewer steps (Table~\ref{tab:twostage}).
+
+\begin{table}[htbp]\centering
+\caption{Two-stage training settings.}\label{tab:twostage}
+\begin{tabular}{lll}
+\toprule
+Setting & Stage 1 & Stage 2 (finetune) \\
+\midrule
+Data & \texttt{wide\_v2}, 2085 episodes & \texttt{nodwell\_v3}, 431 episodes \\
+Init & random (pretrained image backbone) & stage-1 75k weights, optimizer reset \\
+Learning rate & 2e-5 & 1e-5 \\
+Steps & 270000 (75000 used) & 40000 \\
+Batch size & 8 $\times$ 3 GPUs & 8 $\times$ 3 GPUs \\
+Chunk size & 100 & 100 \\
+Image augmentation & off & off \\
+KL weight & 10 & 10 \\
+Seed & 42 & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Stage 1 saved a checkpoint every 5000 steps; we report 75k. The checkpoint sweep is in Fig.~\ref{fig:sweep} (public scenario, seed 42, 16 episodes per point): everything up to 70k fails, 75k--270k jumps between 0 and 4 episodes, and loss keeps falling without success following. The model finetuned on \texttt{nodwell\_v3} is 16/16 from 5k steps on; the model trained from scratch on the same data is still 0/16 at 20k and 16/16 from 40k.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth,keepaspectratio]{figures/ckpt_sweep.png}
+\caption{Checkpoint sweep (public scenario, seed 42, 16 episodes per point). Left: stage 1; right: finetune and from scratch.}\label{fig:sweep}
+\end{figure}
+
+To tell apart the effect of the new data from that of finetuning itself, we also finetuned with exactly the same stage-2 settings on \texttt{wide\_v2} as a control (Sec.~\ref{improve}).
+
+\section{Experimental Results}\label{results}
+
+\subsection{Dataset coverage verification}\label{coverage}
+
+We used the course's \texttt{store.py ingest} and \texttt{verify} to check two axes: block start position and lighting. The instruction-wording axis is not a requirement for us because ACT does not use language (Table~\ref{tab:axes}).
+
+\begin{table}[htbp]\centering
+\caption{Axes and requirements of coverage verification.}\label{tab:axes}
+\begin{tabular}{p{0.28\linewidth}p{0.6\linewidth}}
+\toprule
+Axis & Requirement \\
+\midrule
+Object Poses & x 3.21--3.60, y 0.64--1.05 split into 12$\times$12 cells (about 3.3 cm each); $\ge$ 3 episodes per cell per block \\
+Image Augmentations (lighting) & intensity 2500--8000, color temperature 3000--6500 K split into 5$\times$5 cells; $\ge$ 5 episodes per cell \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Position range.} The boundaries come from small reachability and grasp tests (Sec.~\ref{range}). Collecting \texttt{wide\_v2}, the demonstrator attempted 2091 times over the whole range and succeeded 2085 times, confirming the arm can do it. The public start area (about x 3.33--3.45, y 0.72--0.82) is in the middle of the range.
+
+\textbf{Cell size and episode count.} In the public evaluation each block starts at random inside a 6$\times$6 cm box. Cells of about 3.3 cm are smaller than this box, so ``every cell has demonstrations'' means any start the evaluation draws has demonstrations nearby. The 12$\times$12 grid is what balanced sampling used during collection; 3 per cell is our own lower bound and other values were not compared. \texttt{wide\_v2} has at least 11 per cell.
+
+\textbf{Lighting range.} It equals the public evaluation's randomization range, which already includes clearly dark, warm and cool conditions. The improved model succeeded on all out-of-range dark, very dark, warm and cool tests (Sec.~\ref{robust}), and later also on bright and very bright.
+
+Results are in Table~\ref{tab:cov} and Fig.~\ref{fig:coverage}.
+
+\begin{table}[htbp]\centering\small
+\caption{Coverage verification results (cells meeting the requirement / total cells).}\label{tab:cov}
+\begin{tabular}{p{0.13\linewidth}p{0.2\linewidth}p{0.22\linewidth}p{0.3\linewidth}}
+\toprule
+Requirement & \texttt{wide\_v2} (2085) & \texttt{nodwell\_v3} collected (443) & \texttt{nodwell\_v3} used for training (431) \\
+\midrule
+Object Poses & all three 144/144, \textbf{pass} & all three 144/144, \textbf{pass} & blue 132, green 135, red 133 / 144, \textbf{fail} (short cells have 2 episodes, 1 short) \\
+Lighting & 25/25, \textbf{pass} & 25/25, \textbf{pass} & 25/25, \textbf{pass} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.33\linewidth,height=0.2\textheight,keepaspectratio]{figures/pose_12x12_min3__green_block.png}\hspace{1em}
+\includegraphics[width=0.33\linewidth,height=0.2\textheight,keepaspectratio]{figures/pose_12x12_min3__blue_block.png}\\
+\includegraphics[width=0.33\linewidth,height=0.2\textheight,keepaspectratio]{figures/pose_12x12_min3__red_block.png}\hspace{1em}
+\includegraphics[width=0.33\linewidth,height=0.2\textheight,keepaspectratio]{figures/lighting_5x5_min5__rect_light.png}
+\caption{Coverage maps (three block positions and lighting).}\label{fig:coverage}
+\end{figure}
+
+Both datasets passed both requirements when collection finished. After removing the 12 over-still episodes, however, the 431 episodes actually used for training leave 9--12 position cells with only 2 episodes, below the bound of 3; lighting still passes. The 12 were removed because of pauses, not positions, so the short cells are collateral. The next section shows that the policy trained on \texttt{wide\_v2} nevertheless performs poorly, while \texttt{nodwell\_v3}, about one fifth the size, succeeds fully after finetuning on the public scenario.
+
+\subsection{Stage-1 performance and failure analysis}\label{stage1}
+
+The 75k checkpoint trained on \texttt{wide\_v2} succeeds in only 26/64 public episodes (41\%, 95\% CI 29--53\%; temporal ensemble, seeds 42--45, 16 episodes each), with 3, 10, 8 and 5 per seed.
+
+\textbf{Failures are mostly not caused by leaving the covered range.} Using \texttt{store.py compare}, we compared each rollout's start conditions with the \texttt{wide\_v2} coverage cells (positions 12$\times$12, lighting 5$\times$5), splitting 292 public and custom-scenario episodes into ``all covered'' and ``any not covered'' (Table~\ref{tab:covfail}).
+
+\begin{table}[htbp]\centering
+\caption{Stage-1 75k model: success rate with start conditions inside and outside the \texttt{wide\_v2} coverage.}\label{tab:covfail}
+\begin{tabular}{llrrr}
+\toprule
+Condition & Group & Episodes & Success & Rate \\
+\midrule
+Position & covered & 284 & 100 & 35\% \\
+ & not covered & 8 & 3 & 38\% \\
+Lighting & covered & 200 & 85 & 43\% \\
+ & not covered & 92 & 18 & 20\% \\
+Both & both covered & 196 & 83 & 42\% \\
+ & either not covered & 96 & 20 & 21\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Most of the uncovered episodes are lighting: only 8 episodes had uncovered positions, with a success rate similar to covered ones, while the 92 uncovered-lighting episodes do worse (20\% vs.\ 43\%). Even the 196 episodes covered on both axes have 113 failures (42\% success), which is 60\% of all 189 failures. With every start condition demonstrated the policy still fails more than half the time, so insufficient coverage is not the main cause.
+
+\textbf{Failures concentrate in later steps.} Of the 64 public episodes, blocks ending in the box: blue 64/64, red 40/64, green 27/64 (demonstration order blue $\rightarrow$ red $\rightarrow$ green). The first block always succeeds; later steps fail more.
+
+\textbf{Stage-1 loss does not predict rollouts.} Loss keeps falling, but after 75k the number of successful episodes still jumps between 0 and 4 (Fig.~\ref{fig:sweep}).
+
+\textbf{Suspected cause.} Watching several rollout videos, we found that many fail at the second block. We think the long pauses of Sec.~\ref{fixedstep} are the main problem: when the arm is still, images and joint states hardly change and the model tends to learn to ``stay still.'' Coverage verification only checks start conditions (position, lighting, instruction) and cannot see temporal properties of the demonstrations. This hypothesis is tested in Sec.~\ref{improve}.
+
+\subsection{Effect of the improvements}\label{improve}
+
+All evaluations below use the public scenario, 60 s limit, temporal ensemble, seeds 42--45 with 16 episodes each; for a given seed all models face identical start layouts (Table~\ref{tab:main}).
+
+\begin{table}[htbp]\centering
+\caption{Success on the public scenario.}\label{tab:main}
+\begin{tabular}{llll}
+\toprule
+Model & Success & 95\% CI & Seeds 43--45 only \\
+\midrule
+Stage 1, 75k & 26/64 & 29--53\% & 23/48 \\
+75k + \texttt{wide\_v2} finetune (control) & 8/64 & 6--23\% & 7/48 \\
+75k + \texttt{nodwell\_v3} finetune & \textbf{64/64} & 94--100\% & 48/48 \\
+\texttt{nodwell\_v3} only, from scratch & \textbf{64/64} & 94--100\% & 48/48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The control and the improved model differ only in the finetuning data. Continuing on the old data did not help and was even worse than 75k; the new data succeeds on all episodes. The improvement therefore comes from the new data, not from finetuning as such. Training from scratch on the new data for 115k steps is also 64/64 on the public scenario, so the stage-1 weights are not needed.
+
+The new data has only 443 episodes, about one fifth of the old, and both pass the same coverage requirements, yet results differ greatly. Passing coverage verification alone therefore does not predict policy success.
+
+\textbf{Coverage comparison.} For the improved model's 292 episodes (public and custom scenarios), the results are the same whether \texttt{nodwell\_v3} or \texttt{wide\_v2} is the reference (Table~\ref{tab:covfail2}; how the coverage is computed is in Fig.~\ref{fig:covhow}).
+
+\begin{table}[htbp]\centering
+\caption{Improved model: success rate with start conditions inside and outside coverage.}\label{tab:covfail2}
+\begin{tabular}{llrrr}
+\toprule
+Condition & Group & Episodes & Success & Rate \\
+\midrule
+Position & covered & 284 & 280 & 99\% \\
+ & not covered & 8 & 4 & 50\% \\
+Lighting & covered & 200 & 195 & 98\% \\
+ & not covered & 92 & 89 & 97\% \\
+Both & both covered & 196 & 193 & 98\% \\
+ & either not covered & 96 & 91 & 95\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Success is only slightly lower outside coverage; the one clear drop is positions outside the collection range (4/8), from only 8 episodes. The stage-1 model's success rate halves outside coverage (Table~\ref{tab:covfail}), while the improved model is hardly affected.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.85\linewidth,height=0.27\textheight,keepaspectratio]{figures/coverage_how.png}
+\caption{How inside/outside coverage is computed (improved model, reference \texttt{nodwell\_v3}).}\label{fig:covhow}
+\end{figure}
+
+\subsection{Effect of inference settings}\label{infer}
+
+For the same checkpoint, the number of steps executed after each prediction changes results a lot (Table~\ref{tab:infer}, public scenario).
+
+\begin{table}[htbp]\centering
+\caption{Inference modes.}\label{tab:infer}
+\begin{tabular}{lll}
+\toprule
+Inference mode & Improved model & Stage 1, 75k \\
+\midrule
+Temporal ensemble & 16/16 & 10/16 \\
+Execute 50 steps, then re-predict & 16/16 & --- \\
+Execute 25 steps & 16/16 & 1/16 \\
+Execute 10 steps & 11/16 & --- \\
+Execute 100 steps (whole chunk) & 10/48 & 3/16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All use seed 43 except ``improved model, 100 steps'', which uses seeds 43--45. The checkpoint's default is to execute the full 100 steps, which succeeds only about 20\% of the time on our task, so the submitted checkpoint uses temporal ensemble. \todo{Submission checkpoint not yet built and tested} We did not investigate further why the 100-step mode fails.
+
+\subsection{Generalization and residual failures}\label{robust}
+
+We defined extra tests beyond the public scenario. \textbf{These are our own scenarios, not the course's grading conditions.} Their ranges are drawn in Fig.~\ref{fig:scen} and results are in Table~\ref{tab:scen}.
+
+\begin{table}[htbp]\centering\small
+\caption{Success on custom scenarios. ``New data only'' is trained from scratch for 115k steps without stage-1 weights.}\label{tab:scen}
+\begin{tabular}{p{0.15\linewidth}p{0.3\linewidth}lll}
+\toprule
+Scenario & Difference from public & Improved & New data only & Stage 1, 75k \\
+\midrule
+Near & block spacing limited to 8--10 cm & 32/32 & 32/32 & 13/32 \\
+Far & block spacing $\ge$ 10 cm & 32/32 & 32/32 & 16/32 \\
+Full table & starts over the whole collection range & 46/48 & 48/48 & 20/48 \\
+Wide positions & positions $\pm$12 cm, angle $\pm$0.15 rad & 9/12 & 8/12 & 6/12 \\
+Hard combination & wide positions + dark, warm light & 9/12 & 9/12 & 5/12 \\
+Dark & intensity 1000--2500 & 12/12 & 12/12 & 1/12 \\
+Very dark & intensity 200--800 & 16/16 & 16/16 & 0/16 \\
+Warm / cool & 2000--2500 K / 8000--10000 K & 12/12, 12/12 & 12/12, 12/12 & 4/12, 4/12 \\
+Color temp.\ 3000 K & fixed at 3000 K (warm edge of the training range) & 12/12 & 12/12 & 4/12 \\
+Bright & intensity 8000--12000 & 12/12 & 12/12 & 2/12 \\
+Very bright & intensity 15000--30000 & 16/16 & 16/16 & 2/16 \\
+\textbf{Total} & & \textbf{220/228} & 221/228 & 77/228 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\linewidth,height=0.3\textheight,keepaspectratio]{figures/scenario_ranges.png}
+\caption{Position and lighting ranges of the custom scenarios; boxes show the improved model's successes / episodes.}\label{fig:scen}
+\end{figure}
+
+The new-data-only model has a similar total to the improved model (221/228 vs.\ 220/228), and both fail mostly in the wide-position scenarios. No scenario that only changes lighting has any failure for either model. All 8 failures of the improved model occur in scenarios with larger position ranges and come from only 5 distinct layouts (the ``wide positions'' and ``hard combination'' scenarios share the same positions; Table~\ref{tab:fail}).
+
+\begin{table}[htbp]\centering
+\caption{Failure causes of the improved model.}\label{tab:fail}
+\begin{tabular}{lrr}
+\toprule
+Cause & Layouts & Failures \\
+\midrule
+Red starts outside the collection range (near the base, y $<$ 0.64) & 2 & 4 \\
+Two blocks almost overlap (centers 2.6 cm apart) & 1 & 2 \\
+Red lifted but not placed in the box & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In one episode of the last kind (full table) the red block was actually in the box and then passed through the box floor and ended underneath it, which we suspect is a simulator collision glitch. By the task check the block is not in the box at the end, so it counts as a failure. \todo{English failure-layout figure not yet generated}
+
+When all three blocks start inside the collection range the success rate is 188/192 (98\%). Near the range edge (a block within 4 cm of it) it is 48/49 and elsewhere 140/143, so we see no weakness at the edge.
+
+The weakness is outside the range. Near the base (y below about 0.64) there is no data because the elbow hits the window behind the scene while hovering, so the target is unreachable. This is a limit of our controller in this scene, not a Franka joint limit (inferred from the trajectory, scene file and offline inverse kinematics; we did not test with the glass collision disabled). A possible fix is a lower hover height near the base, which would widen the collection range. In addition, all demonstrations are first-try successes, so the model hardly recovers after a missed or dropped block.
+
+\section{Discussion}\label{discussion}
+
+\subsection{Main lessons}
+
+\textbf{Coverage verification is a diagnostic, not a guarantee.} \texttt{wide\_v2} passed both position and lighting verification, yet the 75k model succeeds on only 26/64 public episodes, and most failures lie inside the covered range. Verification only says whether a start condition was seen; whether the motions in the demonstrations are easy to learn must be checked separately. Looking only at verification would have misled us into thinking the data was enough.
+
+\textbf{Temporal properties of demonstrations deserve a check.} After removing long pauses and recollecting, 443 episodes finetuned to full success on the public scenario, while the same finetuning on the old data got worse. We believe the pauses are the main cause. A time axis in the verification tool, such as the longest still period per episode or the share of still frames, would expose this before training.
+
+\textbf{More data is not necessarily more useful.} The old data is about five times larger. Widening the range and adding episodes did not solve the problem; changing how the demonstrations are made did. Training from scratch on the new data alone is already enough on the public scenario (64/64).
+
+\textbf{Inference settings matter as much as data.} The same checkpoint gets 16/16 with temporal ensemble and only 10/48 when executing the full 100 steps. Evaluating with defaults alone would badly underestimate the model and could lead to wrong data conclusions.
+
+\subsection{Difficulties}
+
+\begin{itemize}\tightlist
+\item \textbf{Problems in the demonstrator itself.} An aim point off the block center and a palm target too low to reach both push the block while closing. These show only in the wrist camera and actual coordinates, not in success/failure.
+\item \textbf{Small tests mislead.} We switched green to a 90$^\circ$ grasp after 10 of 10 lifts, without checking whether the grasp was square; collecting and training with it showed crooked grasps, so we revised the angle and aim point. Later tests also measured offset and block displacement.
+\item \textbf{Checkpoints are sensitive.} A falling loss does not mean better rollouts; checkpoints can only be chosen by rollouts, and every simulation round is slow.
+\end{itemize}
+
+\subsection{Limitations}
+
+\begin{itemize}\tightlist
+\item Both finetunings use 40000 steps, but the old data is seen for about 0.15 epoch and the new data for about 0.77.
+\item Each training has a single seed; each model has 64 public episodes.
+\item All demonstrations are first-try successes, so the policy recovers poorly from a missed or dropped block.
+\item There is no data near the arm base (y $<$ 0.64) and the policy fails there.
+\item Tested only in simulation.
+\end{itemize}
+
+\subsection{Future work and real deployment}
+
+\begin{itemize}\tightlist
+\item \textbf{Recovery:} collect demonstrations of re-grasping after a miss or drop.
+\item \textbf{Wider range:} lower the hover height near the base to cover the region that is unreachable now.
+\item \textbf{Hard layouts:} collect more data where blocks nearly touch.
+\item \textbf{Verification tool:} add temporal checks.
+\item \textbf{Real deployment:} the demonstrator reads block coordinates from the simulator; a real setup needs teleoperation or separate object localization. Camera placement, lighting, contact physics and control latency also differ and need real data or finetuning. The box pass-through we saw in simulation will not occur in reality but will be replaced by block bounce and gripper slip, which the simulator does not capture well.
+\end{itemize}
+
+\section{Work Distribution}
+\todo{Member names, responsibilities, percentages (total 100\%)}
+
+\small
+\section{Resources}
+\begin{itemize}\tightlist
+\item Hugging Face datasets:
+  \begin{itemize}\tightlist
+  \item \texttt{toyblocks\_sm\_v1} (\texttt{jimmy0214})
+  \item \texttt{toyblocks\_wide\_v0} (currently named \texttt{toyblocks\_wide\_20261208\_855} on HF), commit \texttt{5bf00b6606151e56d1cfe6993e5e4f3c9521f600}
+  \item \texttt{toyblocks\_wide\_v1}, commit \texttt{d78cb0716f1ef01069adba78501d0b7d5c619a9b}, \todo{make public}
+  \item \texttt{toyblocks\_wide\_v2}, commit \texttt{5a003429513ab63989c3c46a1315bcc9da37cf48}, \todo{public link}
+  \item \texttt{toyblocks\_nodwell\_v3}, commit \texttt{300a7ac7843390aa2d223b6ad5a0fd298a781335}, \todo{currently private; make public or grant access}
+  \end{itemize}
+\item Model checkpoints: \todo{links}
+\item GitHub repository: \todo{link and commit hash}
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{act} T. Z. Zhao, V. Kumar, S. Levine, and C. Finn. Learning fine-grained bimanual manipulation with low-cost hardware. \emph{Robotics: Science and Systems}, 2023.
+\bibitem{lerobot} R. Cadene et al. LeRobot: State-of-the-art machine learning for real-world robotics in PyTorch. \url{https://github.com/huggingface/lerobot}, 2024.
+\bibitem{isaaclab} M. Mittal et al. Orbit: A unified simulation framework for interactive robot learning environments. \emph{IEEE Robotics and Automation Letters}, 8(6), 2023.
+\end{thebibliography}
+\end{document}
