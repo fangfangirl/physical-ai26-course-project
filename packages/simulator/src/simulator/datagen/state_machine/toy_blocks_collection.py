@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import math
+import os
+import random
 
 import torch
 from isaaclab.utils.math import (
@@ -208,6 +210,17 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         self._events_dt: list[int] = list(_PHASE_DURATIONS_PER_OBJECT) * len(_OBJECT_NAMES)
         for k in range(1, len(_OBJECT_NAMES)):
             self._events_dt[k * _PHASES_PER_OBJECT] = _HOVER_STEPS_AFTER_FIRST
+        # TOYBLOCKS_NODWELL=1：手臂到懸停點穩住就下抓(不原地等到固定步數)、下降時間隨機、
+        # 懸停點加幾公分偏移(下降時修正回來)。沒設定時行為和 wide_v2 完全相同。
+        self._nodwell = os.environ.get("TOYBLOCKS_NODWELL") == "1"
+        self._base_events_dt = list(self._events_dt)
+        self._new_object_randoms()
+
+    def _new_object_randoms(self) -> None:
+        self._settled = 0
+        self._prev_q = None
+        self._settle_need = random.randint(5, 15)
+        self._hover_offset = (random.uniform(-0.03, 0.03), random.uniform(-0.03, 0.03))
 
     # ------------------------------------------------------------------
     # StateMachineBase interface
@@ -331,8 +344,16 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         drop_pos_w[:, 1] += drop_dy
 
         if phase_in_cycle == 0:
-            target_pos_w, gripper_cmd = self._phase_move_above_object(grasp_anchor_w, num_envs, device)
+            hover_anchor_w = grasp_anchor_w
+            if self._nodwell:
+                hover_anchor_w = grasp_anchor_w.clone()
+                hover_anchor_w[:, 0] += self._hover_offset[0]
+                hover_anchor_w[:, 1] += self._hover_offset[1]
+                self._update_settled(robot, hover_anchor_w, _HOVER_Z_OFFSET)
+            target_pos_w, gripper_cmd = self._phase_move_above_object(hover_anchor_w, num_envs, device)
         elif phase_in_cycle == 1:
+            if self._nodwell:
+                self._update_settled(robot, grasp_anchor_w, _GRASP_Z_PER_OBJECT[obj_name])
             target_pos_w, gripper_cmd = self._phase_approach_object(
                 grasp_anchor_w, num_envs, device, self._ee_pos_w(robot), _GRASP_Z_PER_OBJECT[obj_name]
             )
@@ -367,6 +388,17 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
             alpha = min(self._step_count / denom, 1.0)
             target = (1.0 - alpha) * self._initial_ee_pos_w + alpha * target
         return target, _constant_gripper(num_envs, device, _GRIPPER_OPEN)
+
+    def _update_settled(self, robot, anchor_w, z_offset: float) -> None:
+        """手臂在目標 2 cm 內、且 7 個關節幾乎不動(< 0.0005 rad/步)的連續步數。"""
+        goal = anchor_w.clone()
+        goal[:, 2] += z_offset
+        q = robot.data.joint_pos[:, self._arm_joint_ids]
+        still = self._prev_q is not None and bool(
+            ((self._ee_pos_w(robot) - goal).norm(dim=-1) < 0.02).all() and ((q - self._prev_q).abs() < 0.0005).all()
+        )
+        self._settled = self._settled + 1 if still else 0
+        self._prev_q = q.clone()
 
     def _phase_approach_object(self, anchor_pos_w, num_envs, device, ee_pos_w, z_offset: float):
         # xy stays on the grasp point; only the height is lowered, a little each step
@@ -419,11 +451,19 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
             return
 
         self._step_count += 1
-        if self._step_count < self._events_dt[self._event]:
+        dt = self._events_dt[self._event]
+        phase = self._event % _PHASES_PER_OBJECT
+        done = self._step_count >= dt
+        if self._nodwell and phase == 0:  # 懸停：穩住就提早下降
+            done = done or self._settled >= self._settle_need
+        elif self._nodwell and phase == 1:  # 下降：降到底(alpha=1)且穩住才合爪；最多多等 120 步
+            done = (self._step_count >= dt - 30 and self._settled >= self._settle_need) or self._step_count >= dt + 120
+        if not done:
             return
 
         self._event += 1
         self._step_count = 0
+        self._settled, self._prev_q = 0, None
 
         if self._event >= len(self._events_dt):
             self._episode_done = True
@@ -433,10 +473,16 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         if new_obj_idx != self._current_object_idx:
             self._current_object_idx = new_obj_idx
             self._initial_ee_pos_w = None
+            self._new_object_randoms()
             self._gripper_down_yaw_w = None
             self._gripper_down_yaw_offset_w = None
 
     def reset(self) -> None:
+        self._new_object_randoms()
+        self._events_dt = list(self._base_events_dt)
+        if self._nodwell:  # 下降階段 ±20%
+            for k in range(1, len(self._events_dt), _PHASES_PER_OBJECT):
+                self._events_dt[k] = int(self._events_dt[k] * random.uniform(0.8, 1.2))
         self._step_count = 0
         self._episode_done = False
         self._event = 0

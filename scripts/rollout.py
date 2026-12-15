@@ -744,6 +744,7 @@ def main():
         # first ``batch`` envs are counted.  Mark the remainder inactive so a
         # slow/failed extra env cannot keep the round alive or affect results.
         done_mask[batch:] = True
+        act_log = [[] for _ in range(batch)]
 
         while simulation_app.is_running():
             with torch.inference_mode():
@@ -757,6 +758,9 @@ def main():
                 actions = policy.get_action(policy_obs_dict).to(env.device)
                 if analysis:
                     analysis.step(obs_dict["policy"], done_mask, actions)
+                    for e in range(batch):
+                        if not done_mask[e]:
+                            act_log[e].append(actions[e].float().cpu().numpy())
                 obs_dict, _, reset_terminated, reset_time_outs, _ = env.step(actions)
 
                 newly_done = (reset_terminated | reset_time_outs) & ~done_mask
@@ -774,6 +778,8 @@ def main():
             rollout_log.write_episode(episodes_done + e, status, round_factors[e], instruction)
         rollout_log.flush()
         if analysis:
+            for e in range(batch):  # per-step actions (steps x action dim) for jitter analysis
+                np.save(_Path(args_cli.video_dir) / f"actions_ep{episodes_done + e + 1:02d}.npy", np.array(act_log[e]))
             analysis.finish(
                 ["succeeded" if success_mask[e] else "failed" if done_mask[e] else "aborted" for e in range(batch)]
             )

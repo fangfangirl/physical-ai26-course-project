@@ -1,0 +1,699 @@
+% 用 XeLaTeX 編譯：latexmk -xelatex main.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,fontspec,xeCJK,graphicx,xcolor,longtable,booktabs,array,calc,caption,newunicodechar}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setCJKmainfont[AutoFakeSlant=false]{Noto Sans CJK TC}
+\setCJKmonofont{Noto Sans CJK TC}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\XeTeXlinebreaklocale "zh"
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newcounter{none}
+\newcommand{\todo}[1]{\textcolor{red}{〔#1〕}}
+\renewcommand{\figurename}{圖}\renewcommand{\tablename}{表}\renewcommand{\abstractname}{摘要}\renewcommand{\refname}{參考文獻}
+\setlength{\parindent}{2em}\setlength{\parskip}{3pt}\emergencystretch=2em
+\title{資料覆蓋足夠，不代表策略會成功：Toy Blocks Collection 的資料品質研究}
+\author{\todo{組別、姓名、學號}}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Task Description}\label{task-description}
+
+任務是讓 Franka 機械手臂在模擬環境（Isaac Sim／Isaac
+Lab）中，把桌上的三顆積木全部放進收納箱：綠色橋形（bridge）、藍色圓柱（cylinder）、紅色三角柱（triangle）。場景和兩支相機的畫面如圖~\ref{fig:scene}。
+
+\begin{itemize}
+\tightlist
+\item
+  指令：用名稱或顏色指稱物體，例如 ``pick up the bridge, the
+  cylinder and the triangle and place them into the storage box.''
+\item
+  成功條件：三顆積木都在收納箱範圍內（0.296 × 0.209 m，每邊內縮
+  1 cm），高度在箱底上方 0--11 cm。
+\item
+  時限：60 秒。
+\item
+  隨機化：每次重置時改變積木位置、燈光強度與色溫、指令說法。積木的旋轉角度和顏色不變。
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth,height=0.42\textheight,keepaspectratio]{figures/F1_scene.png}
+\caption{任務場景，前方相機與手腕相機。}\label{fig:scene}
+\end{figure}
+
+\section{Data Collection}\label{data-collection}
+
+模仿學習的策略從示範中學習，所以示範的品質和多樣性會直接影響結果。成功完成任務的示範不一定動作良好，涵蓋很廣的資料也不一定適合模型學習。我們以課程提供的腳本式 state machine 為基礎，從三個面向改善收集流程：
+
+\begin{itemize}
+\tightlist
+\item \textbf{資料多樣性}：加寬起點與燈光範圍，用平衡抽樣避免資料分布不均（\ref{diversity} 節）。
+\item \textbf{示範動作品質}：改善抓取、搬運、放置與存檔判定，讓示範可靠（\ref{quality} 節）。
+\item \textbf{示範時序品質}：減少不必要的停頓，增加軌跡與時間的變化（\ref{timing} 節）。
+\end{itemize}
+
+\subsection{基礎收集方法}\label{original}
+
+課程提供的示範程式是腳本式 state machine。控制器讀取模擬中積木的真實座標，依序執行：移到上方 → 下降 → 合爪 → 抬起 → 移到箱子上方 → 放下 → 退回，三顆積木各做一輪（圖~\ref{fig:sm}）。只保存成功的 episode。每個 frame 記錄前方與手腕兩支相機（640×480，60 fps）、9 維關節狀態和 8 維動作。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth,height=0.45\textheight,keepaspectratio]{figures/state_machine.png}
+\caption{原版 state machine 的六個階段（側視示意，非實際比例）。}\label{fig:sm}
+\end{figure}
+
+每個階段的長度是固定的步數（控制頻率 60 Hz，1 步約 0.017 秒），不看手臂是否已經到位（表~\ref{tab:phase}）：
+
+\begin{longtable}[]{@{}llrr@{}}
+\caption{原版 state machine 各階段的固定步數}\label{tab:phase}\\
+\toprule\noalign{}
+階段 & 對應流程圖 & 步數 & 秒 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+懸停 & 移動至積木上方 & 250 & 4.2 \\
+接近 & 下降至抓取位置 & 100 & 1.7 \\
+抓取 & 閉合夾爪 & 30 & 0.5 \\
+抬起 & 抬起積木 & 100 & 1.7 \\
+移到箱子上方 & 移動至收納盒 & 250 & 4.2 \\
+放下 & 下降並釋放積木 & 50 & 0.8 \\
+退回 & （同上） & 30 & 0.5 \\
+\midrule
+每顆積木合計 & & 810 & 13.5 \\
+\end{longtable}
+
+三顆積木共 2430 步（40.5 秒），加上結尾 100 步，一集最長 2530 步，約是 60 秒時限的七成。
+
+在大量收集之前，我們先用原版程式執行 300 次，只成功 175 次（58\%）。示範程式直接讀取真實座標，沒有任何感測誤差，仍有四成以上失敗，表示這套夾取與放置方式本身不可靠。成功的集數裡動作也不穩定。因此我們分別從資料分布、動作品質和動作時序三個面向修改。
+
+\subsection{資料多樣性與採樣策略}\label{diversity}
+
+\subsubsection{積木位置與環境隨機化}\label{range}
+
+公開評估的起點只在約 x 3.33--3.45、y 0.72--0.82。排行榜使用不公開的測試情境，我們希望策略在公開範圍以外也能用，所以把收集範圍加寬到手臂實際到得了的區域（表~\ref{tab:range}）。
+
+\begin{longtable}[]{@{}p{0.24\linewidth}p{0.30\linewidth}p{0.38\linewidth}@{}}
+\caption{收集條件：課程預設值與我們的設定}\label{tab:range}\\
+\toprule\noalign{}
+條件 & 課程收集設定的預設值 & 我們的設定 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+積木位置 & 起始點附近 ±5 cm & x軸：3.21--3.60、y軸：0.64--1.05 m \\
+積木最小間距 & 8 cm & 10 cm \\
+燈光強度／色溫 & 4500--5500／5300--5900 K & 2500--8000／3000--6500 K \\
+\end{longtable}
+
+圖~\ref{fig:ranges} 把三種範圍畫在桌面上。課程預設的收集位置和公開評估的起點不在同一處：紅色和綠色完全沒有重疊，藍色只重疊約 1 cm 寬的一條。照預設值收集，公開評估的擺法大多是示範沒看過的。最終範圍是一個 39×41 cm 的矩形，三色共用，公開評估的起點都在裡面。
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,keepaspectratio]{figures/ranges_table.png}
+\caption{收集範圍：(a) 靠手臂的半張桌面；(b) 放大的收集範圍與 12×12 格。}\label{fig:ranges}
+\end{figure}
+
+四個邊界各有原因：x 小於 3.21 時手會被收納箱擋住；y 小於 0.64 時太靠近底座，懸停時手肘會碰到場景後方的窗戶；x 到 3.76 時接近桌邊而失敗，上限取 3.60；y 的可達性測試中 1.10 仍到得了、1.15 部分到不了，上限保守取 1.05。
+
+間距取 10 cm 是為了避免積木重疊、手掌碰到鄰塊。代價是公開評估允許的 8--10 cm 擺法沒有被收集，我們在 \ref{ux7a69ux5065ux5ea6ux8207ux5931ux6557ux5206ux6790} 節另外測試這個區間。燈光範圍直接採用公開評估的隨機範圍。
+
+\subsubsection{覆蓋平衡抽樣}
+
+只有成功的集數會存下來，如果完全隨機抽，難夾的位置留下的示範會比較少。平衡抽樣把範圍切成 12×12 格，依已成功的集數，優先抽樣本不足的格子。\texttt{wide\_v2} 的內部每格目標 12 集、外圈 20 集。外圈要多收，是因為我們檢視資料時發現，靠近邊界的位置手臂的姿態角度很不尋常，而且邊界附近的機構限制較多（例如手肘接近關節極限、手臂容易碰到收納箱或場景），這些位置比較難示範，所以多收一些。\texttt{nodwell\_v3} 每格至少 3 集。這一節只說明我們怎麼收集，實際的覆蓋驗證在 \ref{ux8cc7ux6599ux8986ux84cbux9a57ux8b49} 節。
+
+\subsection{示範動作品質改善}\label{quality}
+
+即使一集最後成功，過程中仍可能有不穩定的抓取、積木被推動或碰撞。以相同起始位置各跑一集比較（兩者都成功），原版合爪時的滑動明顯較大（表~\ref{tab:slide}，合爪前後畫面見圖~\ref{fig:grasp}）：
+
+\begin{longtable}[]{@{}lll@{}}
+\caption{合爪期間的手掌滑動與積木位移}\label{tab:slide}\\
+\toprule\noalign{}
+合爪期間 & 課程原版（綠／藍／紅） & 我們的版本（綠／藍／紅） \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+手掌水平滑動 & 2.1／1.2／1.5 cm & 0.3／0.4／0.2 cm \\
+積木被推動 & 1.9／0.1／1.6 cm & 0.1／0.4／0.1 cm \\
+\end{longtable}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth,height=0.42\textheight,keepaspectratio]{figures/grasp_original_vs_ours_front.png}
+\caption{合爪前後的前方相機畫面（固定視角）。藍色虛線是合爪前積木的位置。}\label{fig:grasp}
+\end{figure}
+
+\subsubsection{抓取策略}
+
+\textbf{瞄準點與夾取高度。} 控制器拿到的座標是 3D 模型的原點，而三個模型的原點都不在積木中心。以世界座標計，綠色中心相對原點偏 $(-0.6, +1.55)$ cm，藍色偏 $(-3.6, 0)$ cm，紅色偏 $(+1.05, 0)$ cm。原版沿用舊偏移，瞄準點偏離中心：綠色約 2.6 cm、藍色約 1.6 cm、紅色約 1.1 cm（圖~\ref{fig:aim}），手指會壓在積木上。我們改成各色分別瞄準中心。
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,keepaspectratio]{figures/aim_topdown.png}
+\caption{三色積木的瞄準點：原版與最終版本。}\label{fig:aim}
+\end{figure}
+
+高度也有問題。控制器控制的是手最上緣的一個點，也就是手與手臂前端連接處的中心（\texttt{panda\_hand} 連桿的原點，以下稱手掌；指墊中心在它正下方 10.34 cm）。原版把手掌的目標設在積木原點上方 0--2 cm，指墊要伸到桌面下 5--10 cm，手臂到不了。實測也是如此：把下降階段延長到 500 步，手掌仍停在綠 10.0、藍 9.5、紅 11.3 cm，沒有再往下。這段時間控制器要求的手掌高度（下降階段是積木原點上方 2 cm）一直沒變，比手掌實際高度低 7.5--9.3 cm，手臂持續施力卻下不去。依高度推算，藍色和紅色是指尖抵住桌面，綠色是手掌壓在橋形頂面。原版 100 步的下降在結束時才剛接近這個高度，但合爪的 30 步仍往下壓；下降時間越長，壓得越久。手掌因此在合爪時向旁邊滑動 1.2--2.1 cm，把積木推動 1.9／0.1／1.6 cm（綠／藍／紅，圖~\ref{fig:grasp}）。
+
+我們把目標定在比較恰當的高度，避免手臂對桌面或積木施加多餘的力，把積木推歪：綠 10.9 cm、藍 9.5 cm、紅 11.5 cm（相對於各自的積木原點）。藍色和紅色只要高過桌面的接觸高度，指尖停在離桌面約 1.2 cm 處；綠色橋形高 6.4 cm，目標要高過它的頂面，手掌才不會壓住，指尖停在離桌面 3.6 cm 處。各色高度是試出來的折衷：綠色再壓低會壓倒橋形，藍色和紅色再抬高則指墊離桌面太遠，夾不起來。橋形只有一個面有凹洞。我們夾的不是有凹洞的那一面，而是和它相鄰的兩個側面。這兩個側面靠凹洞的邊緣雖然也各缺一塊（高度約 1.6--4.8 cm），但只有邊緣受影響，比夾有凹洞的那一面好。為了讓指墊多接觸有材質的部分，綠色的夾取高度定在略高於橋形正中間（3.2 cm）的 3.6 cm。下降路線同時改成先對準積木中心再垂直往下。最終版的手掌停在目標 0.2 cm 以內，下降延長到 500 步也不再往下，傾斜小於 0.3°，合爪時手掌滑動降到 0.3／0.4／0.2 cm，積木被推動 0.1／0.4／0.1 cm。圖~\ref{fig:height} 對照三色新舊目標高度。
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/grasp_height.png}
+\caption{三色的手掌目標高度：上排為原版，下排為最終版本。}\label{fig:height}
+\end{figure}
+
+\textbf{綠色積木的夾取角度。} 這個角度改了兩次。我們起初從原版約 22° 改為 90°，和藍色圓柱用同一個手腕方向，因為小規模測試中夾取成功由 7/10 提高到 10/10。之後用 90° 收集 \texttt{wide\_v0}，綠色就很難成功，失敗幾乎都是綠色，且集中在右下角靠近收納箱的位置（$x\ge 3.48$、$y\le 0.76$）：該區綠色失敗 100／146，其餘位置 36／846（圖~\ref{fig:v0fail}，共 992 次嘗試）；同學用這批資料訓練出的模型，也常常把綠色夾歪。回頭檢查，當初的測試只看有沒有夾起來，沒有看夾得是否端正，瞄準點當時也沒有對到中心。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth,keepaspectratio]{figures/v0_failure_map.png}
+\caption{\texttt{wide\_v0} 各顏色積木起點的失敗率（10×10 格，格內為失敗／嘗試）。}\label{fig:v0fail}
+\end{figure}
+
+橋形模型在場景中本身轉了 18.5°，手腕取相同角度時兩指才能平貼兩個相對的面，90° 則會夾在角上。圖~\ref{fig:topdown} 以俯視示意三個版本：原版的瞄準點偏離積木中心約 2.6 cm，兩指落在積木邊緣；90° 版的瞄準點仍偏離中心，兩指夾在角上；最終版瞄準中心，兩指平貼兩個面。我們刻意讓瞄準點偏 2 cm 再比較，90° 成功 12/15，18.5° 成功 15/15，因此改用 18.5°。事後我們用三個版本的示範程式，在相同的三個起始位置各夾一次（圖~\ref{fig:green}，在模擬器重跑，關閉隨機角度抖動並移開另外兩顆積木）。原版合爪時把積木推了 1.8--3.9 cm，三個位置有一個沒夾起；90° 推動 0.4--0.8 cm，都夾起但積木明顯歪斜；18.5° 推動 0.1--0.4 cm，積木正對兩指。三個版本的瞄準點和夾取高度也不同，差異不能只歸因於角度，而且每格只有一次。
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,keepaspectratio]{figures/green_grasp_topdown.png}
+\caption{綠色橋形夾取的俯視示意：原版、90° 與最終版本。}\label{fig:topdown}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.65\linewidth,height=0.28\textheight,keepaspectratio]{figures/green_angle_3.png}
+\caption{合爪前一刻的手腕相機畫面。欄為起始位置，列為示範程式版本，紅虛線為兩指中線。}\label{fig:green}
+\end{figure}
+
+\textbf{夾取順序。} 我們先前用 \texttt{sm\_v1}（175 集）訓練模型，發現第一顆沒有夾到時，模型有時仍照著流程往下做，最後手臂停在收納箱上方卡住；有時則在錯誤的位置反覆嘗試。示範都是一次成功的動作，模型沒有學過夾空後回頭重夾，所以第一步一旦失敗，整集就很難救回來。當時綠色看起來最難夾，所以我們把它排到最後，改成藍 → 紅 → 綠。事後的紀錄支持這個判斷：改過順序、但抓取動作尚未修正時收集的 \texttt{wide\_v1}，283 次嘗試中，綠色沒進箱 73 次（26\%），藍色 4 次、紅色 7 次。順序本身沒有做對照實驗。
+
+\subsubsection{搬運與放置策略}
+
+原版邊抬邊往箱子移動，低空時會撞到旁邊的積木。圖~\ref{fig:lift} 是改動前錄到的一次：夾著的藍色積木只高出桌面約 5.6 cm，撞到 6.4 cm 高的綠色，把它推了 1.6 cm（綠色沒倒，該集仍成功）。這次起點 y 0.60 在收集範圍之外，只有一次紀錄，不能當作發生率。因此改成先垂直抬起 0.13 m 再橫移。0.13 m 高於場景中最高的綠色橋形（6.4 cm），也高於收納箱（10.9 cm），夾起前積木底部貼著桌面，所以手抬多少，積木底部就離桌面多少；要比障礙物高，看的是積木底部，不是手掌。抬 13 cm 後，底部比收納箱邊緣高 2.1 cm，比桌上最高的積木高 6.6 cm（圖~\ref{fig:carry}）。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth,height=0.3\textheight,keepaspectratio]{figures/lift_old_collision.png}
+\caption{改動前的抬起碰撞（上排前方相機、下排手腕相機）。}\label{fig:lift}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,keepaspectratio]{figures/carry_clearance.png}
+\caption{垂直抬起 13 cm 後，積木底部離收納箱邊緣與桌上其他積木的距離。}\label{fig:carry}
+\end{figure}
+
+箱內落點也改沿箱子長邊分開（圖~\ref{fig:place}(a)）；原版三個落點排成三角形，紅、藍只相距 4.1 cm。我們曾縮短放下和退回的時間（30／15 步），此時舊落點和新落點都是 10 次成功 8 次，失敗是紅色壓到藍色、0.1 kg 的收納箱被掀翻；新落點配回原本時間（50／30 步）則 10/10。舊落點配原本時間沒有測過，落點改動單獨的效果不確定。
+
+\subsubsection{成功判定與資料篩選}
+
+成功判定決定哪些集數會存進資料集。原版是箱子中心周圍 ±12 cm、高度 ±8 cm，在短邊方向比任務的條件寬約 2.5 cm，掉在箱外的積木也可能算成功；長邊方向則反而較嚴（兩種判定範圍見圖~\ref{fig:place}(b)）。我們改成和任務評分相同的條件，避免把評分上算失敗的示範拿去訓練。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.68\linewidth,keepaspectratio]{figures/place_success.png}
+\caption{箱內落點與成功判定範圍，照程式中的實際數值繪製。}\label{fig:place}
+\end{figure}
+
+整合以上修改並加寬收集範圍後，\texttt{wide\_v2} 的 2091 次嘗試成功 2085 次（99.7\%）。這段期間範圍、動作與判定都變了，所以這是整個流程的改善，不能歸功於任何一項。
+
+\subsection{示範時序品質改善}\label{timing}
+
+\texttt{wide\_v2} 的蒐集成功率高、起點分布也廣，但用它訓練的模型常在紅色或綠色積木前停住不動。我們回頭檢查示範的時間結構，第二輪收集因此不再以擴大數量為目標，而是改善時序。
+
+\subsubsection{固定步數控制的限制}\label{ux793aux7bc4ux4e2dux7684ux505cux9813ux8207ux7b2cux4e8cux8f2aux6536ux96c6}
+
+停頓來自固定長度的動作階段。原版只在第 1 顆積木的「移到上方」做內插，第 2、3 顆直接衝向目標，到達後等到固定步數結束。加寬收集範圍後，遠處的位置在原版的 250 步內走不到懸停點（下降前誤差 15--17 cm），所以 \texttt{wide\_v2} 把幾個階段加長（表~\ref{tab:v2steps}）：
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{動作階段的步數：原版與 \texttt{wide\_v2}}\label{tab:v2steps}\\
+\toprule\noalign{}
+階段 & 原版步數 & \texttt{wide\_v2} 步數 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+懸停 & 250 & 360 \\
+下降 & 100 & 150 \\
+移到箱子上方 & 250 & 350 \\
+\end{longtable}
+
+懸停加長到 360 步後，下降前誤差降為 0.5--2.9 cm；移到箱子上方在 250 步時 10 次有 7 次未到位，加長到 350 步後 12 次全部到位（這段不足有一部分來自我們加的垂直抬升；原版動作配 250 步在極端位置 3 次都成功）；下降由 100 步改為 150 步是預防性的，100 步時沒有觀察到失敗。這些加長讓手臂走得到、對得準，成功率沒有看到明確提升，卻讓近處的位置等得更久：同一組固定步數要同時適用遠近兩種距離，近處手臂早就到位，仍要等到步數結束。
+
+回頭看 \texttt{wide\_v2} 的示範，手臂在每個懸停點大約原地等待 3 秒（圖~\ref{fig:dwell}，只比較代表 episode，不是整個資料集的分布）。對模仿學習來說，相似的畫面和關節狀態之後卻有時不動、有時開始下降，模型難以判斷何時該動。我們因此推測長停頓是第一階段模型停住的原因之一，但這只是推測；第二輪資料同時改了多件事（見 \ref{perturb} 節），沒有單獨驗證。
+
+\subsubsection{依狀態切換階段}
+
+第二輪改成看手臂的狀態決定何時進入下一步（圖~\ref{fig:ctrl}）。手臂在懸停點穩定（距目標 2 cm 內、關節幾乎不動，連續 5--15 步）就開始下降，不再等滿固定步數。仍要求穩定，是因為早期測試中手還沒到位就下降會抓空或撞飛積木。下降階段同樣要降到底且穩定才合爪。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\linewidth,keepaspectratio]{figures/ctrl_schematic.png}
+\caption{兩種階段切換方式的概念差異。時間比例僅為示意。}\label{fig:ctrl}
+\end{figure}
+
+\subsubsection{軌跡擾動與時間隨機化}\label{perturb}
+
+除了減少停頓，第二輪還加了兩項不同目的的修改：
+
+\begin{itemize}
+\tightlist
+\item \textbf{懸停點 ±3 cm 的隨機偏移}，下降時修正回來。策略自己執行時手臂可能晃動，不一定能剛好停在積木正上方，我們希望示範裡包含位置稍微偏掉、再修正回來的情況。
+\item \textbf{下降階段長度隨機 ±20\%}，增加動作速度和時間長度的變化。
+\end{itemize}
+
+這兩項的效果都沒有單獨做實驗驗證。第二輪資料同時包含狀態切換、位置偏移和時間隨機，所以後續模型表現的改善是整體設計的效果，不能直接歸因於停頓減少。
+
+\subsection{資料集組成與視覺化}\label{final}
+
+\subsubsection{資料集版本與統計}
+
+所有示範都來自腳本式 state machine（占比 100\%），沒有使用遙操作。表~\ref{tab:datasets} 依時間順序列出我們的資料集，每一列的改進疊加在前面各列之上。
+
+{\small
+\begin{longtable}[]{@{}p{0.15\linewidth}p{0.13\linewidth}p{0.49\linewidth}p{0.13\linewidth}@{}}
+\caption{各版本資料集}\label{tab:datasets}\\
+\toprule\noalign{}
+資料集 & 成功／嘗試 & 相較前面的改進 & 用途 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{sm\_v1} & 175／300 & 無（原版程式：起點 ±5 cm，順序綠→藍→紅） & 早期模型 \\
+\texttt{wide\_v0} & 855／1004 & 起點範圍與燈光加寬、覆蓋平衡抽樣；綠色角度 90° & 分析問題 \\
+\texttt{wide\_v1} & 201／283 & 順序改為藍→紅→綠 & 分析問題 \\
+\texttt{wide\_v2} & 2085／2091 & 瞄準積木中心、各色夾取高度、垂直下降、綠色 18.5°、先抬後移、落點分開、判定同任務；y 範圍改 0.64--1.05；動作階段加長 & 第一階段訓練 \\
+\texttt{nodwell\_v3} & 443 集（訓練用 431 集） & 手臂穩定就進下一步、懸停點 ±3 cm 偏移、下降時間隨機 & finetune \\
+\end{longtable}}
+
+訓練用的資料分兩輪收集。第一輪 \texttt{wide\_v2} 重點在資料分布與動作可靠；第二輪 \texttt{nodwell\_v3} 重點在時序。它收集到 443 集，其中 12 集有連續靜止超過 1 秒（60 格）的片段，訓練時排除，所以 finetune 和從零訓練都只用剩下的 431 集。兩輪合計收集 2528 集，實際訓練用 2516 集。\texttt{wide\_v2} 由 3 張 RTX 3090 上的多個收集程序產生。
+
+示範是在關節阻尼 10 下收集的。原本的 \texttt{rollout.py} 沒有套用此設定（手臂 4、夾爪 100）。助教在 12/14 修正了這個不一致，本報告的所有成功率都是合併修正後重新評估的結果。示範資料本身不受影響。
+
+\subsubsection{資料視覺化與軌跡比較}
+
+兩輪資料各一集的畫面見圖~\ref{fig:viz}，停頓的差別見圖~\ref{fig:dwell}。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth,height=0.42\textheight,keepaspectratio]{figures/viz_wide_v2_episode_237.png}\hfill
+\includegraphics[width=0.49\linewidth,height=0.42\textheight,keepaspectratio]{figures/viz_nodwell_v3_episode_247.png}
+\caption{LeRobot dataset visualizer 中的兩個 episode。}\label{fig:viz}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth,height=0.42\textheight,keepaspectratio]{figures/dataset_compare.png}
+\caption{兩個資料集的停頓對照（代表 episode）。}\label{fig:dwell}
+\end{figure}
+
+\section{Policy Training}\label{policy-training}
+
+\subsection{模型}\label{ux6a21ux578b}
+
+我們使用 LeRobot~\cite{lerobot} 的 ACT（Action Chunking
+Transformer）。輸入為兩張相機影像和關節狀態，影像用 ImageNet 預訓練的
+ResNet-18 編碼，模型一次預測未來 100 步的動作。總參數量約 5200 萬。ACT
+不使用語言指令。
+
+\subsection{兩階段訓練}\label{ux5169ux968eux6bb5ux8a13ux7df4}
+
+第一階段用 \texttt{wide\_v2} 從頭訓練。發現停頓的問題後，我們沒有丟掉這個模型，而是以它的權重為起點，用新資料 finetune，沿用它在大範圍資料上學到的部分，訓練步數也少很多（設定見表~\ref{tab:twostage}）。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{兩階段訓練設定}\label{tab:twostage}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+設定
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+第一階段
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+第二階段（finetune）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+資料 & \texttt{wide\_v2}，2085 集 & \texttt{nodwell\_v3}，431 集 \\
+起點 & 隨機初始化（影像 backbone 預訓練） & 第一階段 75k
+步的權重，optimizer 重置 \\
+學習率 & 2e-5 & 1e-5 \\
+步數 & 270000（選用 75000） & 40000 \\
+Batch size & 8 × 3 GPU & 8 × 3 GPU \\
+Chunk size & 100 & 100 \\
+影像增強 & 關 & 關 \\
+KL weight & 10 & 10 \\
+Seed & 42 & 42 \\
+\end{longtable}
+
+第一階段每 5000 步存一個 checkpoint。75k 是在阻尼修正前，依公開情境的
+rollout 成功率挑選的。阻尼改為 10 之後重新掃描（圖~\ref{fig:sweep}，seed
+42、每點 16 集）：70k 以前全部失敗，75k 到 270k 在 0 到 4 集之間跳動，loss
+持續下降（圖~\ref{fig:loss}）但成功率沒有跟著上升。用
+\texttt{nodwell\_v3} finetune 的版本從 5k 步起就是
+16/16；用同一份資料從零訓練的版本在 20k 步仍是 0/16，40k 步起 16/16。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{figures/F4_loss.png}
+\caption{兩階段的訓練 loss。}\label{fig:loss}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/ckpt_sweep.png}
+\caption{阻尼 10 下的 checkpoint 掃描（公開情境、seed 42、每點 16 集）。左：第一階段；右：finetune 與從零訓練。}\label{fig:sweep}
+\end{figure}
+
+為了分辨進步來自新資料還是 finetune
+本身，我們另外用完全相同的第二階段設定，只以 \texttt{wide\_v2} 做
+finetune 作為對照組（結果見 \ref{ux6539ux9032ux8207ux5c0dux7167} 節）。
+
+\section{Experimental Results}\label{experimental-results}
+
+\subsection{資料覆蓋驗證}\label{ux8cc7ux6599ux8986ux84cbux9a57ux8b49}
+
+我們用課程提供的 \texttt{store.py\ ingest} 和 \texttt{verify}
+檢查兩個軸：積木起始位置和燈光。指令說法這個軸我們不列為要求，因為 ACT
+不使用語言指令（表~\ref{tab:axes}）。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{資料覆蓋驗證的軸與要求}\label{tab:axes}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+軸
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+要求
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Object Poses & x 3.21--3.60、y 0.64--1.05 切成 12×12 格（每格約 3.3
+cm），每顆積木每格 ≥ 3 集 \\
+Image Augmentations（燈光） & 強度 2500--8000、色溫 3000--6500 K 切成
+5×5 格，每格 ≥ 5 集 \\
+\end{longtable}
+
+位置範圍的依據。 邊界由少量可達性與夾取測試決定（\ref{range} 節）。實際收集 \texttt{wide\_v2} 時，示範程式在整個範圍內嘗試 2091
+次、成功 2085 次，確認範圍內手臂做得到。公開評估的起點（約 x
+3.33--3.45、y 0.72--0.82）位於範圍中間。
+
+格子大小和集數。 公開評估時，每顆積木的起點在一個 6×6 cm
+的小方框內隨機。格子約 3.3
+cm，比這個方框小，所以「每格都有示範」代表評估抽到的任何起點附近都有示範。12×12
+是收集時平衡抽樣使用的格子；每格 3
+集是我們訂的下限，沒有用實驗比較過其他數字。\texttt{wide\_v2}
+實際上每格至少有 11 集。我們也試過 10×10 格：\texttt{nodwell\_v3} 會有
+7--9 格不足，因為收集和驗證的格線沒有對齊，判定會隨切法改變。
+
+燈光範圍。
+與公開評估的燈光隨機範圍相同；這個範圍本身已經包含明顯偏暗、偏暖和偏冷的情況。我們另外收過超出此範圍的極端燈光資料，但沒有用於訓練：改進後的模型在範圍外的偏暗、極暗、暖色和冷色測試（4.5
+節）已全部成功。之後也補測了偏亮和超亮兩組，同樣全部成功。
+
+結果見表~\ref{tab:cov}：
+
+\begin{longtable}[]{@{}p{0.14\linewidth}p{0.2\linewidth}p{0.2\linewidth}p{0.3\linewidth}@{}}
+\caption{資料覆蓋驗證結果（達標格數／總格數）}\label{tab:cov}\\
+\toprule\noalign{}
+要求 & \texttt{wide\_v2}（2085 集） & \texttt{nodwell\_v3} 收集（443 集） & \texttt{nodwell\_v3} 訓練用（431 集） \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Object Poses & 三顆皆 144/144，\textbf{通過} & 三顆皆 144/144，\textbf{通過} & 藍 132、綠 135、紅 133／144，\textbf{未通過}（不足的格子都是 2 集，差 1 集） \\
+燈光 & 25/25，\textbf{通過} & 25/25，\textbf{通過} & 25/25，\textbf{通過} \\
+\end{longtable}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.48\linewidth,height=0.42\textheight,keepaspectratio]{figures/pose_12x12_min3__green_block.png}\hfill
+\includegraphics[width=0.48\linewidth,height=0.42\textheight,keepaspectratio]{figures/pose_12x12_min3__blue_block.png}\hfill
+\includegraphics[width=0.48\linewidth,height=0.42\textheight,keepaspectratio]{figures/pose_12x12_min3__red_block.png}\hfill
+\includegraphics[width=0.48\linewidth,height=0.42\textheight,keepaspectratio]{figures/lighting_5x5_min5__rect_light.png}
+\caption{覆蓋圖（三顆積木位置與燈光）。}\label{fig:coverage}
+\end{figure}
+
+兩個資料集收集完時都通過兩項要求。但 \texttt{nodwell\_v3} 排除 12 集靜止過長的 episode 後，訓練實際用的 431 集在位置上有 9--12 格剩 2 集，低於每格 3 集的下限，燈光仍然通過。這 12 集是因為停頓被排除，而不是因為位置，所以缺口的格子是被連帶拿掉的。\texttt{wide\_v2} 的覆蓋情形見圖~\ref{fig:coverage}。然而下一節顯示，用 \texttt{wide\_v2}
+訓練出的策略表現並不好；規模只有約五分之一的
+\texttt{nodwell\_v3}，finetune 後在公開情境全部成功。
+
+\subsection{通過驗證，策略卻表現不佳}\label{ux901aux904eux9a57ux8b49ux7b56ux7565ux537bux8868ux73feux4e0dux4f73}
+
+用 \texttt{wide\_v2} 訓練的 75k checkpoint，在公開情境（temporal
+ensemble、seed 42--45 各 16 集）只成功 26/64（41\%，95\% 信賴區間
+29--53\%），各 seed 為 3、10、8、5（每組 16 集）。
+
+失敗大多不是因為超出覆蓋範圍。 我們用
+\texttt{store.py\ compare} 把 rollout 的起始條件和 \texttt{wide\_v2}
+的覆蓋格子（位置 12×12、燈光 5×5）比對。公開情境與自訂情境共 292 集，
+其中 196 集的位置與燈光都落在已覆蓋的格子內，只成功 83 集（42\%）；超出覆蓋的
+96 集成功 20 集（21\%）。超出覆蓋時確實更差（主要是燈光），但 189 次失敗中仍有
+113 次發生在覆蓋範圍內。
+
+失敗集中在後面的步驟。 公開情境 64
+集中，各顆積木最後在箱內的次數：藍色 64/64、紅色 40/64、綠色
+27/64（依示範順序為藍 → 紅 →
+綠）。第一顆全部成功，越後面的步驟失敗越多。
+
+第一階段的 loss 無法預測 rollout。 loss
+持續下降，但阻尼 10 下重新掃描，75k 之後的成功集數仍在 0 到 4
+之間跳動（圖~\ref{fig:sweep}）。
+
+推測原因。 檢視示範後，我們認為 \ref{ux793aux7bc4ux4e2dux7684ux505cux9813ux8207ux7b2cux4e8cux8f2aux6536ux96c6} 節的長停頓是主要問題：手臂靜止時，影像和關節狀態幾乎不變，模型容易學到「停著不動」。覆蓋驗證只檢查起始條件（位置、燈光、指令），看不到示範在時間上的特性。這個推測由
+4.3 的實驗檢驗。
+
+\subsection{改進與對照}\label{ux6539ux9032ux8207ux5c0dux7167}
+
+以下所有評估都使用公開情境、60 秒時限、temporal ensemble，seed 42--45 各
+16 集。同一個 seed 下，各模型面對完全相同的起始擺放（表~\ref{tab:main}）。
+
+\begin{longtable}[]{@{}llll@{}}
+\caption{各模型在公開情境的成功率}\label{tab:main}\\
+\toprule\noalign{}
+模型 & 成功 & 95\% 信賴區間 & 只看 seed 43--45 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+第一階段 75k & 26/64 & 29--53\% & 23/48 \\
+75k ＋ \texttt{wide\_v2} finetune（對照組） & 8/64 & 6--23\% & 7/48 \\
+75k ＋ \texttt{nodwell\_v3} finetune & \textbf{64/64} & 94--100\% &
+48/48 \\
+只用 \texttt{nodwell\_v3} 從零訓練 & \textbf{64/64} & 94--100\% &
+48/48 \\
+\end{longtable}
+
+對照組和改進後的模型只差在 finetune
+資料。用舊資料繼續訓練沒有改善，反而比 75k
+差；用新資料則全部成功。因此進步來自新資料，而不是 finetune 這個做法。只用新資料從零訓練 115k 步，在公開情境同樣 64/64，不需要第一階段的權重。
+
+新資料只有 443
+集，規模約為舊資料的五分之一，兩者通過相同的覆蓋要求，結果卻差很多。這表示覆蓋驗證通過與否，無法單獨預測策略的成敗。
+
+覆蓋比較。 改進後模型的 292 集（公開情境與自訂情境）以
+\texttt{nodwell\_v3} 或 \texttt{wide\_v2}
+為參照，結果相同：位置與燈光都在覆蓋內為
+193/196（98\%），任一項超出覆蓋為
+91/96（95\%）（算法見圖~\ref{fig:covhow}）。超出覆蓋時成功率只略低；唯一明顯下降的是位置超出收集範圍（4/8）。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{figures/coverage_how.png}
+\caption{覆蓋內外的算法（改進後模型，參照 \texttt{nodwell\_v3}）。}\label{fig:covhow}
+\end{figure}
+
+解讀時有三點限制：
+
+\begin{itemize}
+\tightlist
+\item
+  「停頓是失敗原因」是推論。兩個資料集除了停頓之外，集數和分布也不同。
+\item
+  兩邊都訓練 40000 步，但舊資料只看了約 0.15 個 epoch，新資料約 0.77 個
+  epoch。
+\item
+  75k 和對照組所用的 checkpoint 是在舊阻尼設定下挑選的。
+\end{itemize}
+
+我們把 seed 42 用於挑選 checkpoint，因此表中另外列出只看 seed 43--45
+的結果，結論相同。
+
+\subsection{推論方式的影響}\label{ux63a8ux8ad6ux65b9ux5f0fux7684ux5f71ux97ff}
+
+同一個
+checkpoint，每次預測後實際執行的步數不同，結果差異很大（表~\ref{tab:infer}，公開情境）。
+
+\begin{longtable}[]{@{}lll@{}}
+\caption{推論方式的比較}\label{tab:infer}\\
+\toprule\noalign{}
+推論方式 & 改進後模型 & 第一階段 75k \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Temporal ensemble & 16/16 & 10/16 \\
+執行 50 步再重新預測 & 16/16 & --- \\
+執行 25 步 & 16/16 & 1/16 \\
+執行 10 步 & 11/16 & --- \\
+執行 100 步（整個 chunk） & 10/48 & 3/16 \\
+\end{longtable}
+
+除「改進後模型、100 步」使用 seed 43--45 外，其餘為 seed 43。
+
+checkpoint 預設的推論設定是執行完整的 100
+步，在我們的任務上成功率只有約兩成。因此提交的 checkpoint 改用 temporal
+ensemble。\todo{提交版尚未製作與測試}造成 100
+步失敗的原因我們沒有進一步驗證。
+
+\subsection{穩健度與失敗分析}\label{ux7a69ux5065ux5ea6ux8207ux5931ux6557ux5206ux6790}
+
+我們另外定義了一組超出公開情境的測試。\textbf{這些是我們自己定義的情境，不是課程的評分條件。}各情境的範圍畫在圖~\ref{fig:scen}，結果見表~\ref{tab:scen}。
+
+\begin{longtable}[]{@{}llll@{}}
+\caption{自訂情境的成功率}\label{tab:scen}\\
+\toprule\noalign{}
+情境 & 與公開情境的差異 & 改進後模型 & 第一階段 75k \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+近距離 & 積木間距限制在 8--10 cm & 32/32 & 13/32 \\
+遠距離 & 積木間距 ≥ 10 cm & 32/32 & 16/32 \\
+整個桌面 & 起始位置遍及整個收集範圍 & 46/48 & 20/48 \\
+較寬位置 & 位置 ±12 cm、角度 ±0.15 rad & 9/12 & 6/12 \\
+困難組合 & 較寬位置＋偏暗偏暖燈光 & 9/12 & 5/12 \\
+偏暗 & 強度 1000--2500 & 12/12 & 1/12 \\
+極暗 & 強度 200--800 & 16/16 & 0/16 \\
+暖色／冷色 & 2000--2500 K／8000--10000 K & 12/12、12/12 & 4/12、4/12 \\
+色溫 3000 K & 固定 3000 K & 12/12 & 4/12 \\
+偏亮 & 強度 8000--12000 & 12/12 & 2/12 \\
+超亮 & 強度 15000--30000 & 16/16 & 2/16 \\
+\textbf{合計} & & \textbf{220/228} & 77/228 \\
+\end{longtable}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1\linewidth,height=0.42\textheight,keepaspectratio]{figures/scenario_ranges.png}
+\caption{自訂情境的位置與燈光範圍。}\label{fig:scen}
+\end{figure}
+
+只改燈光的情境沒有任何失敗。8
+次失敗全部出現在位置範圍較大的情境，而且只有 5
+種不同擺放（圖~\ref{fig:failmap}）（「較寬位置」和「困難組合」使用同一組位置，表~\ref{tab:fail}）：
+
+\begin{longtable}[]{@{}lll@{}}
+\caption{失敗原因統計}\label{tab:fail}\\
+\toprule\noalign{}
+原因 & 擺放數 & 次數 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+紅色積木起始在收集範圍外（靠底座，y \textless{} 0.64） & 2 & 4 \\
+兩顆積木幾乎重疊（中心相距 2.6 cm） & 1 & 2 \\
+紅色積木夾起後未放進箱子 & 2 & 2 \\
+\end{longtable}
+
+最後一類中有一集（整個桌面）紅色積木其實已放入箱中，隨後穿過箱底、壓在箱子下方，推測是模擬器的碰撞異常。依任務判定，結束時積木不在箱內，仍計為失敗。
+
+三顆積木都在收集範圍內時，成功率為 188/192（98\%）。範圍內靠邊緣（4 cm
+內有積木）為 48/49，其餘為 140/143，沒有看到邊緣較差。
+
+弱點在收集範圍之外。靠底座處（y 約 0.64 以下）沒有資料，是因為懸停時手肘會碰到場景後方的窗戶，目標因而到不了。這是本控制器在此場景的限制，不是 Franka 的關節限制（由軌跡、場景檔和離線逆運動學推得，沒有關掉玻璃碰撞實測）。可能的改進是在靠底座時降低懸停高度，擴大收集範圍。另外，示範資料全是一次成功的動作，模型在夾空或掉落後不太會補救。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.7\linewidth,height=0.42\textheight,keepaspectratio]{figures/failure_map.png}
+\caption{失敗擺放的俯視圖。}\label{fig:failmap}
+\end{figure}
+
+\section{Discussion}\label{discussion}
+
+\subsection{主要心得}\label{ux4e3bux8981ux5fc3ux5f97}
+
+覆蓋驗證適合用來診斷，但不能保證成功。 \texttt{wide\_v2}
+通過位置和燈光兩項驗證，但 75k 模型在公開情境只成功
+26/64，而且失敗大多發生在覆蓋範圍內。覆蓋驗證只告訴我們起始條件有沒有看過，示範裡的動作好不好學要另外檢查。對我們來說，若只看驗證結果，會誤以為資料已經足夠。
+
+示範的時間特性值得列入檢查。 我們改掉長停頓後重新收集，443 集
+finetune 就在公開情境全部成功；用舊資料做同樣的 finetune
+反而更差。我們認為停頓是主要原因。如果驗證工具能多一個時間軸，例如每集最長靜止時間，或靜止
+frame 所占比例，這個問題在訓練前就能看到。
+
+大量資料不一定比乾淨的資料有用。
+舊資料約為新資料的五倍。加寬範圍、增加集數沒有解決問題，改變示範的做法才有效。\todo{從零訓練的結果出來後，補上「只用新資料是否就夠」}
+
+推論設定和資料一樣重要。 同一個 checkpoint，用 temporal
+ensemble 為 16/16，每次執行完整 100 步只有
+10/48。若只用預設設定評估，會嚴重低估模型，也可能因此做出錯誤的資料結論。
+
+收集和評估的設定要一致。 關節阻尼在資料收集和 rollout
+之間原本不一致。修正後重新評估，結果和先前的觀察有明顯差異，舊數字不能沿用。訓練流程中的每個設定，都應該能在評估端對得上。
+
+\subsection{遇到的困難}\label{ux9047ux5230ux7684ux56f0ux96e3}
+
+\begin{itemize}
+\tightlist
+\item
+  示範程式本身的問題。
+  瞄準點不在積木中心、手掌目標低到無法到達，都會讓積木在合爪時被推動。這些問題要看手腕相機和實際座標才看得出來，只看「有沒有成功」看不到。
+\item
+  小規模測試容易誤導。 我們曾因為 10 次中夾起 10 次就改用 90°
+  夾取綠色積木，沒有檢查夾得是否端正。之後用這個角度收集、訓練才發現效果不好（策略常夾歪），因此再修正角度與瞄準點。之後的測試除了成功與否，也量測偏移和積木移動量。
+\item
+  checkpoint 很敏感。 loss 下降不代表 rollout 變好，只能靠實際
+  rollout 挑選，而每一輪模擬都很花時間。
+\end{itemize}
+
+\subsection{限制}\label{ux9650ux5236}
+
+\begin{itemize}
+\tightlist
+\item
+  「停頓造成失敗」是推論。兩個資料集除了停頓，集數、分布和收集抽樣也不同，沒有只改停頓的對照實驗。
+\item
+  兩個 finetune 都是 40000 步，但舊資料約 0.15 個 epoch，新資料約 0.77
+  個 epoch。
+\item
+  每個訓練只跑一個 seed；公開情境每個模型 64 集。
+\item
+  對照組和第一階段使用的 checkpoint 是在舊阻尼下挑選的。
+\item
+  示範全部是一次成功的動作，策略在夾空或掉落後不太會補救。
+\item
+  靠近手臂底座（y \textless{} 0.64）沒有資料，策略在那裡會失敗。
+\item
+  只在模擬中測試。
+\end{itemize}
+
+\subsection{未來改進與真實部署}\label{ux672aux4f86ux6539ux9032ux8207ux771fux5be6ux90e8ux7f72}
+
+\begin{itemize}
+\tightlist
+\item
+  恢復動作： 收集夾空、掉落後重新夾取的示範。
+\item
+  擴大範圍： 靠底座時降低懸停高度，補上目前到不了的區域。
+\item
+  困難擺放： 針對積木幾乎貼在一起的情況補收資料。
+\item
+  驗證工具： 加入時間特性的檢查。
+\item
+  真實部署：
+  目前的示範程式直接讀取模擬中積木的座標，真實環境需要改用遙操作或另外做物體定位。相機位置、燈光、接觸物理和控制延遲也和模擬不同，需要真實資料重新收集或
+  finetune。我們在模擬中看到的穿箱現象，在真實環境不會發生，但會換成積木反彈、夾爪打滑等模擬沒有充分呈現的問題。
+\end{itemize}
+
+\section{Work Distribution}
+\todo{組員姓名、負責項目、百分比（合計 100\%）}
+
+\section{Resources}
+\begin{itemize}
+\item Hugging Face datasets：
+  \begin{itemize}
+  \item \texttt{toyblocks\_sm\_v1}（\texttt{jimmy0214}），commit \texttt{0687dd44956d7d0f69738d0e9e501487e665a498}
+  \item \texttt{toyblocks\_wide\_v0}（HF 目前名稱 \texttt{toyblocks\_wide\_20261208\_855}），commit \texttt{5bf00b6606151e56d1cfe6993e5e4f3c9521f600}
+  \item \texttt{toyblocks\_wide\_v1}，commit \texttt{d78cb0716f1ef01069adba78501d0b7d5c619a9b}，\todo{設為公開}
+  \item \texttt{toyblocks\_wide\_v2}，commit \texttt{5a003429513ab63989c3c46a1315bcc9da37cf48}，\todo{公開連結}
+  \item \texttt{toyblocks\_nodwell\_v3}，commit \texttt{300a7ac7843390aa2d223b6ad5a0fd298a781335}，\todo{目前為私人，需設為公開或開放存取}
+  \end{itemize}
+\item Model checkpoints：\todo{連結}
+\item GitHub repository：\todo{連結與 commit hash}
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{act} T. Z. Zhao, V. Kumar, S. Levine, and C. Finn. Learning fine-grained bimanual manipulation with low-cost hardware. \emph{Robotics: Science and Systems}, 2023.
+\bibitem{lerobot} R. Cadene et al. LeRobot: State-of-the-art machine learning for real-world robotics in PyTorch. \url{https://github.com/huggingface/lerobot}, 2024.
+\bibitem{isaaclab} M. Mittal et al. Orbit: A unified simulation framework for interactive robot learning environments. \emph{IEEE Robotics and Automation Letters}, 8(6), 2023.
+\end{thebibliography}
+\end{document}
