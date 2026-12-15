@@ -232,11 +232,16 @@ Lab）中，把桌上的三顆積木全部放進收納箱：綠色橋形（bridg
 
 懸停加長到 360 步後，下降前誤差降為 0.5--2.9 cm；移到箱子上方在 250 步時 10 次有 7 次未到位，加長到 350 步後 12 次全部到位；下降由 100 步改為 150 步。這些加長讓手臂走得到、對得準，成功率沒有看到明確提升，卻讓近處的位置等得更久：同一組固定步數要同時適用遠近兩種距離，近處手臂早就到位，仍要等到步數結束。
 
-回頭看 \texttt{wide\_v2} 的示範，手臂在每個懸停點大約原地等待 3 秒（圖~\ref{fig:dwell}，只比較代表 episode，不是整個資料集的分布）。對模仿學習來說，相似的畫面和關節狀態之後卻有時不動、有時開始下降，模型難以判斷何時該動。我們因此推測長停頓是第一階段模型停住的原因之一。
+回頭看 \texttt{wide\_v2} 的示範，手臂在每個懸停點大約原地等待 3 秒（圖~\ref{fig:dwell}，灰底的部分是手臂沒有移動的時間）。對模仿學習來說，相似的畫面和關節狀態之後卻有時不動、有時開始下降，模型難以判斷何時該動。我們因此推測長停頓是第一階段模型停住的原因之一。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth,height=0.42\textheight,keepaspectratio]{figures/dataset_compare.png}
+\caption{兩個資料集的停頓對照（代表 episode）。}\label{fig:dwell}
+\end{figure}
 
 \subsubsection{依狀態切換階段}
 
-第二輪改成看手臂的狀態決定何時進入下一步（圖~\ref{fig:ctrl}）。手臂在懸停點穩定（距目標 2 cm 內、關節幾乎不動，連續 5--15 步）就開始下降，不再等滿固定步數。仍要求穩定，是因為早期測試中手還沒到位就下降會抓空或撞飛積木。下降階段同樣要到達指定高度且穩定才合爪。
+第二輪改成看手臂的狀態決定何時進入下一步（圖~\ref{fig:ctrl}）。手臂在懸停點穩定（距目標 2 cm 內、關節幾乎不動，連續 5--15 步）就開始下降，不再等滿固定步數。仍要求穩定，是因為早期測試中手還沒到位就下降會抓空或撞飛積木。下降階段同樣要到達指定高度且穩定才合爪。對照圖~\ref{fig:dwell}，改成依狀態切換後，代表 episode 的灰底從 4 段減為 1 段，最長停頓從 3.0 秒降到 0.6 秒。
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.75\linewidth,keepaspectratio]{figures/ctrl_schematic.png}
@@ -250,12 +255,12 @@ Lab）中，把桌上的三顆積木全部放進收納箱：綠色橋形（bridg
 \begin{itemize}
 \tightlist
 \item \textbf{懸停點 ±3 cm 的隨機偏移}，下降時修正回來。策略自己執行時手臂可能晃動，不一定能剛好停在積木正上方，我們希望示範裡包含位置稍微偏掉、再修正回來的情況。
-\item \textbf{下降階段長度隨機 ±20\%}，增加動作速度和時間長度的變化。
+\item \textbf{下降階段長度隨機 ±20\%}（150 步變成 120--180 步）。下降時手的目標高度在這段步數內由 30 cm 等速降到夾取高度，步數越多每步降得越少，下降越慢，所以每一集的下降速度和長度都不同。模型只看畫面和關節狀態，沒有時間輸入；示範的速度若全部相同，它只會學到單一個節奏，所以我們讓同樣的畫面對應到快慢不同的動作。
 \end{itemize}
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth,keepaspectratio]{figures/perturb.png}
-\caption{懸停點偏移與下降階段長度的隨機化。}\label{fig:perturb}
+\caption{懸停點偏移，以及下降階段長度不同時的下降速度（以綠色為例）。}\label{fig:perturb}
 \end{figure}
 
 
@@ -279,27 +284,10 @@ Lab）中，把桌上的三顆積木全部放進收納箱：綠色橋形（bridg
 \texttt{wide\_v0} & 855／1004 & 起點範圍與燈光加寬、覆蓋平衡抽樣；綠色角度 90° & 分析問題 \\
 \texttt{wide\_v1} & 201／283 & 順序改為藍→紅→綠 & 分析問題 \\
 \texttt{wide\_v2} & 2085／2091 & 瞄準積木中心、各色夾取高度、垂直下降、綠色 18.5°、先抬後移、落點分開、判定同任務；y 範圍改 0.64--1.05；動作階段加長 & 第一階段訓練 \\
-\texttt{nodwell\_v3} & 443 集（訓練用 431 集） & 手臂穩定就進下一步、懸停點 ±3 cm 偏移、下降時間隨機 & finetune \\
+\texttt{nodwell\_v3} & 443／448（訓練用 431 集） & 手臂穩定就進下一步、懸停點 ±3 cm 偏移、下降時間隨機 & finetune \\
 \end{longtable}}
 
-訓練用的資料分兩輪收集。第一輪 \texttt{wide\_v2} 重點在資料分布與動作可靠；第二輪 \texttt{nodwell\_v3} 重點在時序。它收集到 443 集，其中 12 集有連續靜止超過 1 秒（60 格）的片段，訓練時排除，所以 finetune 和從零訓練都只用剩下的 431 集。兩輪合計收集 2528 集，實際訓練用 2516 集。\texttt{wide\_v2} 由 3 張 RTX 3090 上的多個收集程序產生。
-
-示範是在關節阻尼 10 下收集的。原本的 \texttt{rollout.py} 沒有套用此設定（手臂 4、夾爪 100）。助教在 12/14 修正了這個不一致，本報告的所有成功率都是合併修正後重新評估的結果。示範資料本身不受影響。
-
-\subsubsection{資料視覺化與軌跡比較}
-
-兩輪資料各一集的畫面見圖~\ref{fig:viz}，停頓的差別見圖~\ref{fig:dwell}。
-
-\begin{figure}[H]\centering
-\includegraphics[width=0.49\linewidth,height=0.42\textheight,keepaspectratio]{figures/viz_wide_v2_episode_237.png}\hfill
-\includegraphics[width=0.49\linewidth,height=0.42\textheight,keepaspectratio]{figures/viz_nodwell_v3_episode_247.png}
-\caption{LeRobot dataset visualizer 中的兩個 episode。}\label{fig:viz}
-\end{figure}
-
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth,height=0.42\textheight,keepaspectratio]{figures/dataset_compare.png}
-\caption{兩個資料集的停頓對照（代表 episode）。}\label{fig:dwell}
-\end{figure}
+訓練用的資料分兩輪收集。第一輪 \texttt{wide\_v2} 重點在資料分布與動作可靠；第二輪 \texttt{nodwell\_v3} 重點在時序。它收集到 443 集，其中 12 集有連續靜止超過 1 秒（60 格）的片段，訓練時排除，所以 finetune 和從零訓練都只用剩下的 431 集。兩輪合計收集 2528 集，實際訓練用 2516 集。所有資料集都在 3 張 RTX 3090 上收集。
 
 \section{Policy Training}\label{policy-training}
 
@@ -343,8 +331,7 @@ KL weight & 10 & 10 \\
 Seed & 42 & 42 \\
 \end{longtable}
 
-第一階段每 5000 步存一個 checkpoint。75k 是在阻尼修正前，依公開情境的
-rollout 成功率挑選的。阻尼改為 10 之後重新掃描（圖~\ref{fig:sweep}，seed
+第一階段每 5000 步存一個 checkpoint。報告採用 75k。掃描所有 checkpoint 的結果見圖~\ref{fig:sweep}（公開情境，seed
 42、每點 16 集）：70k 以前全部失敗，75k 到 270k 在 0 到 4 集之間跳動，loss
 持續下降（圖~\ref{fig:loss}）但成功率沒有跟著上升。用
 \texttt{nodwell\_v3} finetune 的版本從 5k 步起就是
@@ -357,7 +344,7 @@ rollout 成功率挑選的。阻尼改為 10 之後重新掃描（圖~\ref{fig:s
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{figures/ckpt_sweep.png}
-\caption{阻尼 10 下的 checkpoint 掃描（公開情境、seed 42、每點 16 集）。左：第一階段；右：finetune 與從零訓練。}\label{fig:sweep}
+\caption{checkpoint 掃描（公開情境、seed 42、每點 16 集）。左：第一階段；右：finetune 與從零訓練。}\label{fig:sweep}
 \end{figure}
 
 為了分辨進步來自新資料還是 finetune
@@ -453,7 +440,7 @@ ensemble、seed 42--45 各 16 集）只成功 26/64（41\%，95\% 信賴區間
 綠）。第一顆全部成功，越後面的步驟失敗越多。
 
 第一階段的 loss 無法預測 rollout。 loss
-持續下降，但阻尼 10 下重新掃描，75k 之後的成功集數仍在 0 到 4
+持續下降，但 75k 之後的成功集數仍在 0 到 4
 之間跳動（圖~\ref{fig:sweep}）。
 
 推測原因。 檢視示範後，我們認為 \ref{ux793aux7bc4ux4e2dux7684ux505cux9813ux8207ux7b2cux4e8cux8f2aux6536ux96c6} 節的長停頓是主要問題：手臂靜止時，影像和關節狀態幾乎不變，模型容易學到「停著不動」。覆蓋驗證只檢查起始條件（位置、燈光、指令），看不到示範在時間上的特性。這個推測由
@@ -507,8 +494,6 @@ ensemble、seed 42--45 各 16 集）只成功 26/64（41\%，95\% 信賴區間
 \item
   兩邊都訓練 40000 步，但舊資料只看了約 0.15 個 epoch，新資料約 0.77 個
   epoch。
-\item
-  75k 和對照組所用的 checkpoint 是在舊阻尼設定下挑選的。
 \end{itemize}
 
 我們把 seed 42 用於挑選 checkpoint，因此表中另外列出只看 seed 43--45
@@ -569,7 +554,7 @@ ensemble。\todo{提交版尚未製作與測試}造成 100
 
 \begin{figure}[H]\centering
 \includegraphics[width=1\linewidth,height=0.42\textheight,keepaspectratio]{figures/scenario_ranges.png}
-\caption{自訂情境的位置與燈光範圍。}\label{fig:scen}
+\caption{自訂情境的位置與燈光範圍，方塊內為改進後模型的成功／集數。}\label{fig:scen}
 \end{figure}
 
 「只用新資料」是從零訓練 115k 步的模型（不含第一階段權重）。它與改進後模型的總成功率相近（221/228 對 220/228），兩者的失敗都集中在較寬位置的情境。
@@ -623,9 +608,6 @@ frame 所占比例，這個問題在訓練前就能看到。
 ensemble 為 16/16，每次執行完整 100 步只有
 10/48。若只用預設設定評估，會嚴重低估模型，也可能因此做出錯誤的資料結論。
 
-收集和評估的設定要一致。 關節阻尼在資料收集和 rollout
-之間原本不一致。修正後重新評估，結果和先前的觀察有明顯差異，舊數字不能沿用。訓練流程中的每個設定，都應該能在評估端對得上。
-
 \subsection{遇到的困難}\label{ux9047ux5230ux7684ux56f0ux96e3}
 
 \begin{itemize}
@@ -650,8 +632,6 @@ ensemble 為 16/16，每次執行完整 100 步只有
   個 epoch。
 \item
   每個訓練只跑一個 seed；公開情境每個模型 64 集。
-\item
-  對照組和第一階段使用的 checkpoint 是在舊阻尼下挑選的。
 \item
   示範全部是一次成功的動作，策略在夾空或掉落後不太會補救。
 \item

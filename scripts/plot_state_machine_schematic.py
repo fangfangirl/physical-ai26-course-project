@@ -42,6 +42,5 @@ rows = ([('1 Move above block', '250 steps (4.2 s)'), ('2 Descend to grasp', '10
 for i, (t, s) in enumerate(rows):
     x, y = -2.3 + (i // 2) * (10.4 if EN else 9.0), 18.2 - (i % 2) * 1.9
     a.text(x, y, t, fontsize=10 if EN else 10.5, color=GREEN, fontweight='bold', va='center'); a.text(x, y - .95, s, fontsize=9.5, color='#555', va='center')
-a.text(10.5, -4.7, 'Each of the three blocks repeats steps 1–6; schematic only, not to scale' if EN else '三顆積木各重複一輪 1–6；示意圖僅表示動作順序，比例不是實際尺寸', ha='center', fontsize=10, color='#555')
-a.set_xlim(-2.5, 23); a.set_ylim(-5.4, 19.3); a.set_aspect('equal'); a.axis('off')
+a.set_xlim(-2.5, 23); a.set_ylim(-3.6, 19.3); a.set_aspect('equal'); a.axis('off')
 fig.savefig(('report_en' if EN else 'report_zh') + '/figures/state_machine.png', bbox_inches='tight')

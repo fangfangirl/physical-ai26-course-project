@@ -34,5 +34,4 @@ for row, (v, vn) in enumerate((('teacher', '課程原版'), ('ours', '最終版�
                 moved = log[(f'{c}_block', 'close_end')]['block_moved_cm']
                 ax.text(0.03, 0.05, f'積木移動 {moved:.1f} cm', transform=ax.transAxes, fontsize=11.5, color='white', bbox=dict(fc='#c0392b' if moved > 0.5 else '#2b8a3e', ec='none'))
             a, b, _, d = bbox(im, c); print(v, c, t, 'dx', a - x0, b - x1, 'dy', d - y1)
-fig.text(0.5, 0.005, '藍色虛線 = 合爪前積木的左右緣與下緣（前後兩格位置相同）。固定的前方相機。', ha='center', fontsize=12, color='#333')
-fig.tight_layout(rect=(0, 0.03, 1, 1), w_pad=0.6); fig.savefig('outputs/report_figs/grasp_original_vs_ours_front.png', bbox_inches='tight')
+fig.tight_layout(rect=(0, 0, 1, 1), w_pad=0.6); fig.savefig('outputs/report_figs/grasp_original_vs_ours_front.png', bbox_inches='tight')

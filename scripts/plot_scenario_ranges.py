@@ -44,5 +44,4 @@ b.text(1900, 1650, f'困難組合（紫框燈光 + 較寬位置）　{res("hard_
 b.plot([2500, 8000], [3000, 3000], color='#c0392b', lw=3); b.text(4470, 3300, f'固定 3000 K　{res("ct_3000")}', ha='center', fontsize=11)
 b.set_xticks([200, 500, 1000, 2500, 8000, 15000, 30000], ['200', '500', '1000', '2500', '8000', '15000', '30000']); b.minorticks_off()
 b.set_xlabel('燈光強度（對數刻度）', fontsize=12); b.set_ylabel('色溫 K（小 = 偏黃，大 = 偏藍）', fontsize=12); b.set_title('燈光情境', fontsize=15)
-fig.text(0.5, -0.07 if figlang.EN else -0.02, '數字為改進後模型的成功 / 集數（temporal ensemble、阻尼 10）。這些情境是我們自己定義的，不是課程評分條件。', ha='center', fontsize=12, color='#555')
 fig.tight_layout(); fig.savefig('outputs/report_figs/scenario_ranges.png', bbox_inches='tight')

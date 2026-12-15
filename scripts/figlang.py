@@ -6,6 +6,8 @@ EN = os.environ.get('FIG_LANG') == 'en'
 N = {'綠色橋形': 'Green bridge', '藍色圓柱（橫放）': 'Blue cylinder (lying)', '紅色三角柱': 'Red triangular prism', '綠色': 'Green', '藍色': 'Blue', '紅色': 'Red',
      '綠': 'Green', '藍': 'Blue', '紅': 'Red'}
 RULES = [  # (regex, replacement)；依序套用
+    (r'^(\d+) 步：每步降 ([\d.]+) cm$', lambda m: f'{m[1]} steps: {m[2]} cm per step'), (r'^下降階段內的步數$', 'Steps in descent phase'), (r'^手的目標高度 \(cm\)$', 'Target hand height (cm)'),
+    (r'^\(b\) 下降階段長度隨機 120–180 步$', '(b) Descent length drawn from 120–180 steps'),
     (r'^懸停點隨機落在 ±3 cm 內$', 'Hover point drawn within ±3 cm'), (r'^下降時修正回積木正上方$', 'Corrected to directly above the block'), (r'^積木$', 'Block'),
     (r'^\(a\) 懸停點偏移（俯視）$', '(a) Hover offset (top view)'), (r'^\(b\) 下降階段長度$', '(b) Descent length'), (r'^(\d+) 步$', lambda m: f'{m[1]} steps'),
     (r'^隨機範圍 120–180 步（150 × 0.8–1.2）$', 'Random range 120–180 steps (150 × 0.8–1.2)'), (r'^下降階段$', 'Descent phase'),
