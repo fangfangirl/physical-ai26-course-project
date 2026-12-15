@@ -6,6 +6,9 @@ EN = os.environ.get('FIG_LANG') == 'en'
 N = {'綠色橋形': 'Green bridge', '藍色圓柱（橫放）': 'Blue cylinder (lying)', '紅色三角柱': 'Red triangular prism', '綠色': 'Green', '藍色': 'Blue', '紅色': 'Red',
      '綠': 'Green', '藍': 'Blue', '紅': 'Red'}
 RULES = [  # (regex, replacement)；依序套用
+    (r'^懸停點隨機落在 ±3 cm 內$', 'Hover point drawn within ±3 cm'), (r'^下降時修正回積木正上方$', 'Corrected to directly above the block'), (r'^積木$', 'Block'),
+    (r'^\(a\) 懸停點偏移（俯視）$', '(a) Hover offset (top view)'), (r'^\(b\) 下降階段長度$', '(b) Descent length'), (r'^(\d+) 步$', lambda m: f'{m[1]} steps'),
+    (r'^隨機範圍 120–180 步（150 × 0.8–1.2）$', 'Random range 120–180 steps (150 × 0.8–1.2)'), (r'^下降階段$', 'Descent phase'),
     (r'^x \(m\)　→ 往收納箱$', 'x (m)  → toward the box'), (r'^y \(m\)　↓ 離手臂底座越遠$', 'y (m)  ↓ farther from the arm base'),
     (r'^(綠色|藍色|紅色)：合爪(前|後)$', lambda m: f'{N[m[1]]}: {"before" if m[2]=="前" else "after"} closing'), (r'^課程原版$', 'Course original'), (r'^最終版本$', 'Final version'),
     (r'^積木移動 ([\d.]+) cm$', lambda m: f'Block moved {m[1]} cm'), (r'^藍色虛線 = 合爪前積木的左右緣與下緣（前後兩格位置相同）。固定的前方相機。$', 'Blue dashed lines = left/right/bottom edges of the block before closing (same position in both columns). Fixed front camera.'),
@@ -23,8 +26,8 @@ RULES = [  # (regex, replacement)；依序套用
     (r'^瞄準點偏離中心 2.6 cm\n指墊落在積木邊緣$', 'Aim 2.6 cm off center\npads land on the block edge'),
     (r'^瞄準點偏離中心，指墊夾在角上\n積木被夾歪$', 'Aim off center, pads grip the corners\nblock is squeezed crooked'),
     (r'^瞄準中心，兩指平貼兩個相對的面$', 'Aim at center,\nboth pads flat on opposite faces'),
-    (r'^固定步數$', 'Fixed step count'), (r'^移動$', 'Move'), (r'^等待$', 'Wait'), (r'^下降$', 'Descend'), (r'^已到達目標$', 'Target reached'), (r'^固定步數結束$', 'Fixed steps end'),
-    (r'^依狀態切換$', 'State-based switching'), (r'^穩定後即切換（連續 5–15 步）$', 'Switch once settled (5–15 consecutive steps)'), (r'^時間$', 'Time'),
+    (r'^固定步數$', 'Fixed step count'), (r'^移動$', 'Move'), (r'^合爪$', 'Close'), (r'^已到達指定高度$', 'Height reached'), (r'^降到固定高度$', 'To fixed height'), (r'^等待$', 'Wait'), (r'^下降$', 'Descend'), (r'^已到達目標$', 'Target reached'), (r'^固定步數結束$', 'Fixed steps end'),
+    (r'^依狀態切換$', 'State-based switching'), (r'^穩定後即切換（連續 5–15 步）；到達指定高度且穩定才合爪$', 'Switch once settled (5–15 steps); close at target height'), (r'^時間$', 'Time'),
     (r'^搬綠色橋形$', 'Carrying green bridge'), (r'^搬藍色圓柱$', 'Carrying blue cylinder'), (r'^搬紅色三角柱$', 'Carrying red triangular prism'),
     (r'^收納箱\n邊緣高 10.9 cm$', 'Storage box\nrim height 10.9 cm'), (r'^桌上其他積木\n([\d.]+) cm$', lambda m: f'Other block\n{m[1]} cm'),
     (r'^抬 (\d+) cm$', lambda m: f'Lift {m[1]} cm'), (r'^抬起後積木底部$', 'Block bottom after lift'), (r'^離桌面高度 \(cm\)$', 'Height above table (cm)'),

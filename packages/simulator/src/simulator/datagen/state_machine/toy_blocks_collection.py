@@ -456,7 +456,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         done = self._step_count >= dt
         if self._nodwell and phase == 0:  # 懸停：穩住就提早下降
             done = done or self._settled >= self._settle_need
-        elif self._nodwell and phase == 1:  # 下降：降到底(alpha=1)且穩住才合爪；最多多等 120 步
+        elif self._nodwell and phase == 1:  # 下降：到達指定高度(alpha=1)且穩住才合爪；最多多等 120 步
             done = (self._step_count >= dt - 30 and self._settled >= self._settle_need) or self._step_count >= dt + 120
         if not done:
             return
